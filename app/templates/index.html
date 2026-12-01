@@ -12,6 +12,9 @@
   <div class="kpi"><div class="v">{{ "%.2f"|format(cost_per) }} ₽</div><div class="l">LLM на одну закупку (в среднем)</div></div>
 </div>
 
+{% if mail == "ok" %}<div class="notice ok">✓ Отчет отправлен на почту {{ mail_to }} – сводка и xlsx во вложении</div>
+{% elif mail == "err" %}<div class="notice err">✗ Отчет не отправлен{% if mail_error %}: {{ mail_error }}{% endif %}</div>{% endif %}
+{% if mail %}<script>history.replaceState(null, "", location.pathname);</script>{% endif %}
 <div class="actions">
   <form method="post" action="/run"><button class="btn primary" {% if running %}disabled{% endif %}>▶ Запустить мониторинг</button></form>
   <form class="inline" method="post" action="/add">
@@ -19,7 +22,7 @@
     <button class="btn" {% if running %}disabled{% endif %}>Разобрать</button>
   </form>
   <a class="btn" href="/report.xlsx">⬇ Отчет xlsx</a>
-  {% if s.mail_ready %}<form method="post" action="/report/send" style="display:inline"><button class="btn">✉ Отправить отчет на почту</button></form>{% endif %}
+  {% if s.mail_ready %}<form method="post" action="/report/send" style="display:inline" onsubmit="const b=this.querySelector('button');b.disabled=true;b.textContent='✉ Отправляю…'"><button class="btn">✉ Отправить отчет на почту</button></form>{% endif %}
 </div>
 <p class="progress {% if running %}on{% endif %}" id="progress">
   {% if running %}{{ progress }}{% elif last_run %}Последний прогон: {{ last_run.started|ts }}{% if last_run.stats %} – найдено {{ last_run.stats.found }}, прошли фильтр {{ last_run.stats.passed }}, {% if last_run.stats.analyzed %}разобрано агентом {{ last_run.stats.analyzed }}, подходит {{ last_run.stats.fit }}{% else %}новых нет – все уже разобраны агентом{% endif %}{% endif %}{% if last_run.error %} · ошибка: {{ last_run.error }}{% endif %}{% else %}Прогонов еще не было{% endif %}

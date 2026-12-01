@@ -87,3 +87,6 @@ footer { color: var(--muted); font-size: 12px; padding: 30px 0; }
 .empty { padding: 40px; text-align: center; color: var(--muted); }
 .arch { font-family: ui-monospace, Consolas, monospace; font-size: 12.5px; background: var(--gray-soft);
   padding: 14px; border-radius: 10px; overflow-x: auto; white-space: pre; }
+.notice { margin: 0 0 12px; padding: 10px 14px; border-radius: 10px; font-size: 14px; }
+.notice.ok { background: #e7f6ec; color: #17603a; border: 1px solid #bfe5cc; }
+.notice.err { background: var(--red-soft); color: #8a1022; border: 1px solid #f5c2cb; }

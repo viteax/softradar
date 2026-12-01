@@ -46,3 +46,12 @@ def test_expired_out_of_fit():
     assert bucket({"verdict": "fit", "data": {"deadline": past}}) == "expired"
     assert bucket({"verdict": "fit", "data": {"deadline": future}}) == "fit"
     assert bucket({"verdict": "reject", "data": {"deadline": past}}) == "reject"
+
+
+def test_mail_button_feedback():
+    """Кнопка «Отправить отчет»: результат виден плашкой, а не только в журнале."""
+    r = client.post("/report/send", follow_redirects=False)
+    assert r.status_code == 303 and r.headers["location"] == "/?mail=err"
+    page = client.get("/?mail=err").text
+    assert "Отчет не отправлен" in page and "почта не настроена" in page
+    assert "Отчет отправлен на почту" in client.get("/?mail=ok").text

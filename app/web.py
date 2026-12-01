@@ -20,7 +20,7 @@ from .config import VENDOR_NAMES, settings
 from .db import DB
 from .filters import expired, now_msk
 from .kp import VERDICT, kp_docx, report_xlsx, rub
-from .pipeline import Pipeline
+from .pipeline import Pipeline, _mask
 
 log = logging.getLogger(__name__)
 HERE = Path(__file__).parent
@@ -57,6 +57,9 @@ env.globals["VENDOR_NAMES"] = VENDOR_NAMES
 
 def render(name: str, status: int = 200, **ctx) -> HTMLResponse:
     return HTMLResponse(env.get_template(name).render(**ctx), status)
+
+
+_mail_error = ""  # причина последней неудачной отправки – для плашки на дашборде
 
 
 def bucket(r: dict) -> str:
@@ -110,6 +113,9 @@ async def index(request: Request) -> HTMLResponse:
         ),
         s=settings,
         llm=settings.llm_ready,
+        mail=request.query_params.get("mail") or "",
+        mail_to=_mask(settings.report_to),
+        mail_error=_mail_error,
     )
 
 
@@ -153,14 +159,18 @@ async def report(request: Request) -> Response:
 
 
 async def send_report_now(request: Request) -> Response:
+    """Отправить отчет сейчас; результат – плашкой на дашборде (?mail=ok|err)."""
+    global _mail_error
+    _mail_error = ""
     try:
         ok = await pipeline.daily_report(force=True)
     except Exception as e:  # noqa: BLE001
         pipeline.say(f"отчет на почту не отправлен: {e}")
-        ok = False
+        _mail_error, ok = str(e)[:200], False
     if not ok and not settings.mail_ready:
-        pipeline.say("почта не настроена: SMTP_HOST, SMTP_USER, SMTP_PASSWORD, REPORT_TO в .env")
-    return RedirectResponse("/", status_code=303)
+        _mail_error = "почта не настроена: SMTP_HOST, SMTP_USER, SMTP_PASSWORD, REPORT_TO в .env"
+        pipeline.say(_mail_error)
+    return RedirectResponse(f"/?mail={'ok' if ok else 'err'}", status_code=303)
 
 
 async def run_now(request: Request) -> Response:

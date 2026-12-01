@@ -148,7 +148,8 @@ def report_xlsx(rows: list[dict]) -> bytes:
     prepared = []
     for r in rows:
         a, d, kp = r.get("analysis") or {}, r["data"], r.get("kp") or {}
-        conds = kp.get("conditions") or conditions(d, a, kp.get("lines") or [], r.get("verdict") or "")
+        # пересчет, а не kp["conditions"] из момента разбора: срок «больше суток» и разбор оплаты – на сейчас
+        conds = conditions(d, a, kp.get("lines") or [], r.get("verdict") or "")
         ok = sum(1 for _, v in conds if v)
         prepared.append((r, a, d, kp, conds, ok))
     rank = {"fit": 0, "partial": 1, "reject": 2}

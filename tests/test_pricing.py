@@ -80,3 +80,71 @@ def test_payment_days_from_terms():
         "contract_format": "без договора",
     }
     assert all(ok for _, ok in conditions(d, a, [{"matched": True, "note": ""}], "fit"))
+
+
+def test_auto_match_rejects_other_product():
+    """Код подбирает позицию сам, только если найденный продукт разделяет с ней бренд/название
+    (ATOM26112600262: «Secret Net Studio для ОС Linux» находился как Astra Linux, модули Indeed – как РЕД ОС)."""
+    import asyncio
+
+    from app.pricing import _query_words, build_lines
+
+    class Cat:
+        def __init__(self, hit):
+            self.hit, self.queries = hit, []
+
+        async def search(self, q, limit=8):
+            self.queries.append(q)
+            return [self.hit]
+
+        async def variants(self, url):
+            from app.models import Variant
+
+            return [Variant("S1", "x", "", 100.0, 1, 1000, "0", None, url)]
+
+    astra = {
+        "name": "Astra Linux Special Edition",
+        "vendor": "Группа Астра",
+        "url": "https://store.softline.ru/astra/a/",
+    }
+    redos = {
+        "name": "Операционная система РЕД ОС",
+        "vendor": "РЕД СОФТ",
+        "url": "https://store.softline.ru/red/r/",
+    }
+    sns = {
+        "name": "Код безопасности: Secret Net Studio 8",
+        "vendor": "Код безопасности",
+        "url": "https://store.softline.ru/k/s/",
+    }
+    kes = {
+        "name": "Kaspersky Endpoint Security для бизнеса",
+        "vendor": "Kaspersky",
+        "url": "https://store.softline.ru/k/e/",
+    }
+
+    def run(name, hit):
+        cat = Cat(hit)
+        line = asyncio.run(build_lines({"items": [{"name": name, "qty": 60}]}, cat))[0]
+        return line.matched, cat.queries
+
+    sn = "Неисключительные права на программу для ЭВМ Secret Net Studio для ОС Linux"
+    assert run(sn, astra)[0] is False
+    ok, queries = run(sn, sns)
+    assert ok and queries == ["Secret Net Studio Linux"]
+    indeed = "Неисключительные права на дополнительные функциональные возможности Модуль Linux Logon для программы для ЭВМ Indeed Access Manager"
+    assert run(indeed, redos)[0] is False
+    assert run("Продление лицензий антивирусного ПО Касперский Endpoint Security", kes)[0] is True
+    assert _query_words("Лицензия на право использования программы для ЭВМ") == []
+
+
+def test_best_match_skips_wrong_first_hit():
+    from app.pricing import best_match
+
+    found = [
+        {"name": "Программа КриптоПро CSP 5.0", "url": "c"},
+        {"name": "Astra Linux Special Edition", "url": "a"},
+    ]
+    assert best_match("Программное обеспечение Astra Linux Special Edition", found)["url"] == "a"
+    assert best_match("Лицензия СКЗИ «КриптоПро CSP»", found)["url"] == "c"
+    assert best_match("Indeed Access Manager", found) is None

@@ -8,6 +8,67 @@ from .config import Settings
 from .filters import now_msk, vendor_of
 from .models import KpLine, Tender
 
+# канцелярит закупок – выкидываем из запроса в каталог: по нему каталог находит что попало
+BOILER = re.compile(
+    r"^(?:неисключ|прав|прост|прог|эвм|лиценз|использ|предост|переда|приобр|продл|дополн|функцион|возмож|модул"
+    r"|обеспеч|срок|сертиф|подпис|пользов|поставк|оказан|услуг|сопров|техни|поддерж|обновл|средств|информац"
+    r"|хранен|организ|доступ|месяц|год|шт|ед)"
+)
+# общие слова продуктов – в запросе нужны, но совпадение только по ним не доказывает, что продукт тот же
+# («Secret Net Studio для ОС Linux» → Astra Linux)
+GENERIC = re.compile(
+    r"^(?:linux|windows|server|сервер|security|edition|special|standard|enterprise|profession|basic|desktop|suite"
+    r"|endpoint|studio|manager|access|базов|стандарт|расшир|корпор|рабоч|станц|устройств|узл|верси|редакц|защит"
+    r"|систем|операц|комплекс|антивир|бизнес|управлен|центр|пакет)"
+)
+ALIAS = {
+    "касперск": "kaspersky",
+    "доктор": "drweb",
+    "астра": "astra",
+    "криптопро": "crypt",
+    "cryptopro": "crypt",
+}
+
+
+def _query_words(text: str) -> list[str]:
+    """Слова названия без канцелярита – для запроса в каталог."""
+    out = []
+    for w in re.findall(r"[a-zа-яё0-9.]+", text, re.I):
+        low = w.lower().strip(".")
+        if len(low) < 3 or low.isdigit() or low in ("для", "или", "the", "and") or BOILER.match(low):
+            continue
+        out.append(w.strip("."))
+    return out
+
+
+def _key_words(text: str) -> set[str]:
+    """Отличительные слова для сверки: без общих, кириллица брендов → латиница, первые 5 букв."""
+    out = set()
+    for w in _query_words(text):
+        w = w.lower().replace(".", "")
+        if GENERIC.match(w):
+            continue
+        out.add(next((v for k, v in ALIAS.items() if w.startswith(k)), w)[:5])
+    return out
+
+
+def _all_words(text: str) -> set[str]:
+    return {w.lower().replace(".", "")[:5] for w in _query_words(text)}
+
+
+def best_match(item_name: str, found: list[dict]) -> dict | None:
+    """Поиск каталога ранжирует плохо (на «Astra Linux Special Edition» первым идет КриптоПро): из выдачи берем
+    продукт с наибольшим числом общих слов, и только если среди них есть отличительное – бренд или название."""
+    key, words = _key_words(item_name), _all_words(item_name)
+    best, best_score = None, (0, 0)
+    for f in found:
+        hay = f"{f.get('name', '')} {f.get('vendor', '')}"
+        sc = (len(_key_words(hay) & key), len(_all_words(hay) & words))
+        if sc[0] and sc > best_score:
+            best, best_score = f, sc
+    return best
+
+
 PAY_DAYS = re.compile(r"(\d{1,3})\s*\(?[^)\d]{0,25}\)?\s*(?:раб\w*\.?|календ\w*\.?|банков\w*\.?)?\s*дн", re.I)
 
 
@@ -36,13 +97,14 @@ async def build_lines(analysis: dict, catalog: Catalog) -> list[KpLine]:
         note = ""
         if "store.softline.ru" not in url and name:
             # агент не нашел – код пробует поиск по названию позиции сам
-            query = " ".join(re.sub(r"[«»\"()]", " ", name).split()[:6])
+            query = " ".join(_query_words(name)[:6])
             try:
-                found = await catalog.search(query, limit=1)
+                found = await catalog.search(query, limit=6) if query else []
             except Exception:  # noqa: BLE001 – каталог недоступен: строка останется «не найдено»
                 found = []
-            if found:
-                url, note = found[0]["url"], "подобрано автоматически по названию – проверить"
+            hit = best_match(name, found)
+            if hit:
+                url, note = hit["url"], "подобрано автоматически по названию – проверить"
         if "store.softline.ru" in url:
             try:
                 variants = await catalog.variants(url)
@@ -58,6 +120,9 @@ async def build_lines(analysis: dict, catalog: Catalog) -> list[KpLine]:
                         note + "; " if note else ""
                     ) + f"артикул на {v.min_qty}–{v.max_qty} шт., нужно {qty}"
         if not line.matched:
+            note = (
+                "в каталоге без цены – уточнить у вендора" if url and not note.startswith("каталог") else note
+            )
             note = note or "нет в каталоге store.softline.ru"
         line.note = note
         lines.append(line)

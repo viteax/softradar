@@ -7,6 +7,8 @@ from datetime import datetime
 
 import httpx2
 
+from ..gigachat import ssl_context
+
 log = logging.getLogger(__name__)
 
 UA = (
@@ -20,6 +22,7 @@ def client() -> httpx2.AsyncClient:
         headers={"User-Agent": UA, "Accept-Language": "ru-RU,ru;q=0.9"},
         timeout=httpx2.Timeout(30, connect=10),
         follow_redirects=True,
+        verify=ssl_context(),  # системные корни + Минцифры: zakupki.gov.ru (документы 44-ФЗ) на нем
     )
 
 

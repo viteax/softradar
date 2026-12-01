@@ -11,6 +11,12 @@ from . import clean, get, money, ru_datetime
 
 BASE = "https://www.roseltorg.ru"
 NAME = "roseltorg"
+# ссылки на файлы закупки: секции на /file/get/, Росэлторг.Бизнес и корпоративная (business./corp. …/api/v1/documents/),
+# 44-ФЗ – файлы лежат в ЕИС (zakupki.gov.ru/…/filestore/)
+DOC_LINK = re.compile(
+    r"/file/get/.*(?:LotDocuments|RequestDocs|NoticeDocuments)|roseltorg\.ru/api/v1/documents/"
+    r"|zakupki\.gov\.ru/.*filestore/.*download|/procedure/docs/download-archive"
+)
 
 
 def parse_search(html: str) -> list[Tender]:
@@ -87,16 +93,17 @@ def parse_detail(html: str, t: Tender) -> Tender:
     end = text.find("Сервисы для торгов")
     start = max(0, text.find(t.number.split("/")[0]) - 300)
     t.page_text = text[start : end if end > start else start + 12000][:12000]
-    docs = []
+    docs, archives = [], []
     for a in tree.css("a"):
         href = a.attributes.get("href") or ""
-        if "/file/get/" in href and any(
-            k in href for k in ("LotDocuments", "RequestDocs", "NoticeDocuments")
-        ):
-            name = clean(a.text()) or href.rsplit("/", 1)[-1]
-            if "Скачать все" in name:
-                continue
-            docs.append(Doc(name=name, url=href))
+        if not DOC_LINK.search(href):
+            continue
+        name = clean(a.attributes.get("title") or "") or clean(a.text()) or href.rsplit("/", 1)[-1]
+        if "Скачать все" in name or "download-archive" in href or "documents/archive" in href:
+            archives.append(Doc(name=name, url=urljoin(BASE, href)))
+            continue
+        docs.append(Doc(name=name, url=urljoin(BASE, href)))
+    docs = docs or archives  # архив «все документы» – только если отдельных файлов нет
     seen = set()
     t.docs = [d for d in docs if not (d.url in seen or seen.add(d.url))]
     m = re.search(r"Прием заявок\s*до\s*([\d.]+\s*[\d:]+)", t.page_text)

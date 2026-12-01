@@ -1,8 +1,11 @@
+import io
+import zipfile
 from pathlib import Path
 
 from app.catalog import parse_search as catalog_search
 from app.catalog import parse_variants, pick_variant
 from app.docs import extract
+from app.models import Tender
 from app.sources import fabrikant, money, roseltorg, ru_datetime
 
 F = Path(__file__).parent / "fixtures"
@@ -74,3 +77,31 @@ def test_extract_payment():
     t = "Оплата производится в течение 10 (десяти) рабочих дней с момента получения лицензии."
     c = extract_conditions(t)
     assert c["payment_days"] == 10 and c["prepayment"] is False and "10" in c["payment_terms"]
+
+
+def test_roseltorg_doc_links_all_sections():
+    """Росэлторг.Бизнес/корпоративная – api/v1/documents, 44-ФЗ – файлы в ЕИС; архив – только без отдельных файлов."""
+    html = """<html><body><div>B2711261409575</div>
+    <a class="documents__link file-docx" href="https://business.roseltorg.ru/api/v1/documents/6e30"
+       title="Техническое задание.docx">Техническое задание.docx</a>
+    <a class="documents__link" href="https://business.roseltorg.ru/api/v1/documents/archive?procedure=fc"
+       title="[B2711261409575] Документы по процедуре">архив</a>
+    <a class="lot-docs__file" href="https://zakupki.gov.ru/44fz/filestore/public/1.0/download/priz/file.html?uid=01A2"
+       title="Описание объекта закупки"><span>Описание объекта закупки</span></a>
+    <a href="/sites/default/files/css/x.css">css</a>
+    </body></html>"""
+    t = roseltorg.parse_detail(html, Tender(source="roseltorg", number="B2711261409575", url="u", title=""))
+    assert [d.name for d in t.docs] == ["Техническое задание.docx", "Описание объекта закупки"]
+    only_archive = '<html><body><a href="/procedure/docs/download-archive?number=326">Скачать все документы</a></body></html>'
+    t = roseltorg.parse_detail(only_archive, Tender(source="roseltorg", number="326", url="u", title=""))
+    assert [d.url for d in t.docs] == ["https://www.roseltorg.ru/procedure/docs/download-archive?number=326"]
+
+
+def test_zip_reads_documents_inside():
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as z:
+        z.writestr("Документация/ТЗ.docx", (F / "tz.docx").read_bytes())
+        z.writestr("readme.png", b"\x89PNG")
+    text = extract(buf.getvalue(), "Документы.zip")
+    assert "=== Документация/ТЗ.docx ===" in text
+    assert "Kaspersky EDR" in text

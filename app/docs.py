@@ -11,7 +11,8 @@ from .db import DB
 from .sources import get
 
 log = logging.getLogger(__name__)
-MAX_BYTES = 8 * 1024 * 1024
+MAX_BYTES = 30 * 1024 * 1024  # архив «все документы» бывает больше 10 МБ, обрезанный zip не читается
+MEMBER_BYTES = 12 * 1024 * 1024
 MAX_CHARS = 40000
 
 
@@ -58,7 +59,38 @@ def _ole_text(data: bytes) -> str:
     return "\n".join(r.decode("utf-16le", "ignore") for r in runs)
 
 
-def extract(data: bytes, name: str) -> str:
+DOC_EXT = (".docx", ".doc", ".xlsx", ".pdf", ".rtf", ".txt", ".zip")
+
+
+def _zip(data: bytes, depth: int) -> str:
+    """Архив документации: текст каждого документа внутри, с заголовком-именем, поровну делим лимит."""
+    z = zipfile.ZipFile(io.BytesIO(data))
+    infos = [
+        i
+        for i in z.infolist()
+        if not i.is_dir() and i.filename.lower().endswith(DOC_EXT) and i.file_size <= MEMBER_BYTES
+    ]
+    if not infos:
+        return f"[архив без документов: {', '.join(z.namelist()[:20])}]"
+    share = max(6000, MAX_CHARS // len(infos))
+    parts = []
+    for i in infos:
+        text = tidy(extract(z.read(i), i.filename, depth + 1))[:share]
+        parts.append(f"=== {_zip_name(i)} ===\n{text}")
+    return "\n".join(parts)
+
+
+def _zip_name(i: zipfile.ZipInfo) -> str:
+    """Имена в zip из Windows – в cp866 без флага UTF-8, zipfile читает их как cp437."""
+    if i.flag_bits & 0x800:
+        return i.filename
+    try:
+        return i.filename.encode("cp437").decode("cp866")
+    except UnicodeError:
+        return i.filename
+
+
+def extract(data: bytes, name: str, depth: int = 0) -> str:
     low = name.lower()
     head = data[:8]
     try:
@@ -70,6 +102,8 @@ def extract(data: bytes, name: str) -> str:
                 return _docx(data)
             if any(n.startswith("xl/") for n in names):
                 return _xlsx(data)
+            if depth < 2:
+                return _zip(data, depth)
             return f"[архив: {', '.join(names[:20])}]"
         if head.startswith(b"\xd0\xcf\x11\xe0"):
             return _ole_text(data)
@@ -101,7 +135,8 @@ async def fetch_text(http: httpx2.AsyncClient, db: DB, url: str, name: str) -> s
     except Exception as e:  # noqa: BLE001
         return f"[документ недоступен: {e}]"
     text = tidy(extract(data, name))
-    db.cache_put(key, text)
+    if not text.startswith("[не удалось"):  # сбой разбора не кэшируем – после исправления перечитаем
+        db.cache_put(key, text)
     return text
 
 

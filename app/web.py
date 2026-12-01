@@ -16,9 +16,9 @@ from starlette.responses import HTMLResponse, JSONResponse, PlainTextResponse, R
 from starlette.routing import Mount, Route
 from starlette.staticfiles import StaticFiles
 
-from .config import settings
+from .config import VENDOR_NAMES, settings
 from .db import DB
-from .filters import now_msk
+from .filters import expired, now_msk
 from .kp import VERDICT, kp_docx, report_xlsx, rub
 from .pipeline import Pipeline
 
@@ -52,6 +52,7 @@ env.filters.update(
     q=lambda x: quote(str(x), safe=""),
 )
 env.globals["VERDICT"] = VERDICT
+env.globals["VENDOR_NAMES"] = VENDOR_NAMES
 
 
 def render(name: str, status: int = 200, **ctx) -> HTMLResponse:
@@ -59,6 +60,8 @@ def render(name: str, status: int = 200, **ctx) -> HTMLResponse:
 
 
 def bucket(r: dict) -> str:
+    if r.get("verdict") in ("fit", "partial") and expired(r.get("data") or {}):
+        return "expired"
     if r.get("verdict") in ("fit", "partial", "reject"):
         return r["verdict"]
     return "queue" if r.get("filter_ok") else "filtered"
@@ -67,7 +70,14 @@ def bucket(r: dict) -> str:
 async def index(request: Request) -> HTMLResponse:
     rows = db.tenders()
     tab = request.query_params.get("tab") or ""
-    groups: dict[str, list] = {"fit": [], "partial": [], "reject": [], "queue": [], "filtered": []}
+    groups: dict[str, list] = {
+        "fit": [],
+        "partial": [],
+        "reject": [],
+        "queue": [],
+        "filtered": [],
+        "expired": [],
+    }
     for r in rows:
         groups[bucket(r)].append(r)
     if tab not in groups:
@@ -133,7 +143,7 @@ async def kp_file(request: Request) -> Response:
 
 
 async def report(request: Request) -> Response:
-    rows = [r for r in db.tenders() if r.get("analyzed")]
+    rows = [r for r in db.tenders() if r.get("analyzed") and not expired(r["data"])]
     name = f"softradar_report_{datetime.now():%Y-%m-%d_%H%M}.xlsx"
     return Response(
         report_xlsx(rows),

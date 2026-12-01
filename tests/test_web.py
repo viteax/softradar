@@ -31,3 +31,18 @@ def test_add_url_form():
     # форма ручного ввода парсится (нужен python-multipart), чужая ссылка – понятная ошибка
     r = client.post("/add", data={"url": "https://example.com/x"})
     assert r.status_code == 400
+
+
+def test_expired_out_of_fit():
+    """Закупка с истекшим приемом КП – во вкладке «Срок истек», а не в «Подходят»."""
+    from datetime import timedelta
+
+    from app.filters import expired, now_msk
+    from app.web import bucket
+
+    past = (now_msk() - timedelta(hours=1)).replace(tzinfo=None).isoformat()
+    future = (now_msk() + timedelta(days=2)).replace(tzinfo=None).isoformat()
+    assert expired({"deadline": past}) and not expired({"deadline": future}) and not expired({})
+    assert bucket({"verdict": "fit", "data": {"deadline": past}}) == "expired"
+    assert bucket({"verdict": "fit", "data": {"deadline": future}}) == "fit"
+    assert bucket({"verdict": "reject", "data": {"deadline": past}}) == "reject"

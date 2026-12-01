@@ -29,6 +29,21 @@ KEY_VENDORS = {
     "redsoft": ["редсофт", "red soft", "ред ос", "redos", "red os", "ред база"],
 }
 
+VENDOR_NAMES = {
+    "astra": "Astra (Группа Астра)",
+    "contentai": "Content AI",
+    "cryptopro": "КриптоПро",
+    "cyberprotect": "Киберпротект",
+    "drweb": "Dr.Web",
+    "kaspersky": "Kaspersky",
+    "pro32": "PRO32",
+    "usergate": "UserGate",
+    "yandex": "Яндекс",
+    "basalt": "Базальт СПО",
+    "positive": "Positive Technologies",
+    "redsoft": "РЕД СОФТ",
+}
+
 # Поисковые запросы к площадкам: общие формулировки закупок ПО + ключевые вендоры.
 DEFAULT_QUERIES = (
     "программное обеспечение,лицензии программного обеспечения,неисключительных прав программного,"

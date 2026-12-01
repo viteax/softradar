@@ -129,3 +129,11 @@ def check(t: Tender, max_price: float) -> tuple[bool, list[str]]:
     if ok and t.price is None:
         reasons.append("НМЦ не указана – оценим по каталогу")
     return ok, reasons
+
+
+def expired(d: dict) -> bool:
+    """Прием КП уже закончился – подавать нечего, в «Подходят» и отчет не показываем."""
+    try:
+        return bool(d.get("deadline")) and datetime.fromisoformat(str(d["deadline"])) < now_msk()
+    except ValueError:
+        return False

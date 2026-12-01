@@ -232,7 +232,7 @@ class Pipeline:
             now_msk().hour < self.s.report_hour or self.db.cache_get("report_sent:" + today, 86400 * 2)
         ):
             return False
-        rows = [r for r in self.db.tenders() if r.get("analyzed")]
+        rows = [r for r in self.db.tenders() if r.get("analyzed") and not filters.expired(r["data"])]
         await send_report(self.s, rows, report_xlsx(rows))
         self.db.cache_put("report_sent:" + today, "1")
         self.say(f"отчет отправлен на {self.s.report_to}")

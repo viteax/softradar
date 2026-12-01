@@ -22,12 +22,12 @@
   {% if s.mail_ready %}<form method="post" action="/report/send" style="display:inline"><button class="btn">✉ Отправить отчет на почту</button></form>{% endif %}
 </div>
 <p class="progress {% if running %}on{% endif %}" id="progress">
-  {% if running %}{{ progress }}{% elif last_run %}Последний прогон: {{ last_run.started|ts }}{% if last_run.stats %} – найдено {{ last_run.stats.found }}, прошли фильтр {{ last_run.stats.passed }}, разобрано {{ last_run.stats.analyzed }}, подходит {{ last_run.stats.fit }}{% endif %}{% if last_run.error %} · ошибка: {{ last_run.error }}{% endif %}{% else %}Прогонов еще не было{% endif %}
+  {% if running %}{{ progress }}{% elif last_run %}Последний прогон: {{ last_run.started|ts }}{% if last_run.stats %} – найдено {{ last_run.stats.found }}, прошли фильтр {{ last_run.stats.passed }}, {% if last_run.stats.analyzed %}разобрано агентом {{ last_run.stats.analyzed }}, подходит {{ last_run.stats.fit }}{% else %}новых нет – все уже разобраны агентом{% endif %}{% endif %}{% if last_run.error %} · ошибка: {{ last_run.error }}{% endif %}{% else %}Прогонов еще не было{% endif %}
   {% if not llm %} · <b>LLM не настроен</b>{% endif %}
 </p>
 
 <div class="tabs">
-  {% for k, label in [("fit","Подходят"),("partial","Частично"),("queue","Ждут анализа"),("reject","Не подходят"),("filtered","Отсеяны фильтром")] %}
+  {% for k, label in [("fit","Подходят"),("partial","Частично"),("queue","Ждут анализа"),("reject","Не подходят"),("filtered","Отсеяны фильтром"),("expired","Срок истек")] %}
   <a href="/?tab={{ k }}" class="{{ 'on' if tab == k }}">{{ label }}<span class="n">{{ groups[k]|length }}</span></a>
   {% endfor %}
 </div>

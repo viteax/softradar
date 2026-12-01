@@ -31,7 +31,7 @@
         <dt>Только для МСП</dt><dd>{{ {True: "да", False: "нет"}.get(a.msp_only if a.msp_only is not none else d.msp_only, "не указано") }}</dd>
         <dt>Решение агента</dt><dd>{{ a.decision or "–" }}{% if a.decision_reason %} <span class="small">– {{ a.decision_reason }}</span>{% endif %}</dd>
         <dt>ИНН заказчика</dt><dd>{{ a.customer_inn or "–" }}</dd>
-        <dt>Вендор</dt><dd>{{ a.vendor or "–" }}</dd>
+        <dt>Вендор</dt><dd>{{ a.vendor or VENDOR_NAMES.get(eco.vendor_key or "") or "–" }}</dd>
       </dl>
     </div>
 

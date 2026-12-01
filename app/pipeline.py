@@ -24,6 +24,14 @@ from .pricing import build_lines, conditions, economics, score
 from .sources import client, fabrikant, roseltorg
 
 log = logging.getLogger(__name__)
+
+
+def _mask(email: str) -> str:
+    """Журнал виден на дашборде и в /api/status – адрес менеджера целиком не показываем."""
+    name, _, domain = email.partition("@")
+    return f"{name[:1]}***@{domain}" if domain else "менеджера"
+
+
 SOURCES = {"roseltorg": roseltorg, "fabrikant": fabrikant}
 
 
@@ -250,7 +258,7 @@ class Pipeline:
         rows = [r for r in self.db.tenders() if r.get("analyzed") and not filters.expired(r["data"])]
         await send_report(self.s, rows, report_xlsx(rows))
         self.db.cache_put("report_sent:" + today, "1")
-        self.say(f"отчет отправлен на {self.s.report_to}")
+        self.say(f"отчет отправлен на почту {_mask(self.s.report_to)}")
         return True
 
     async def loop(self) -> None:

@@ -170,3 +170,10 @@ def test_add_by_url_takes_nmc_from_search(monkeypatch):
     bare = Tender(source="roseltorg", number="0325200000226000287", url="u", title="")
     got = asyncio.run(P.Pipeline._card(stub, bare))
     assert got.price == 449276.0 and got.title == "Продление"
+
+
+def test_mask_email():
+    from app.pipeline import _mask
+
+    assert _mask("manager@example.com") == "m***@example.com"
+    assert _mask("") == "менеджера"

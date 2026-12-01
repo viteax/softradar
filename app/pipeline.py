@@ -203,6 +203,20 @@ class Pipeline:
                 )
             return stats
 
+    async def _card(self, t: Tender) -> Tender:
+        """НМЦ, заказчик, способ и срок есть только в поисковой выдаче, в карточке процедуры их нет:
+        ищем закупку по номеру, а если не нашли – берем то, что уже знаем из базы."""
+        if t.source == "roseltorg":
+            try:
+                for found in await roseltorg.search(self.http, t.number, 1, 10**12):
+                    if found.number.split("/")[0] == t.number:
+                        found.url = found.url or t.url
+                        return found
+            except Exception as e:  # noqa: BLE001 – без выдачи разберем по карточке
+                log.warning("поиск %s по номеру: %s", t.number, e)
+        known = self.db.tender(t.key)
+        return Tender.from_dict(known["data"]) if known else t
+
     async def add_by_url(self, url: str) -> str:
         """Разобрать закупку по ссылке (менеджер прислал сам). Возвращает ключ."""
         url = url.strip()
@@ -215,6 +229,7 @@ class Pipeline:
             )
         else:
             raise ValueError("поддерживаются ссылки roseltorg.ru/procedure/… и fabrikant.ru")
+        t = await self._card(t)
         t = await self.enrich(t)
         if not t.title:
             m = re.search(r"Наименование процедуры\s*\n([^\n]+)", t.page_text)

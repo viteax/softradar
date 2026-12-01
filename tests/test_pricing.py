@@ -148,3 +148,25 @@ def test_best_match_skips_wrong_first_hit():
     assert best_match("Программное обеспечение Astra Linux Special Edition", found)["url"] == "a"
     assert best_match("Лицензия СКЗИ «КриптоПро CSP»", found)["url"] == "c"
     assert best_match("Indeed Access Manager", found) is None
+
+
+def test_add_by_url_takes_nmc_from_search(monkeypatch):
+    """«Разобрать» по ссылке: НМЦ и заказчик – из поисковой выдачи (в карточке процедуры их нет)."""
+    import asyncio
+    from types import SimpleNamespace
+
+    from app import pipeline as P
+
+    card = Tender(
+        source="roseltorg", number="0325200000226000287", url="https://x/1", title="Продление", price=449276.0
+    )
+
+    async def fake_search(http, query, pages, max_price):
+        assert query == "0325200000226000287" and max_price > 10**9
+        return [card]
+
+    monkeypatch.setattr(P.roseltorg, "search", fake_search)
+    stub = SimpleNamespace(http=None, db=SimpleNamespace(tender=lambda key: None))
+    bare = Tender(source="roseltorg", number="0325200000226000287", url="u", title="")
+    got = asyncio.run(P.Pipeline._card(stub, bare))
+    assert got.price == 449276.0 and got.title == "Продление"

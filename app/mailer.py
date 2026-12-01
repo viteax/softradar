@@ -5,13 +5,19 @@ import smtplib
 import ssl
 from datetime import datetime
 from email.message import EmailMessage
+from email.utils import formataddr, formatdate, make_msgid
 
 from .config import Settings
 
 
 def _send(s: Settings, subject: str, body: str, data: bytes, filename: str) -> None:
     msg = EmailMessage()
-    msg["Subject"], msg["From"], msg["To"] = subject, s.smtp_from or s.smtp_user, s.report_to
+    sender = s.smtp_from or s.smtp_user
+    # без Date, Message-ID и имени отправителя Gmail кладет письмо в спам
+    msg["Subject"], msg["To"] = subject, s.report_to
+    msg["From"] = sender if "<" in sender else formataddr(("СофтРадар", sender))
+    msg["Date"] = formatdate(localtime=True)
+    msg["Message-ID"] = make_msgid(domain=sender.rsplit("@", 1)[-1].strip("> ") or None)
     msg.set_content(body)
     msg.add_attachment(
         data,

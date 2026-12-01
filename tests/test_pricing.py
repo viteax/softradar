@@ -177,3 +177,41 @@ def test_mask_email():
 
     assert _mask("manager@example.com") == "m***@example.com"
     assert _mask("") == "менеджера"
+
+
+def test_mail_headers(monkeypatch):
+    """Письмо с Date, Message-ID и именем отправителя – без них Gmail кладет отчет в спам."""
+    from app import mailer
+    from app.config import Settings
+
+    sent = {}
+
+    class FakeSMTP:
+        def __init__(self, *a, **kw):
+            pass
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+        def login(self, *a):
+            pass
+
+        def send_message(self, msg):
+            sent["msg"] = msg
+
+    monkeypatch.setattr(mailer.smtplib, "SMTP_SSL", FakeSMTP)
+    s = Settings()
+    s.smtp_host, s.smtp_port, s.smtp_user, s.smtp_password, s.report_to = (
+        "h",
+        465,
+        "bot@yandex.ru",
+        "p",
+        "m@x.ru",
+    )
+    mailer._send(s, "Тема", "текст", b"x", "r.xlsx")
+    m = sent["msg"]
+    assert m["Date"] and m["Message-ID"].endswith("@yandex.ru>")
+    assert "bot@yandex.ru" in m["From"] and m["From"] != "bot@yandex.ru"

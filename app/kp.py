@@ -143,7 +143,7 @@ VERDICT = {"fit": "Подходит – КП готово", "partial": "Част
 
 def report_xlsx(rows: list[dict]) -> bytes:
     """Отчет менеджеру по брифингу: наверху «5 из 5», затем по вердикту, баллу и близости срока подачи."""
-    from .pricing import conditions
+    from .pricing import conditions, payment_days
 
     prepared = []
     for r in rows:
@@ -218,7 +218,7 @@ def report_xlsx(rows: list[dict]) -> bytes:
                 round((eco.get("margin_pct") or 0) * 100, 1) if eco else None,
                 a.get("payment_terms"),
                 {True: "да", False: "нет"}.get(a.get("prepayment"), "?"),
-                a.get("payment_days"),
+                payment_days(a),
                 a.get("contract_format"),
                 {True: "есть", False: "нет"}.get(a.get("has_tz"), "?"),
                 a.get("kp_validity_days"),

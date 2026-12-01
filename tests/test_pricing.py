@@ -61,3 +61,22 @@ def test_conditions_five():
     assert all(ok for _, ok in conditions(d, a, lines, "fit"))
     a2 = a | {"prepayment": False, "payment_days": 30}
     assert sum(ok for _, ok in conditions(d, a2, lines, "fit")) == 4
+
+
+def test_payment_days_from_terms():
+    """Агент часто пишет условия текстом, а число дней не заполняет – берем из текста."""
+    from app.pricing import conditions, payment_days
+
+    assert payment_days({"payment_days": 10}) == 10
+    assert payment_days({"payment_terms": "Оплата в течение 7 календарных дней с момента подписания"}) == 7
+    assert payment_days({"payment_terms": "С отсрочкой платежа на 1 раб. дн."}) == 1
+    assert payment_days({"payment_terms": "в течение 10 (десяти) рабочих дней"}) == 10
+    assert payment_days({"payment_terms": "Оплата по контракту, обеспечение контракта 30"}) is None
+    assert payment_days({"payment_terms": "не указано"}) is None
+    d = {"deadline": "2099-01-01T10:00:00"}
+    a = {
+        "has_tz": False,
+        "payment_terms": "Оплата в течение 7 календарных дней",
+        "contract_format": "без договора",
+    }
+    assert all(ok for _, ok in conditions(d, a, [{"matched": True, "note": ""}], "fit"))

@@ -8,6 +8,17 @@ from .config import Settings
 from .filters import now_msk, vendor_of
 from .models import KpLine, Tender
 
+PAY_DAYS = re.compile(r"(\d{1,3})\s*\(?[^)\d]{0,25}\)?\s*(?:раб\w*\.?|календ\w*\.?|банков\w*\.?)?\s*дн", re.I)
+
+
+def payment_days(a: dict) -> int | None:
+    """Дни оплаты: из поля агента, а если он его не заполнил – из текста условий оплаты."""
+    days = a.get("payment_days")
+    if isinstance(days, int | float) and not isinstance(days, bool):
+        return int(days)
+    m = PAY_DAYS.search(str(a.get("payment_terms") or ""))
+    return int(m.group(1)) if m else None
+
 
 async def build_lines(analysis: dict, catalog: Catalog) -> list[KpLine]:
     lines: list[KpLine] = []
@@ -130,7 +141,7 @@ def score(t: Tender, a: dict, lines: list[KpLine], eco: dict, s: Settings) -> tu
         why.append(f"✓ оценка маржи {mp:.0%} (+{add})")
     elif eco["total_catalog"]:
         why.append(f"✗ маржа {mp:.0%} ниже порога {s.min_margin:.0%}")
-    days = a.get("payment_days") or 0
+    days = payment_days(a) or 0
     if a.get("prepayment"):
         pts += 10
         why.append("✓ предоплата (+10)")
@@ -178,7 +189,7 @@ def conditions(d: dict, a: dict, lines: list[dict], verdict: str) -> list[tuple[
     """5 условий менеджера (брифинг): наверху отчета – закупки «5 из 5». Работает на сохраненных данных."""
     from datetime import datetime
 
-    days = a.get("payment_days")
+    days = payment_days(a)
     pay_ok = bool(a.get("prepayment")) or (isinstance(days, int | float) and 0 < days <= 7)
     hours = None
     if d.get("deadline"):

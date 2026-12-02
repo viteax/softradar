@@ -1,5 +1,5 @@
 :root {
-  --red: #c8102e; --red-soft: #fdecef; --ink: #1d1f24; --muted: #5f6673; --line: #e5e7eb;
+  --red: #c8102e; --red-soft: #fdecef; --ink: #1d1f24; --muted: #4b5563; --line: #e5e7eb;
   --bg: #f6f7f9; --card: #fff; --green: #0e7353; --green-soft: #e6f4ee; --amber: #855a00;
   --amber-soft: #fff4d6; --gray-soft: #f0f1f3;
 }
@@ -22,7 +22,7 @@ h2 { font-size: 17px; margin: 0 0 12px; }
 .kpis { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); margin-bottom: 18px; }
 .kpi { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
 .kpi .v { font-size: 26px; font-weight: 700; letter-spacing: -.5px; }
-.kpi .l { color: var(--muted); font-size: 12.5px; }
+.kpi .l { color: var(--muted); font-size: 13.5px; font-weight: 500; }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
 .actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 16px; }
 .btn { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: #fff;
@@ -32,7 +32,7 @@ h2 { font-size: 17px; margin: 0 0 12px; }
 .btn[disabled] { opacity: .55; cursor: default; }
 form.inline { display: flex; gap: 8px; flex: 1; min-width: 280px; }
 input[type=url] { flex: 1; padding: 8px 12px; border: 1px solid var(--line); border-radius: 9px; font: inherit; }
-.progress { color: var(--muted); font-size: 13px; }
+.progress { color: var(--muted); font-size: 13.5px; }
 .progress.on::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%;
   background: var(--red); margin-right: 6px; animation: pulse 1s infinite; }
 @keyframes pulse { 50% { opacity: .2; } }
@@ -45,14 +45,14 @@ input[type=url] { flex: 1; padding: 8px 12px; border: 1px solid var(--line); bor
 table { width: 100%; border-collapse: collapse; }
 .tbl { background: var(--card); border: 1px solid var(--line); border-top: 0; border-radius: 0 0 12px 12px;
   overflow-x: auto; }
-.tbl th { text-align: left; font-size: 12px; color: var(--muted); font-weight: 600; padding: 10px 12px;
+.tbl th { text-align: left; font-size: 12.5px; color: var(--muted); font-weight: 600; padding: 10px 12px;
   border-bottom: 1px solid var(--line); white-space: nowrap; }
 .tbl td { padding: 11px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
 .tbl tr:last-child td { border-bottom: 0; }
 .tbl tr:hover td { background: #fafafb; }
 .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .title { font-weight: 600; color: var(--ink); }
-.small { font-size: 12.5px; color: var(--muted); }
+.small { font-size: 13px; color: var(--muted); }
 .score { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
   font-weight: 700; background: var(--gray-soft); }
 .score.hi { background: var(--green-soft); color: var(--green); }
@@ -85,7 +85,7 @@ details summary { cursor: pointer; color: var(--muted); }
 .eco .kpi .v { font-size: 20px; }
 body { min-height: 100vh; display: flex; flex-direction: column; }
 main.wrap { flex: 1 0 auto; width: 100%; padding-bottom: 48px; }
-.site-footer { background: #fff; border-top: 1px solid var(--line); color: var(--muted); font-size: 12.5px; }
+.site-footer { background: #fff; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
 .site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px;
   padding-top: 18px; padding-bottom: 18px; }
 .site-footer b { color: var(--ink); }
@@ -118,7 +118,7 @@ th.sortable.on a { color: var(--ink); }
 th.sortable .arr { color: var(--red); }
 .chip.link { background: var(--gray-soft); color: var(--ink); }
 .chip.link:hover { text-decoration: none; background: #e6e8eb; }
-.chip.link .badge { padding: 0 5px; font-size: 11px; }
+.chip.link .badge { padding: 0 5px; font-size: 12px; }
 .tbl th.num { text-align: right; }
 .settings .tbl { max-width: 560px; border-top: 1px solid var(--line); border-radius: 12px; margin-bottom: 14px; }
 .settings .tbl td { vertical-align: middle; padding: 7px 12px; }

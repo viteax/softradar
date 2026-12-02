@@ -6,15 +6,15 @@
 пересчитываются сразу – без повторного обращения к модели.</p>
 {% if done is not none %}<div class="notice ok">✓ Сохранено{% if done == "after" %} – идет прогон, закупки пересчитаются сразу после него{% else %}, пересчитано закупок: {{ done }}{% endif %}</div>
 <script>history.replaceState(null, "", location.pathname);</script>{% endif %}
-<form method="post" action="/settings">
+<form class="settings" method="post" action="/settings">
 <div class="tbl"><table>
   <tr><th>Вендор</th><th class="num">Скидка партнера, %</th></tr>
   {% for k, v in s.discounts.items() %}
   <tr><td>{{ VENDOR_NAMES.get(k) or ("прочие вендоры" if k == "other" else k) }}</td>
-      <td class="num"><input name="d_{{ k }}" value="{{ "%g"|format(v * 100) }}" inputmode="decimal" size="5" style="text-align:right"></td></tr>
+      <td class="num"><input name="d_{{ k }}" value="{{ "%g"|format(v * 100) }}" inputmode="decimal"></td></tr>
   {% endfor %}
   <tr><td><b>Минимальная маржа</b> для «подходит на 100%»</td>
-      <td class="num"><input name="min_margin" value="{{ "%g"|format(s.min_margin * 100) }}" inputmode="decimal" size="5" style="text-align:right"></td></tr>
+      <td class="num"><input name="min_margin" value="{{ "%g"|format(s.min_margin * 100) }}" inputmode="decimal"></td></tr>
 </table></div>
 <p><button class="btn primary">Сохранить и пересчитать</button></p>
 </form>

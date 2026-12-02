@@ -58,11 +58,11 @@
     <td>
       {% if not (h.new or h.analyzed or h.expired) %}<span class="small">без изменений – новых закупок нет</span>{% endif %}
       {% if h.new %}<div><b>+{{ h.new|length }} новых</b>{% if h.new|length != h.new_passed %} <span class="small">(прошли фильтр {{ h.new_passed }})</span>{% endif %}:
-        {% for r in h.new[:8] %}<a class="chip" href="/t/{{ r.key|q }}">{{ r.data.title[:50] }}</a>{% endfor %}{% if h.new|length > 8 %}<span class="small">и еще {{ h.new|length - 8 }}</span>{% endif %}</div>{% endif %}
+        {% for r in h.new[:8] %}<a class="chip link" href="/t/{{ r.key|q }}">{{ r.data.title[:50] }}</a>{% endfor %}{% if h.new|length > 8 %}<span class="small">и еще {{ h.new|length - 8 }}</span>{% endif %}</div>{% endif %}
       {% if h.analyzed %}<div><b>разобрано агентом {{ h.analyzed|length }}</b>:
-        {% for r in h.analyzed[:8] %}<a class="chip" href="/t/{{ r.key|q }}">{% if r.verdict %}<span class="badge {{ r.verdict }}">{{ VERDICT[r.verdict] }}{% if r.score is not none %} {{ r.score|round|int }}{% endif %}</span> {% endif %}{{ r.data.title[:45] }}</a>{% endfor %}{% if h.analyzed|length > 8 %}<span class="small">и еще {{ h.analyzed|length - 8 }}</span>{% endif %}</div>{% endif %}
+        {% for r in h.analyzed[:8] %}<a class="chip link" href="/t/{{ r.key|q }}">{% if r.verdict %}<span class="badge {{ r.verdict }}">{{ VERDICT[r.verdict] }}{% if r.score is not none %} {{ r.score|round|int }}{% endif %}</span> {% endif %}{{ r.data.title[:45] }}</a>{% endfor %}{% if h.analyzed|length > 8 %}<span class="small">и еще {{ h.analyzed|length - 8 }}</span>{% endif %}</div>{% endif %}
       {% if h.expired %}<div><b>истек прием КП: {{ h.expired|length }}</b>:
-        {% for r in h.expired[:8] %}<a class="chip" href="/t/{{ r.key|q }}">{{ r.data.title[:50] }}</a>{% endfor %}</div>{% endif %}
+        {% for r in h.expired[:8] %}<a class="chip link" href="/t/{{ r.key|q }}">{{ r.data.title[:50] }}</a>{% endfor %}</div>{% endif %}
     </td>
   </tr>
   {% endfor %}
@@ -73,7 +73,7 @@
 <table>
   {% macro th(key, label, cls="", tip="") %}{% set desc = sorts[key] %}{% set cur = sort.lstrip("-") == key %}
   {% set nxt = ("" if desc else "-") ~ key if cur and sort.startswith("-") == desc else ("-" if desc else "") ~ key %}
-  <th class="{{ cls }} sortable"{% if tip %} title="{{ tip }}"{% endif %}><a href="/?tab={{ tab }}{{ base_qs }}&sort={{ nxt }}">{{ label }}{% if cur %} {{ "▼" if sort.startswith("-") else "▲" }}{% endif %}</a></th>{% endmacro %}
+  <th class="{{ cls }} sortable{{ ' on' if cur }}"{% if tip %} title="{{ tip }}"{% endif %}><a href="/?tab={{ tab }}{{ base_qs }}&sort={{ nxt }}">{{ label }}{% if cur %} <span class="arr">{{ "▼" if sort.startswith("-") else "▲" }}</span>{% endif %}</a></th>{% endmacro %}
 <tr>{{ th("score", "Балл") }}{{ th("cond", "Условия", tip="Условия менеджера с брифинга, из 5") }}{{ th("title", "Закупка") }}{{ th("nmc", "НМЦ, ₽", "num") }}{{ th("kp", "КП, ₽", "num") }}{{ th("margin", "Маржа", "num") }}{{ th("deadline", "Прием КП до") }}{{ th("terms", "Условия и риски", tip="Сначала предоплата, затем меньше рисков") }}</tr>
   {% for r in rows %}{% set d = r.data %}{% set a = r.analysis or {} %}{% set eco = (r.kp or {}).economics or {} %}
   <tr>

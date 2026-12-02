@@ -227,3 +227,29 @@ def test_negative_margin_flagged():
     assert eco["margin_pct"] < 0 and "проверить позиции" in eco["note"]
     pts, verdict, why = score(t, a, lines, eco, s)
     assert verdict == "partial" and any("маржа отрицательная" in w for w in why)
+
+
+def test_software_filter_false_positives():
+    from app.filters import is_software
+    from app.models import Tender
+
+    def soft(title: str) -> bool:
+        return is_software(Tender(source="eis", number="1", url="", title=title))
+
+    # не ПО: лекарства, железо, Консультант, офисные товары
+    assert not soft(
+        "Поставка лекарственного препарата Невирапин … в сочетании с антивирусными лекарственными препаратами"
+    )
+    assert not soft("Поставка программно-аппаратного комплекса межсетевого экрана")
+    assert not soft(
+        "Оказание услуг по адаптации и сопровождению экземпляров Систем КонсультантПлюс на основе лицензии"
+    )
+    assert not soft("Поставка медицинского оборудования: Стол операционный офтальмологический")
+    assert not soft("Поставка бумаги для офисной техники")
+    assert not soft("Подарочный сертификат-открытка Ozon")
+    # ПО
+    assert soft("Продление лицензий антивирусного программного обеспечения")
+    assert soft("Поставка антивируса для рабочих станций")
+    assert soft("Лицензия на операционную систему специального назначения")
+    assert soft("Предоставление права использования офисного пакета МойОфис")
+    assert soft("Оказание услуг по предоставлению ключей активации сервиса технической поддержки Континент")

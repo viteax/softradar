@@ -7,6 +7,7 @@ import logging
 import re
 import time
 from dataclasses import asdict
+from datetime import timedelta
 
 from . import filters
 from .agent import Agent
@@ -208,7 +209,8 @@ class Pipeline:
                     stats["passed"] += ok
                 self.say(f"прошли фильтры {stats['passed']} из {stats['found']}; анализ агентом")
                 limit = self.s.max_analyze_per_run if analyze_limit is None else analyze_limit
-                for row in self.db.to_analyze(limit):
+                open_after = (now_msk() + timedelta(hours=2)).isoformat(timespec="seconds")
+                for row in self.db.to_analyze(limit, open_after):
                     try:
                         kp = await self.analyze(row["key"])
                     except Exception as e:  # noqa: BLE001 – одна закупка не должна ронять прогон

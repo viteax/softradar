@@ -135,11 +135,16 @@ class DB:
     def tenders(self) -> list[dict]:
         return [_row(r) for r in self.q("SELECT * FROM tenders ORDER BY score DESC NULLS LAST, updated DESC")]
 
-    def to_analyze(self, limit: int) -> list[dict]:
+    def to_analyze(self, limit: int, open_after: str) -> list[dict]:
+        """Очередь агента: сначала неразобранные, среди них – с ближайшим окончанием приема КП.
+
+        open_after – ISO-время МСК: закупки, где прием КП кончается раньше, пропускаем (подать уже не успеть).
+        """
         rows = self.q(
             f"SELECT * FROM tenders WHERE filter_ok=1 AND (analyzed IS NULL OR ver < {ANALYSIS_VERSION}) "
-            "ORDER BY (analyzed IS NOT NULL), first_seen DESC LIMIT ?",
-            (limit,),
+            "AND (deadline IS NULL OR deadline >= ?) "
+            "ORDER BY (analyzed IS NOT NULL), deadline IS NULL, deadline, first_seen DESC LIMIT ?",
+            (open_after, limit),
         )
         return [_row(r) for r in rows]
 

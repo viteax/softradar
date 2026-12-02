@@ -86,7 +86,7 @@
     <div class="card"><h2>Почему такой балл</h2><ul class="why">{% for w in kp.why %}<li>{{ w }}</li>{% endfor %}</ul></div>
     {% endif %}
     {% if a.risks %}
-    <div class="card"><h2>Риски</h2>{% for x in a.risks %}<div class="chip" style="font-size:13px;margin-bottom:4px">{{ x }}</div>{% endfor %}</div>
+    <div class="card"><h2>Риски</h2>{% for x in a.risks %}<div class="chip" style="font-size:14.5px;margin-bottom:4px">{{ x }}</div>{% endfor %}</div>
     {% endif %}
     {% if not r.verdict and r.filter_reasons %}
     <div class="card"><h2>Фильтр</h2>{% for x in r.filter_reasons %}<div>· {{ x }}</div>{% endfor %}</div>

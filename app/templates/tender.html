@@ -14,6 +14,15 @@
   {% if running %}<span class="progress on" id="progress">агент работает…</span>{% endif %}
 </div>
 
+<form class="card status-card" method="post" action="/t/{{ r.key|q }}/status">
+  <b>Статус работы:</b>
+  <select name="status">{% for k, label in STATUSES.items() %}<option value="{{ k }}" {{ 'selected' if (r.status or "") == k }}>{{ label }}</option>{% endfor %}</select>
+  <input name="note" placeholder="Комментарий: кто взял, что уточнить, сумма подачи…" maxlength="500" style="flex:1;min-width:220px">
+  <button class="btn">Сохранить</button>
+  {% if r.status_log %}<details style="width:100%"><summary class="small">Журнал по закупке ({{ r.status_log|length }})</summary>
+    <ul class="why">{% for e in r.status_log|reverse %}<li><span class="small">{{ e.ts|ts }}</span> – <b>{{ STATUSES.get(e.status, e.status) }}</b>{% if e.note %}: {{ e.note }}{% endif %}</li>{% endfor %}</ul></details>{% endif %}
+</form>
+
 {% if a.summary %}<p class="summary">{{ a.summary }}</p>{% endif %}
 
 <div class="grid two">

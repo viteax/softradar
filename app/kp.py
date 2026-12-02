@@ -138,6 +138,16 @@ def _ru_date(iso: str | None) -> str:
     return f"{d}.{m}.{y}"
 
 
+# статус работы менеджера с закупкой (не путать с вердиктом агента)
+STATUSES = {
+    "": "Новая",
+    "work": "В работе",
+    "submitted": "КП подано",
+    "won": "Выиграли",
+    "lost": "Проиграли",
+    "declined": "Не подаем",
+}
+
 VERDICT = {"fit": "Подходит – КП готово", "partial": "Частично – проверить", "reject": "Не подходит"}
 
 
@@ -169,6 +179,7 @@ def report_xlsx(rows: list[dict]) -> bytes:
         "Не выполнено",
         "Балл",
         "Вердикт",
+        "Статус",
         "Прием КП до",
         "Предмет",
         "Позиции и артикулы",
@@ -209,6 +220,7 @@ def report_xlsx(rows: list[dict]) -> bytes:
                 "; ".join(n for n, v in conds if not v),
                 round(r.get("score") or 0),
                 VERDICT.get(r.get("verdict") or "", "не проанализирована"),
+                STATUSES.get(r.get("status") or "", r.get("status")),
                 (d.get("deadline") or "").replace("T", " ")[:16],
                 d["title"],
                 "\n".join(items),
@@ -234,8 +246,8 @@ def report_xlsx(rows: list[dict]) -> bytes:
         fill = green if ok == 5 else yellow if ok >= 3 else None
         if fill:
             ws.cell(row=ws.max_row, column=1).fill = fill
-        ws.cell(row=ws.max_row, column=24).hyperlink = d["url"]
-    widths = [9, 40, 7, 16, 16, 50, 55, 35, 13, 13, 13, 9, 40, 10, 10, 16, 6, 10, 14, 60, 45, 11, 18, 40]
+        ws.cell(row=ws.max_row, column=25).hyperlink = d["url"]
+    widths = [9, 40, 7, 16, 12, 16, 50, 55, 35, 13, 13, 13, 9, 40, 10, 10, 16, 6, 10, 14, 60, 45, 11, 18, 40]
     for i, w in enumerate(widths):
         ws.column_dimensions[ws.cell(row=1, column=i + 1).column_letter].width = w
     for row in ws.iter_rows(min_row=2):

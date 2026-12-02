@@ -43,7 +43,10 @@ class DB:
             cols = {r[1] for r in self.conn.execute("PRAGMA table_info(tenders)")}
             if "ver" not in cols:
                 self.conn.execute("ALTER TABLE tenders ADD COLUMN ver INTEGER DEFAULT 0")
-                self.conn.commit()
+            if "status" not in cols:  # работа менеджера с закупкой: статус и журнал смен
+                self.conn.execute("ALTER TABLE tenders ADD COLUMN status TEXT")
+                self.conn.execute("ALTER TABLE tenders ADD COLUMN status_log TEXT")
+            self.conn.commit()
 
     def q(self, sql: str, args: tuple = ()) -> list[sqlite3.Row]:
         with self.lock:
@@ -116,6 +119,15 @@ class DB:
             ),
         )
 
+    def set_status(self, key: str, status: str, note: str) -> None:
+        row = self.tender(key)
+        log = (row or {}).get("status_log") or []
+        log.append({"ts": time.time(), "status": status, "note": note})
+        self.x(
+            "UPDATE tenders SET status=?, status_log=? WHERE key=?",
+            (status, json.dumps(log, ensure_ascii=False), key),
+        )
+
     def tender(self, key: str) -> dict | None:
         rows = self.q("SELECT * FROM tenders WHERE key=?", (key,))
         return _row(rows[0]) if rows else None
@@ -134,7 +146,7 @@ class DB:
 
 def _row(r: sqlite3.Row) -> dict:
     d = dict(r)
-    for k in ("data", "analysis", "trace", "kp", "filter_reasons"):
+    for k in ("data", "analysis", "trace", "kp", "filter_reasons", "status_log"):
         if d.get(k):
             d[k] = json.loads(d[k])
     return d

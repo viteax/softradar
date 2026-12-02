@@ -137,3 +137,25 @@ def test_settings_rescore():
     assert eco["discount_assumed"] == 0.4 and eco["margin"] == 20000.0
     assert "пересчитано" in client.get(r.headers["location"]).text
     assert client.post("/settings", data=form | {"min_margin": "abc"}).status_code == 400
+
+
+def test_status_and_filters():
+    """Статус работы с закупкой и журнал; фильтр по вендору и статусу; сортировка «5 из 5»."""
+    from app.models import Tender
+    from app.web import db
+
+    t = Tender(source="roseltorg", number="S1", url="u", title="Dr.Web Desktop Security Suite", price=50000)
+    db.upsert_tender(t.to_dict(), True, [])
+    r = client.post(
+        "/t/roseltorg:S1/status", data={"status": "work", "note": "взял Иван"}, follow_redirects=False
+    )
+    assert r.status_code == 303
+    row = db.tender("roseltorg:S1")
+    assert row["status"] == "work" and row["status_log"][-1]["note"] == "взял Иван"
+    assert "взял Иван" in client.get("/t/roseltorg:S1").text
+    assert client.post("/t/roseltorg:S1/status", data={"status": "zzz"}).status_code == 400
+    page = client.get("/?tab=queue&vendor=drweb&status=work&sort=cond").text
+    assert "Dr.Web Desktop" in page and "В работе" in page
+    assert "Dr.Web Desktop" not in client.get("/?tab=queue&vendor=kaspersky").text
+    assert "Dr.Web Desktop" not in client.get("/?tab=queue&status=new").text
+    assert [x["status"] for x in client.get("/api/tenders?status=work").json()] == ["work"]

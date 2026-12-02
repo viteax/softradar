@@ -18,9 +18,10 @@ from starlette.staticfiles import StaticFiles
 
 from .config import VENDOR_NAMES, apply_saved, settings
 from .db import DB
-from .filters import MSK, expired, now_msk
-from .kp import VERDICT, kp_docx, report_xlsx, rub
+from .filters import MSK, expired, now_msk, vendor_of
+from .kp import STATUSES, VERDICT, kp_docx, report_xlsx, rub
 from .pipeline import Pipeline, WholeSite, _mask
+from .pricing import conditions
 
 log = logging.getLogger(__name__)
 HERE = Path(__file__).parent
@@ -53,6 +54,7 @@ env.filters.update(
     q=lambda x: quote(str(x), safe=""),
 )
 env.globals["VERDICT"] = VERDICT
+env.globals["STATUSES"] = STATUSES
 env.globals["VENDOR_NAMES"] = VENDOR_NAMES
 
 
@@ -101,9 +103,33 @@ def history(rows: list[dict], runs: list[dict], now: float) -> list[dict]:
     return out
 
 
+def vendor_key(r: dict) -> str:
+    eco = (r.get("kp") or {}).get("economics") or {}
+    return eco.get("vendor_key") or vendor_of((r.get("data") or {}).get("title") or "") or "other"
+
+
+def n_conditions(r: dict) -> int | None:
+    """Сколько из 5 условий менеджера выполнено – на сейчас, как в отчете xlsx."""
+    if not r.get("analyzed"):
+        return None
+    kp = r.get("kp") or {}
+    conds = conditions(r["data"], r.get("analysis") or {}, kp.get("lines") or [], r.get("verdict") or "")
+    return sum(1 for _, ok in conds if ok)
+
+
 async def index(request: Request) -> HTMLResponse:
-    rows = db.tenders()
-    tab = request.query_params.get("tab") or ""
+    all_rows = db.tenders()
+    qp = request.query_params
+    tab = qp.get("tab") or ""
+    f_vendor, f_status, sort = qp.get("vendor") or "", qp.get("status") or "", qp.get("sort") or ""
+    rows = [
+        r
+        for r in all_rows
+        if (not f_vendor or vendor_key(r) == f_vendor)
+        and (not f_status or (r.get("status") or "new") == f_status)
+    ]
+    for r in rows:
+        r["n_cond"] = n_conditions(r)
     groups: dict[str, list] = {
         "fit": [],
         "partial": [],
@@ -112,7 +138,12 @@ async def index(request: Request) -> HTMLResponse:
         "filtered": [],
         "expired": [],
     }
-    hist = history(rows, [dict(r) for r in db.q("SELECT * FROM runs ORDER BY id DESC LIMIT 12")], time.time())
+    if sort == "cond":  # сверху «5 из 5», при равенстве – по баллу
+        for g in groups.values():
+            g.sort(key=lambda r: (-(r["n_cond"] or 0), -(r.get("score") or 0)))
+    hist = history(
+        all_rows, [dict(r) for r in db.q("SELECT * FROM runs ORDER BY id DESC LIMIT 12")], time.time()
+    )
     for r in rows:
         groups[bucket(r)].append(r)
     if tab not in groups and tab != "history":
@@ -126,6 +157,15 @@ async def index(request: Request) -> HTMLResponse:
         tab=tab,
         rows=groups.get(tab, []),
         hist=hist,
+        f_vendor=f_vendor,
+        f_status=f_status,
+        sort=sort,
+        qs=("&" + "&".join(f"{k}={quote(v)}" for k, v in qp.items() if k not in ("tab", "mail") and v))
+        if qp
+        else "",
+        vendors=sorted(
+            {vendor_key(r) for r in all_rows}, key=lambda k: (k == "other", VENDOR_NAMES.get(k, k))
+        ),
         last_run=dict(runs[0]) | {"stats": json.loads(runs[0]["stats"] or "{}")} if runs else None,
         running=pipeline.running,
         progress=pipeline.progress,
@@ -166,6 +206,16 @@ async def tender(request: Request) -> HTMLResponse:
         s=settings,
         bucket=bucket(r),
     )
+
+
+async def set_status(request: Request) -> Response:
+    key = request.path_params["key"]
+    form = await request.form()
+    status = str(form.get("status") or "")
+    if status not in STATUSES or not db.tender(key):
+        return render("message.html", 400, text="Неизвестный статус или закупка")
+    db.set_status(key, status, str(form.get("note") or "").strip()[:500])
+    return RedirectResponse(f"/t/{quote(key, safe='')}", 303)
 
 
 async def kp_file(request: Request) -> Response:
@@ -290,10 +340,15 @@ async def _analyze_locked(key: str) -> None:
 
 
 async def api_tenders(request: Request) -> JSONResponse:
-    verdict = request.query_params.get("verdict")
+    verdict, status = request.query_params.get("verdict"), request.query_params.get("status")
     out = []
     for r in db.tenders():
-        if verdict and r.get("verdict") != verdict:
+        if (
+            verdict
+            and r.get("verdict") != verdict
+            or status is not None
+            and (r.get("status") or "") != status
+        ):
             continue
         d = dict(r["data"])
         d.pop("page_text", None)
@@ -308,6 +363,8 @@ async def api_tenders(request: Request) -> JSONResponse:
                 "analysis": r.get("analysis"),
                 "kp": r.get("kp"),
                 "tokens": r.get("tokens"),
+                "status": r.get("status") or "",
+                "status_log": r.get("status_log") or [],
             }
         )
     return JSONResponse(out)
@@ -346,6 +403,7 @@ routes = [
     Route("/about", about),
     Route("/t/{key:path}/kp.docx", kp_file),
     Route("/t/{key:path}/reanalyze", reanalyze, methods=["POST"]),
+    Route("/t/{key:path}/status", set_status, methods=["POST"]),
     Route("/t/{key:path}", tender),
     Route("/report.xlsx", report),
     Route("/report/send", send_report_now, methods=["POST"]),

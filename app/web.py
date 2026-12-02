@@ -4,7 +4,6 @@ import asyncio
 import contextlib
 import json
 import logging
-import time
 from datetime import datetime
 from pathlib import Path
 from urllib.parse import quote
@@ -18,7 +17,7 @@ from starlette.staticfiles import StaticFiles
 
 from .config import VENDOR_NAMES, settings
 from .db import DB
-from .filters import expired, now_msk
+from .filters import MSK, expired, now_msk
 from .kp import VERDICT, kp_docx, report_xlsx, rub
 from .pipeline import Pipeline, _mask
 
@@ -47,7 +46,7 @@ env.filters.update(
     dt=_dt,
     left=_left,
     pct=lambda x: f"{x * 100:.0f}%" if isinstance(x, int | float) else "–",
-    ts=lambda x: time.strftime("%d.%m %H:%M", time.localtime(x)) if x else "–",
+    ts=lambda x: datetime.fromtimestamp(x, MSK).strftime("%d.%m %H:%M МСК") if x else "–",
     pretty=lambda x: json.dumps(x, ensure_ascii=False, indent=1),
     q=lambda x: quote(str(x), safe=""),
 )

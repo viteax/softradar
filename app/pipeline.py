@@ -56,7 +56,7 @@ class Pipeline:
     def say(self, text: str) -> None:
         log.info(text)
         self.progress = text
-        self.log.appendleft(f"{time.strftime('%H:%M:%S')} {text}")
+        self.log.appendleft(f"{now_msk().strftime('%H:%M:%S')} {text}")
 
     @property
     def running(self) -> bool:

@@ -63,7 +63,7 @@
         <div class="kpi"><div class="v">{{ eco.cost_est|rub }}</div><div class="l">оценка себестоимости, ₽</div></div>
         <div class="kpi"><div class="v">{{ eco.margin|rub }}</div><div class="l">маржа, ₽ ({{ eco.margin_pct|pct }})</div></div>
       </div>
-      <p class="small">Себестоимость = цена каталога × (1 − {{ eco.discount_assumed|pct }}) – допущение скидки партнера для вендора «{{ eco.vendor_key }}», настраивается (VENDOR_DISCOUNTS). {{ eco.note }} КП действительно до {{ eco.valid_until }}.</p>
+      <p class="small">Себестоимость = цена каталога × (1 − {{ eco.discount_assumed|pct }}) – допущение скидки партнера для вендора «{{ eco.vendor_key }}», <a href="/settings">настраивается</a>. {{ eco.note }} КП действительно до {{ eco.valid_until }}.</p>
     </div>
     {% endif %}
   </div>

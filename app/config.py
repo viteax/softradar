@@ -123,4 +123,12 @@ class Settings:
         return (prompt * self.price_in_1m + completion * self.price_out_1m) / 1_000_000
 
 
+def apply_saved(s: Settings, saved: dict) -> None:
+    """Настройки, измененные менеджером на странице /settings, поверх .env."""
+    if saved.get("discounts"):
+        s.discounts = {**s.discounts, **{k: float(v) for k, v in saved["discounts"].items()}}
+    if saved.get("min_margin") is not None:
+        s.min_margin = float(saved["min_margin"])
+
+
 settings = Settings()

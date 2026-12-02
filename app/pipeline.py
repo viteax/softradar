@@ -19,7 +19,7 @@ from .gigachat import GigaChat, GigaChatError
 from .kp import report_xlsx
 from .llm_openai import OpenAIChat
 from .mailer import send_report
-from .models import Tender
+from .models import KpLine, Tender
 from .pricing import build_lines, conditions, economics, score
 from .sources import client, fabrikant, roseltorg
 
@@ -33,6 +33,21 @@ def _mask(email: str) -> str:
 
 
 SOURCES = {"roseltorg": roseltorg, "fabrikant": fabrikant}
+
+
+class WholeSite(ValueError):
+    """Ссылка на площадку целиком, а не на одну закупку."""
+
+
+# строки «почему такой балл», которые пишет score(); все прочие ✗ в старых записях – ошибка агента
+_SCORE_LINE = re.compile(
+    r"^(✓|~|✗ (позиции|маржа|постоплата|до дедлайна|разные|сумма|\d+ поз\.|агент:|не только|решение))"
+)
+
+
+def _agent_error(why: list[str]) -> str:
+    extra = [w for w in why if not _SCORE_LINE.match(w)]
+    return extra[-1].removeprefix("✗ ") if extra else ""
 
 
 class Pipeline:
@@ -145,6 +160,7 @@ class Pipeline:
             verdict = "partial" if verdict != "reject" else verdict
             why.append(f"✗ {res.error}")
         kp = {
+            "error": res.error or "",
             "lines": [asdict(x) | {"total": x.total} for x in lines],
             "economics": eco,
             "why": why,
@@ -225,13 +241,40 @@ class Pipeline:
         known = self.db.tender(t.key)
         return Tender.from_dict(known["data"]) if known else t
 
+    def rescore(self) -> int:
+        """Пересчитать маржу, балл и вердикт всех разобранных закупок по текущим настройкам – без LLM:
+        позиции и извлеченные условия уже в базе. Возвращает число пересчитанных."""
+        n = 0
+        for row in self.db.tenders():
+            kp, a = row.get("kp") or {}, row.get("analysis") or {}
+            if not row.get("analyzed") or not kp.get("lines"):
+                continue
+            t = Tender.from_dict(row["data"])
+            lines = [KpLine(**{k: v for k, v in x.items() if k != "total"}) for x in kp["lines"]]
+            eco = economics(t, a, lines, self.s)
+            pts, verdict, why = score(t, a, lines, eco, self.s)
+            err = kp.get("error") or _agent_error(kp.get("why") or [])
+            if err:
+                verdict = "partial" if verdict != "reject" else verdict
+                why.append(f"✗ {err}")
+            kp |= {"economics": eco, "why": why}
+            kp["conditions"] = [[name, ok] for name, ok in conditions(t.to_dict(), a, kp["lines"], verdict)]
+            self.db.x(
+                "UPDATE tenders SET kp=?, score=?, verdict=? WHERE key=?",
+                (json.dumps(kp, ensure_ascii=False), pts, verdict, row["key"]),
+            )
+            n += 1
+        return n
+
     async def add_by_url(self, url: str) -> str:
         """Разобрать закупку по ссылке (менеджер прислал сам). Возвращает ключ."""
         url = url.strip()
+        if ("roseltorg.ru" in url or "fabrikant.ru" in url) and "/procedure/" not in url:
+            raise WholeSite(url)
         if "roseltorg.ru/procedure/" in url:
             m = re.search(r"/procedure/([^/?#]+)", url)
             t = Tender(source="roseltorg", number=m.group(1) if m else url, url=url, title="")
-        elif "fabrikant.ru" in url:
+        elif "fabrikant.ru/" in url:
             t = Tender(
                 source="fabrikant", number=re.sub(r"\W+", "-", url.split("//")[-1])[-40:], url=url, title=""
             )

@@ -16,16 +16,17 @@ from starlette.responses import HTMLResponse, JSONResponse, PlainTextResponse, R
 from starlette.routing import Mount, Route
 from starlette.staticfiles import StaticFiles
 
-from .config import VENDOR_NAMES, settings
+from .config import VENDOR_NAMES, apply_saved, settings
 from .db import DB
 from .filters import MSK, expired, now_msk
 from .kp import VERDICT, kp_docx, report_xlsx, rub
-from .pipeline import Pipeline, _mask
+from .pipeline import Pipeline, WholeSite, _mask
 
 log = logging.getLogger(__name__)
 HERE = Path(__file__).parent
 db = DB(settings.data_dir / "softradar.db")
 pipeline = Pipeline(settings, db)
+apply_saved(settings, json.loads(db.setting("overrides") or "{}"))
 env = Environment(loader=FileSystemLoader(HERE / "templates"), autoescape=select_autoescape())
 
 
@@ -235,9 +236,52 @@ async def add_url(request: Request) -> Response:
             key = await pipeline.add_by_url(url)
         asyncio.create_task(_analyze_locked(key))
         await asyncio.sleep(0.2)
+    except WholeSite:
+        # ссылка на площадку целиком: площадку робот и так обходит – запускаем прогон сейчас
+        asyncio.create_task(pipeline.run())
+        await asyncio.sleep(0.2)
+        return render(
+            "message.html",
+            text="Это ссылка на площадку целиком, а не на одну закупку. Площадку робот обходит сам каждые "
+            f"{settings.run_interval_min} мин по {len(settings.queries)} запросам – прогон запущен сейчас, "
+            "новые закупки появятся на дашборде (ход – в строке прогона и во вкладке «История прогонов»). "
+            "Чтобы разобрать одну закупку, вставьте ссылку на ее карточку: roseltorg.ru/procedure/… или "
+            "fabrikant.ru/…/procedure/…",
+        )
     except ValueError as e:
         return render("message.html", 400, text=str(e))
     return RedirectResponse(f"/t/{quote(key, safe='')}", 303)
+
+
+async def settings_page(request: Request) -> Response:
+    """Скидки партнера по вендорам и порог маржи – правит менеджер; закупки пересчитываются без LLM."""
+    done = None
+    if request.method == "POST":
+        form = await request.form()
+        saved = json.loads(db.setting("overrides") or "{}")
+        try:
+            disc = {k: float(str(form.get("d_" + k)).replace(",", ".")) / 100 for k in settings.discounts}
+            margin = float(str(form.get("min_margin")).replace(",", ".")) / 100
+        except ValueError:
+            return render("message.html", 400, text="Проценты – числами, например 25 или 12,5")
+        if not all(0 <= v < 1 for v in [*disc.values(), margin]):
+            return render("message.html", 400, text="Проценты – от 0 до 99")
+        saved |= {"discounts": disc, "min_margin": margin}
+        db.set_setting("overrides", json.dumps(saved))
+        apply_saved(settings, saved)
+        if pipeline.lock.locked():  # идет прогон – пересчитаем, когда он закончится, страницу не держим
+
+            async def later():
+                async with pipeline.lock:
+                    pipeline.rescore()
+
+            asyncio.create_task(later())
+            return RedirectResponse("/settings?done=after", 303)
+        async with pipeline.lock:
+            n = pipeline.rescore()
+        return RedirectResponse(f"/settings?done={n}", 303)
+    done = request.query_params.get("done")
+    return render("settings.html", s=settings, done=done)
 
 
 async def _analyze_locked(key: str) -> None:
@@ -306,6 +350,7 @@ routes = [
     Route("/report.xlsx", report),
     Route("/report/send", send_report_now, methods=["POST"]),
     Route("/run", run_now, methods=["POST"]),
+    Route("/settings", settings_page, methods=["GET", "POST"]),
     Route("/add", add_url, methods=["POST"]),
     Route("/api/tenders", api_tenders),
     Route("/api/tenders/{key:path}", api_tender),

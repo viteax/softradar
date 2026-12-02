@@ -88,3 +88,52 @@ def test_run_history():
     assert [r["key"] for r in h[0]["analyzed"]] == ["b"]
     assert [r["key"] for r in h[1]["new"]] == ["a"] and not h[1]["analyzed"]
     assert client.get("/?tab=history").status_code == 200
+
+
+def test_whole_site_link():
+    """Ссылка на площадку целиком – понятное объяснение и запуск прогона, а не ошибка."""
+    from unittest.mock import AsyncMock, patch
+
+    from app.web import pipeline
+
+    with patch.object(pipeline, "run", AsyncMock(return_value={})) as run:
+        r = client.post("/add", data={"url": "https://www.roseltorg.ru/"})
+    assert r.status_code == 200 and "площадку целиком" in r.text and run.called
+
+
+def test_settings_rescore():
+    """Скидка вендора меняется в интерфейсе – маржа и балл пересчитываются без LLM."""
+    from app.models import Tender
+    from app.web import db, settings
+
+    t = Tender(source="roseltorg", number="T1", url="u", title="Kaspersky Endpoint", price=100000)
+    db.upsert_tender(t.to_dict(), True, [])
+    line = {
+        "request_name": "KES",
+        "qty": 10,
+        "sku": "S",
+        "name": "KES",
+        "unit_price": 5000.0,
+        "vat_rate": 0.0,
+        "url": "https://store.softline.ru/x",
+        "matched": True,
+        "note": "",
+        "total": 50000.0,
+    }
+    db.save_analysis(
+        "roseltorg:T1",
+        {"vendor": "Kaspersky", "prepayment": True},
+        [],
+        {"lines": [line], "why": []},
+        0,
+        "fit",
+        0,
+    )
+    assert client.get("/settings").status_code == 200
+    form = {"d_" + k: "25" for k in settings.discounts} | {"min_margin": "8", "d_kaspersky": "40"}
+    r = client.post("/settings", data=form, follow_redirects=False)
+    assert r.status_code == 303
+    eco = db.tender("roseltorg:T1")["kp"]["economics"]
+    assert eco["discount_assumed"] == 0.4 and eco["margin"] == 20000.0
+    assert "пересчитано" in client.get(r.headers["location"]).text
+    assert client.post("/settings", data=form | {"min_margin": "abc"}).status_code == 400

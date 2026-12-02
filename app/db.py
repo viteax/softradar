@@ -62,6 +62,12 @@ class DB:
             return rows[0]["value"]
         return None
 
+    def setting(self, key: str) -> str | None:
+        return self.cache_get("setting:" + key, float("inf"))
+
+    def set_setting(self, key: str, value: str) -> None:
+        self.cache_put("setting:" + key, value)
+
     def cache_put(self, key: str, value: str) -> None:
         self.x("INSERT OR REPLACE INTO cache(key, value, ts) VALUES (?,?,?)", (key, value, time.time()))
 

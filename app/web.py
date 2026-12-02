@@ -443,7 +443,20 @@ async def api_status(request: Request) -> JSONResponse:
 
 
 async def about(request: Request) -> HTMLResponse:
-    return render("about.html", s=settings)
+    rows = db.tenders()
+    runs = db.q("SELECT * FROM runs WHERE stats IS NOT NULL ORDER BY id DESC LIMIT 1")
+    buckets = [bucket(r) for r in rows]
+    return render(
+        "about.html",
+        s=settings,
+        base_url=f"{request.url.scheme}://{request.url.netloc}",
+        run=json.loads(runs[0]["stats"] or "{}") if runs else {},
+        run_at=runs[0]["started"] if runs else None,
+        n_analyzed=sum(1 for r in rows if r.get("analyzed")),
+        n_fit=buckets.count("fit"),
+        n_partial=buckets.count("partial"),
+        n_docs=sum(1 for r in rows if (r.get("data") or {}).get("docs")),
+    )
 
 
 async def healthz(request: Request) -> PlainTextResponse:

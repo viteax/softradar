@@ -4,44 +4,113 @@
 <h1>Как работает СофтРадар</h1>
 <p class="sub">Агент заменяет ручной мониторинг площадок: находит закупки ПО малого объема, проверяет критерии,
 читает документы, подбирает товары в каталоге store.softline.ru и готовит черновик КП менеджеру.</p>
-<div class="grid two">
-<div class="card">
+
+<div class="card" id="path">
 <h2>Путь закупки</h2>
-<div class="arch">Площадки (Росэлторг, Фабрикант) ── поиск по {{ s.queries|length }} запросам, каждые {{ s.run_interval_min }} мин
-        │
-        ▼
-Жесткие фильтры (код): НМЦ ≤ {{ s.max_price|rub }} ₽ · без конкурса · не только МСП
-                       · срок не истек · закупка ПО
-        │
-        ▼
-Карточка + документы (ТЗ, запрос КП, проект договора: docx/pdf/xlsx)
-        │
-        ▼
-Агент на {{ s.model_name }}, function calling, до 12 шагов:
-   read_document → search_catalog → get_variants → submit_analysis
-        │  извлекает: позиции и количества, срок действия КП, оплату,
-        │  формат договора, ТЗ, МСП, риски
-        ▼
-Код (без LLM): артикул под количество, цены, НДС, НМЦ-кап,
-               оценка маржи, скоринг 0–100 с объяснением
-        │
-        ▼
-Дашборд · отчет xlsx · черновик КП docx по шаблону Softline</div>
+<p class="small" style="margin:-6px 0 14px">{% if run_at %}Цифры – последний прогон {{ run_at|ts }} и итог по базе. {% endif %}
+  <span class="who code">код</span> – правила и расчеты, без модели · <span class="who ai">ИИ-агент</span> – чтение и сопоставление</p>
+<ol class="flow">
+  <li><div class="fl-n">1</div><div class="fl-b">
+    <div class="fl-h">Сбор с площадок <span class="who code">код</span></div>
+    <div class="fl-t">Росэлторг (все секции, включая 223-ФЗ и Росатом) и Фабрикант – {{ s.queries|length }} поисковых запросов,
+      автоматически каждые {{ s.run_interval_min }} мин или по кнопке</div>
+    {% if run.found %}<div class="fl-v"><b>{{ run.found }}</b> закупок ПО за проход</div>{% endif %}
+  </div></li>
+  <li><div class="fl-n">2</div><div class="fl-b">
+    <div class="fl-h">Жесткие фильтры <span class="who code">код</span></div>
+    <div class="fl-t">ПО · НМЦ до {{ s.max_price|rub }} ₽ · подача КП без конкурса · не только для МСП · срок не истек.
+      У каждой отсеянной видна причина</div>
+    {% if run.found %}<div class="fl-v"><b>{{ run.passed }}</b> прошли из {{ run.found }}</div>{% endif %}
+  </div></li>
+  <li><div class="fl-n">3</div><div class="fl-b">
+    <div class="fl-h">Карточка и документы <span class="who code">код</span></div>
+    <div class="fl-t">Запрос КП, ТЗ, проект договора – docx, pdf, xlsx, zip; текст извлекается для агента</div>
+    {% if n_docs %}<div class="fl-v"><b>{{ n_docs }}</b> закупок с документами</div>{% endif %}
+  </div></li>
+  <li><div class="fl-n">4</div><div class="fl-b">
+    <div class="fl-h">Разбор агентом <span class="who ai">ИИ-агент</span></div>
+    <div class="fl-t">{{ s.model_name }}, до 12 шагов: читает документы → ищет товар в каталоге store.softline.ru →
+      подбирает артикул под количество → сдает итог: позиции, оплата, срок КП, договор, ТЗ, риски</div>
+    <div class="fl-v"><b>{{ n_analyzed }}</b> разобрано · только новые, прошедшие фильтры</div>
+  </div></li>
+  <li><div class="fl-n">5</div><div class="fl-b">
+    <div class="fl-h">Расчет и проверка <span class="who code">код</span></div>
+    <div class="fl-t">Цены только из каталога, НДС, сумма не выше НМЦ, маржа, балл 0–100 с объяснением.
+      Непонятная позиция помечается «проверить», а не подменяется</div>
+    <div class="fl-v"><b>{{ n_fit }}</b> подходят · <b>{{ n_partial }}</b> частично</div>
+  </div></li>
+  <li><div class="fl-n">6</div><div class="fl-b">
+    <div class="fl-h">Менеджеру</div>
+    <div class="fl-t">Дашборд со статусами работы · черновик КП в Word по шаблону Softline · отчет Excel по 5 условиям
+      брифинга · каждое утро – письмо со сводкой</div>
+    <div class="fl-v"><a href="/">дашборд</a> · <a href="/report.xlsx">отчет xlsx</a></div>
+  </div></li>
+</ol>
 </div>
-<div class="card">
+
+<div class="card" style="margin-top:14px">
 <h2>Где решает модель, где код</h2>
-<ul>
-<li><b>Модель</b>: какие документы читать, как называется позиция и сколько ее нужно, условия оплаты и срок действия КП из свободного текста, какой товар каталога подходит, риски.</li>
-<li><b>Код</b>: все цифры. Цены и артикулы – только из каталога store.softline.ru, выбор артикула под количество, итоги, НДС, ограничение НМЦ, маржа, балл.</li>
-<li><b>Проверка</b>: ссылки на товары сверяются с каталогом, позиции без артикула помечаются, КП – черновик без подписи и печати, менеджер проверяет перед подачей.</li>
-</ul>
-<h2>API</h2>
-<p class="small"><code>GET /api/tenders?verdict=fit</code> · <code>GET /api/tenders/{key}</code> · <code>GET /report.xlsx</code> ·
-<code>GET /t/{key}/kp.docx</code> · <code>POST /run</code> · <code>GET /api/status</code></p>
+<div class="roles">
+  <div class="role"><span class="who ai">ИИ-агент</span><p>Какие документы читать, как называется позиция и сколько ее нужно,
+    условия оплаты и срок действия КП из свободного текста, какой товар каталога подходит, риски.</p></div>
+  <div class="role"><span class="who code">код</span><p>Все цифры: цены и артикулы – только из каталога store.softline.ru,
+    выбор артикула под количество, итоги, НДС, ограничение НМЦ, маржа, балл.</p></div>
+  <div class="role"><span class="who check">проверка</span><p>Ссылки на товары сверяются с каталогом, позиции без артикула
+    помечаются, КП – черновик без подписи и печати, менеджер проверяет перед подачей.</p></div>
 </div>
 </div>
+
 <div class="card" style="margin-top:14px" id="scoring">
 <h2>Как считается балл</h2>
 {% include "_scoring.html" %}
+</div>
+
+<div class="card" style="margin-top:14px" id="api">
+<h2>API – как подключить CRM или BI</h2>
+<p class="sub" style="margin-bottom:4px">Все данные дашборда доступны в JSON по HTTP. Ключ закупки – <code>площадка:номер</code>,
+  например <code>roseltorg:B2311261629237</code> (в адресе двоеточие кодируется как <code>%3A</code>).</p>
+{% set ex = "roseltorg%3AB2311261629237" %}
+<h3 class="api-h">Чтение данных</h3>
+<div class="tbl api"><table>
+  <tr><th>Метод</th><th>Адрес</th><th>Что возвращает</th><th>Параметры</th></tr>
+  <tr><td><span class="m get">GET</span></td><td><a href="/api/tenders?verdict=fit"><code>/api/tenders</code></a></td>
+      <td>Список закупок: балл, вердикт, статус работы, условия, позиции КП и экономика</td>
+      <td><code>verdict</code> = fit · partial · reject<br><code>status</code> = new · work · submitted · won · lost · declined</td></tr>
+  <tr><td><span class="m get">GET</span></td><td><a href="/api/tenders/{{ ex }}"><code>/api/tenders/{ключ}</code></a></td>
+      <td>Полная карточка одной закупки, включая шаги агента и журнал статусов</td><td>–</td></tr>
+  <tr><td><span class="m get">GET</span></td><td><a href="/report.xlsx"><code>/report.xlsx</code></a></td>
+      <td>Отчет Excel – закупки по 5 условиям менеджера, без истекших</td><td>–</td></tr>
+  <tr><td><span class="m get">GET</span></td><td><a href="/t/{{ ex }}/kp.docx"><code>/t/{ключ}/kp.docx</code></a></td>
+      <td>Черновик КП в Word по шаблону Softline</td><td>–</td></tr>
+  <tr><td><span class="m get">GET</span></td><td><a href="/api/status"><code>/api/status</code></a></td>
+      <td>Идет ли прогон и журнал последних действий робота</td><td>–</td></tr>
+  <tr><td><span class="m get">GET</span></td><td><a href="/healthz"><code>/healthz</code></a></td>
+      <td><code>ok</code>, если сервис жив – для мониторинга</td><td>–</td></tr>
+</table></div>
+<h3 class="api-h">Действия</h3>
+<div class="tbl api"><table>
+  <tr><th>Метод</th><th>Адрес</th><th>Что делает</th><th>Поля формы</th></tr>
+  <tr><td><span class="m post">POST</span></td><td><code>/run</code></td><td>Запустить обход площадок сейчас, не дожидаясь расписания</td><td>–</td></tr>
+  <tr><td><span class="m post">POST</span></td><td><code>/add</code></td><td>Разобрать одну закупку по ссылке</td><td><code>url</code> – ссылка roseltorg.ru или fabrikant.ru</td></tr>
+  <tr><td><span class="m post">POST</span></td><td><code>/t/{ключ}/status</code></td><td>Сменить статус работы и записать комментарий в журнал</td><td><code>status</code>, <code>note</code></td></tr>
+  <tr><td><span class="m post">POST</span></td><td><code>/report/send</code></td><td>Отправить отчет на почту менеджеру</td><td>–</td></tr>
+</table></div>
+<h3 class="api-h">Пример: закупки, по которым готово КП</h3>
+<div class="api-ex">
+<div><div class="small">Запрос</div>
+<pre class="code">curl "{{ base_url }}/api/tenders?verdict=fit"</pre></div>
+<div><div class="small">Ответ (сокращенно)</div>
+<pre class="code">[{
+  "key": "roseltorg:B2311261629237",
+  "score": 100,
+  "verdict": "fit",
+  "status": "",
+  "tender": {"title": "Kaspersky Endpoint Security…",
+             "deadline": "2026-12-04T15:00:00"},
+  "kp": {"lines": [{"sku": "KL4867RAPFR", "qty": 26,
+                    "unit_price": 2857.5, "total": 74295.0}],
+         "economics": {"offer_total": 74295.0, "margin_pct": 0.25}}
+}]</pre></div>
+</div>
 </div>
 {% endblock %}

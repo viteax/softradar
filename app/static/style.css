@@ -161,3 +161,38 @@ th.sortable .arr { color: var(--red); }
   h1 { font-size: 21px; }
   form.inline { min-width: 100%; }
 }
+/* «Как работает»: путь закупки шагами, роли «код / ИИ-агент», API */
+.who { display: inline-block; padding: 1px 8px; border-radius: 6px; font-size: 12px; font-weight: 600; vertical-align: 1px; }
+.who.code { background: var(--gray-soft); color: var(--ink); }
+.who.ai { background: var(--red-soft); color: #8a1022; }
+.who.check { background: var(--green-soft); color: var(--green); }
+.flow { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.flow li { display: flex; gap: 12px; border: 1px solid var(--line); border-radius: 12px; padding: 14px; position: relative; background: #fff; }
+.flow li:not(:nth-child(3n))::after { content: "→"; position: absolute; right: -12px; top: 16px; color: var(--muted);
+  font-weight: 700; background: var(--card); line-height: 1; padding: 2px 0; }
+.fl-n { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--red); color: #fff; font-weight: 700; font-size: 13px; }
+.fl-b { display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.fl-h { font-weight: 700; font-size: 15px; }
+.fl-t { font-size: 13.5px; color: var(--muted); }
+.fl-v { margin-top: auto; padding-top: 8px; border-top: 1px dashed var(--line); font-size: 13.5px; }
+.fl-v b { font-size: 17px; }
+@media (max-width: 900px) { .flow { grid-template-columns: 1fr; } .flow li::after { display: none; } }
+.roles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.role { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+.role p { margin: 8px 0 0; font-size: 13.5px; }
+@media (max-width: 900px) { .roles { grid-template-columns: 1fr; } }
+.api-h { font-size: 15px; margin: 18px 0 8px; }
+.tbl.api { border-top: 1px solid var(--line); border-radius: 12px; }
+.tbl.api td { vertical-align: top; font-size: 13.5px; }
+.tbl.api td:nth-child(2) { white-space: nowrap; }
+.m { display: inline-block; min-width: 44px; text-align: center; padding: 2px 6px; border-radius: 6px;
+  font: 600 12px/1.4 ui-monospace, Consolas, monospace; }
+.m.get { background: var(--gray-soft); color: var(--ink); }
+.m.post { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+code { font-family: ui-monospace, Consolas, monospace; font-size: .92em; background: var(--gray-soft);
+  padding: 1px 5px; border-radius: 5px; }
+a code { color: var(--red); }
+.api-ex { display: grid; grid-template-columns: 1fr 1.4fr; gap: 14px; }
+@media (max-width: 900px) { .api-ex { grid-template-columns: 1fr; } }
+pre.code { max-height: none; font-size: 12.5px; line-height: 1.5; }

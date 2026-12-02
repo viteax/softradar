@@ -117,11 +117,51 @@ def n_conditions(r: dict) -> int | None:
     return sum(1 for _, ok in conds if ok)
 
 
+def _eco(r: dict) -> dict:
+    return (r.get("kp") or {}).get("economics") or {}
+
+
+# сортировка по заголовкам таблицы: ключ -> (значение, по умолчанию по убыванию)
+SORTS = {
+    "score": (lambda r: r.get("score"), True),
+    "cond": (lambda r: r.get("n_cond"), True),
+    "title": (lambda r: ((r.get("data") or {}).get("title") or "").lower() or None, False),
+    "nmc": (lambda r: _eco(r).get("nmc") or (r.get("data") or {}).get("price"), True),
+    "kp": (lambda r: _eco(r).get("offer_total") or None, True),
+    "margin": (lambda r: _eco(r).get("margin_pct") if _eco(r).get("offer_total") else None, True),
+    "deadline": (lambda r: (r.get("data") or {}).get("deadline"), False),
+    # «условия и риски»: сначала предоплата, затем меньше рисков
+    "terms": (
+        lambda r: (
+            (
+                bool((r.get("analysis") or {}).get("prepayment")),
+                -len((r.get("analysis") or {}).get("risks") or []),
+            )
+            if r.get("analyzed")
+            else None
+        ),
+        True,
+    ),
+}
+
+
+def sort_rows(rows: list[dict], sort: str) -> list[dict]:
+    """sort = "nmc" – по возрастанию, "-nmc" – по убыванию; пустые значения всегда внизу."""
+    name = sort.lstrip("-")
+    if name not in SORTS:
+        return rows
+    get = SORTS[name][0]
+    full = [r for r in rows if get(r) is not None]
+    full.sort(key=lambda r: (get(r), r.get("score") or 0), reverse=sort.startswith("-"))
+    return full + [r for r in rows if get(r) is None]
+
+
 async def index(request: Request) -> HTMLResponse:
     all_rows = db.tenders()
     qp = request.query_params
     tab = qp.get("tab") or ""
     f_vendor, f_status, sort = qp.get("vendor") or "", qp.get("status") or "", qp.get("sort") or ""
+    sort = {"cond": "-cond"}.get(sort, sort)  # старые ссылки
     rows = [
         r
         for r in all_rows
@@ -138,14 +178,13 @@ async def index(request: Request) -> HTMLResponse:
         "filtered": [],
         "expired": [],
     }
-    if sort == "cond":  # сверху «5 из 5», при равенстве – по баллу
-        for g in groups.values():
-            g.sort(key=lambda r: (-(r["n_cond"] or 0), -(r.get("score") or 0)))
     hist = history(
         all_rows, [dict(r) for r in db.q("SELECT * FROM runs ORDER BY id DESC LIMIT 12")], time.time()
     )
     for r in rows:
         groups[bucket(r)].append(r)
+    for k in groups:
+        groups[k] = sort_rows(groups[k], sort)
     if tab not in groups and tab != "history":
         tab = next((k for k in ("fit", "partial", "queue", "reject", "filtered") if groups[k]), "fit")
     runs = db.q("SELECT * FROM runs ORDER BY id DESC LIMIT 1")
@@ -160,6 +199,8 @@ async def index(request: Request) -> HTMLResponse:
         f_vendor=f_vendor,
         f_status=f_status,
         sort=sort,
+        sorts={k: d for k, (_, d) in SORTS.items()},
+        base_qs="".join(f"&{k}={quote(v)}" for k, v in qp.items() if k not in ("tab", "mail", "sort") and v),
         qs=("&" + "&".join(f"{k}={quote(v)}" for k, v in qp.items() if k not in ("tab", "mail") and v))
         if qp
         else "",

@@ -154,8 +154,26 @@ def test_status_and_filters():
     assert row["status"] == "work" and row["status_log"][-1]["note"] == "взял Иван"
     assert "взял Иван" in client.get("/t/roseltorg:S1").text
     assert client.post("/t/roseltorg:S1/status", data={"status": "zzz"}).status_code == 400
-    page = client.get("/?tab=queue&vendor=drweb&status=work&sort=cond").text
+    page = client.get("/?tab=queue&vendor=drweb&status=work&sort=-cond").text
     assert "Dr.Web Desktop" in page and "В работе" in page
     assert "Dr.Web Desktop" not in client.get("/?tab=queue&vendor=kaspersky").text
     assert "Dr.Web Desktop" not in client.get("/?tab=queue&status=new").text
     assert [x["status"] for x in client.get("/api/tenders?status=work").json()] == ["work"]
+
+
+def test_sort_rows():
+    """Сортировка по заголовкам: направление по знаку, пустые значения всегда внизу."""
+    from app.web import sort_rows
+
+    rows = [
+        {"key": "a", "data": {"price": 300, "deadline": "2026-12-05T10:00"}},
+        {"key": "b", "data": {"price": None}},
+        {"key": "c", "data": {"price": 100, "deadline": "2026-12-03T10:00"}},
+    ]
+    keys = lambda rs: [r["key"] for r in rs]  # noqa: E731
+    assert keys(sort_rows(rows, "-nmc")) == ["a", "c", "b"]
+    assert keys(sort_rows(rows, "nmc")) == ["c", "a", "b"]
+    assert keys(sort_rows(rows, "deadline")) == ["c", "a", "b"]
+    assert keys(sort_rows(rows, "zzz")) == ["a", "b", "c"]
+    page = client.get("/?tab=queue&sort=nmc").text
+    assert "sort=-nmc" in page and "▲" in page

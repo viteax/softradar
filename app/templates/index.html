@@ -35,8 +35,7 @@
     {% for v in vendors %}<option value="{{ v }}" {{ 'selected' if v == f_vendor }}>{{ VENDOR_NAMES.get(v) or ("прочие" if v == "other" else v) }}{{ " ★" if v in VENDOR_NAMES }}</option>{% endfor %}</select>
   <select name="status" onchange="this.form.submit()"><option value="">Любой статус</option>
     {% for k, label in STATUSES.items() %}<option value="{{ k or 'new' }}" {{ 'selected' if f_status == (k or 'new') }}>{{ label }}</option>{% endfor %}</select>
-  <select name="sort" onchange="this.form.submit()"><option value="">Сортировка: по баллу</option>
-    <option value="cond" {{ 'selected' if sort == "cond" }}>Сначала «5 из 5» условий менеджера</option></select>
+  {% if sort %}<input type="hidden" name="sort" value="{{ sort }}">{% endif %}
   {% if f_vendor or f_status or sort %}<a class="small" href="/?tab={{ tab }}">сбросить</a>{% endif %}
   <span class="small">★ – ключевые вендоры Softline</span>
 </form>
@@ -72,7 +71,10 @@
 {% else %}<div class="empty">Прогонов еще не было</div>{% endif %}
 {% elif rows %}
 <table>
-  <tr><th>Балл</th><th title="Условия менеджера с брифинга">Условия</th><th>Закупка</th><th class="num">НМЦ, ₽</th><th class="num">КП, ₽</th><th class="num">Маржа</th><th>Прием КП до</th><th>Условия и риски</th></tr>
+  {% macro th(key, label, cls="", tip="") %}{% set desc = sorts[key] %}{% set cur = sort.lstrip("-") == key %}
+  {% set nxt = ("" if desc else "-") ~ key if cur and sort.startswith("-") == desc else ("-" if desc else "") ~ key %}
+  <th class="{{ cls }} sortable"{% if tip %} title="{{ tip }}"{% endif %}><a href="/?tab={{ tab }}{{ base_qs }}&sort={{ nxt }}">{{ label }}{% if cur %} {{ "▼" if sort.startswith("-") else "▲" }}{% endif %}</a></th>{% endmacro %}
+<tr>{{ th("score", "Балл") }}{{ th("cond", "Условия", tip="Условия менеджера с брифинга, из 5") }}{{ th("title", "Закупка") }}{{ th("nmc", "НМЦ, ₽", "num") }}{{ th("kp", "КП, ₽", "num") }}{{ th("margin", "Маржа", "num") }}{{ th("deadline", "Прием КП до") }}{{ th("terms", "Условия и риски", tip="Сначала предоплата, затем меньше рисков") }}</tr>
   {% for r in rows %}{% set d = r.data %}{% set a = r.analysis or {} %}{% set eco = (r.kp or {}).economics or {} %}
   <tr>
     <td>{% if r.score is not none %}<span class="score {{ 'hi' if r.score >= 70 else 'mid' if r.score >= 45 }}">{{ r.score|round|int }}</span>{% else %}<span class="small">–</span>{% endif %}</td>

@@ -122,3 +122,32 @@ th.sortable .arr { color: var(--red); }
 .tbl th.num { text-align: right; }
 .settings .tbl { max-width: 560px; border-top: 1px solid var(--line); border-radius: 12px; margin-bottom: 14px; }
 .settings .tbl td { vertical-align: middle; padding: 7px 12px; }
+.step-line { font-size: 13px; margin-top: 2px; }
+.step-line.strong { font-weight: 600; }
+.step details.raw summary { font-size: 12px; margin-top: 4px; }
+/* скоринг: шаги и диаграмма вкладов (плюсы вправо, минусы влево от оси, подпись дублирует цвет) */
+.scoring { display: grid; gap: 22px; }
+.sc-step { display: flex; gap: 14px; align-items: flex-start; }
+.sc-step h3 { font-size: 15px; margin: 4px 0 10px; }
+.sc-n { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--red); color: #fff; font-weight: 700; font-size: 13px; }
+.sc-gates { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.sc-gate { padding: 4px 10px; border: 1px solid var(--line); border-radius: 9px; background: #fff; font-size: 13px; }
+.sc-gate::before { content: "✓ "; color: var(--green); font-weight: 700; }
+.sc-bars { display: grid; gap: 2px; margin-bottom: 8px; }
+.sc-row { display: grid; grid-template-columns: minmax(220px, 420px) minmax(160px, 300px) 44px; gap: 16px;
+  justify-content: start; align-items: center; padding: 6px 8px; border-radius: 8px; }
+.sc-row:hover { background: var(--gray-soft); }
+.sc-label { font-size: 13.5px; font-weight: 500; }
+.sc-label .small { font-weight: 400; }
+.sc-track { display: grid; grid-template-columns: 1fr 1fr; height: 14px; }
+.sc-half { display: flex; align-items: stretch; }
+.sc-half.neg { justify-content: flex-end; border-right: 1px solid #9ca3af; }
+.sc-half i { display: block; }
+.sc-half.pos i { background: var(--green); border-radius: 0 4px 4px 0; }
+.sc-half.neg i { background: var(--red); border-radius: 4px 0 0 4px; }
+.sc-val { font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; color: var(--ink); }
+.sc-verdicts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-bottom: 8px; }
+.sc-v { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; background: #fff; }
+.sc-v p { margin: 6px 0 0; font-size: 13px; color: var(--muted); }
+@media (max-width: 640px) { .sc-row { grid-template-columns: 1fr 90px 36px; } }

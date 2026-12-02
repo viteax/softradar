@@ -177,3 +177,29 @@ def test_sort_rows():
     assert keys(sort_rows(rows, "zzz")) == ["a", "b", "c"]
     page = client.get("/?tab=queue&sort=nmc").text
     assert "sort=-nmc" in page and "▲" in page
+
+
+def test_trace_for_manager():
+    """Шаги агента – по-человечески, включая старые обрезанные записи; новые хранятся валидным JSON."""
+    import json
+
+    from app.trace import compact, describe
+
+    long = json.dumps({"name": "ТЗ", "part": 2, "parts": 4, "text": "x" * 5000}, ensure_ascii=False)
+    assert json.loads(compact(long))["text"].endswith("…")
+    d = describe({"type": "tool", "name": "read_document", "args": {"index": 3}, "result": long[:1200]})
+    assert d["title"] == "Читает «ТЗ»" and "часть 2 из 4" in d["lines"][0]["text"]
+    cut = (
+        '{"total_variants": 24, "best_for_quantity": "KL1", "variants": [{"sku": "KL1", "config": "12 мес, 25-49", '
+        '"price": 1969.2, "min_qty": 25}, {"sku": "KL2", "conf'
+    )
+    d = describe({"type": "tool", "name": "get_variants", "args": {"quantity": 25}, "result": cut})
+    assert "под 25 шт. подходит KL1" in d["lines"][0]["text"] and "1 969,20 ₽" in d["lines"][1]["text"]
+    d = describe(
+        {"type": "tool", "name": "read_document", "args": {}, "result": '{"error": "нет документа 1"}'}
+    )
+    assert d["icon"] == "⚠"
+    d = describe(
+        {"type": "submit", "args": {"decision": "подавать КП", "items": [{"name": "KES", "qty": 25}]}}
+    )
+    assert d["lines"][0]["text"] == "Решение: подавать КП" and "KES × 25" in d["lines"][1]["text"]

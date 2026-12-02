@@ -1,0 +1,67 @@
+{# Как считается балл – общий блок для «Как работает» и «Настроек». Веса – как в pricing.score(). #}
+{% set factors = [
+  (20, "Все позиции найдены в каталоге", "если найдена только часть – +8"),
+  (15, "Маржа не ниже порога " ~ (s.min_margin|pct), "маржа × 60, но не больше +15; порог и скидки – в «Настройках»"),
+  (10, "Ключевой вендор Softline", "Kaspersky, Dr.Web, Astra, КриптоПро и др. – список из задачи"),
+  (10, "Предоплата", ""),
+  (5, "До срока подачи больше 3 дней", ""),
+  (5, "Есть техническое задание", "агент точнее понимает, что нужно"),
+  (-5, "Позиция требует проверки", "за каждую: нет артикула, артикул не на это количество"),
+  (-5, "Постоплата больше 7 дней", "больше 30 дней – −10"),
+  (-10, "До срока подачи меньше суток", ""),
+  (-10, "Маржа отрицательная", "каталог дороже НМЦ: НМЦ за единицу, неверное количество или артикул"),
+  (-10, "Разные позиции – один артикул", "вероятна ошибка сопоставления"),
+  (-10, "Сумма КП меньше 40% НМЦ", "вероятно, не все позиции или неверное количество"),
+] %}
+<div class="scoring">
+  <div class="sc-step">
+    <div class="sc-n">1</div>
+    <div>
+      <h3>Отбор – иначе 0 баллов и «не подходит»</h3>
+      <div class="sc-gates">
+        <span class="sc-gate">ПО</span><span class="sc-gate">НМЦ до {{ s.max_price|rub }} ₽</span>
+        <span class="sc-gate">подача КП без конкурса</span><span class="sc-gate">не только для МСП</span>
+        <span class="sc-gate">агент не нашел причин отказаться</span>
+      </div>
+      <p class="small">Прошла отбор – стартовые <b>40 баллов</b>.</p>
+    </div>
+  </div>
+
+  <div class="sc-step">
+    <div class="sc-n">2</div>
+    <div style="flex:1">
+      <h3>Плюсы и минусы</h3>
+      <div class="sc-bars" role="table" aria-label="Слагаемые балла">
+        {% for pts, label, note in factors %}
+        <div class="sc-row" role="row" title="{{ label }}: {{ '%+d'|format(pts)|replace('-', '−') }}{% if note %} – {{ note }}{% endif %}">
+          <div class="sc-label" role="cell">{{ label }}{% if note %}<div class="small">{{ note }}</div>{% endif %}</div>
+          <div class="sc-track" role="cell" aria-hidden="true">
+            <div class="sc-half neg">{% if pts < 0 %}<i style="width:{{ (-pts) * 5 }}%"></i>{% endif %}</div>
+            <div class="sc-half pos">{% if pts > 0 %}<i style="width:{{ pts * 5 }}%"></i>{% endif %}</div>
+          </div>
+          <div class="sc-val {{ 'pos' if pts > 0 else 'neg' }}" role="cell">{{ '%+d'|format(pts)|replace('-', '−') }}</div>
+        </div>
+        {% endfor %}
+      </div>
+      <p class="small">Итог ограничен 0–100. Пример – закупка Kaspersky с предоплатой:
+        40 + 20 каталог + 15 маржа + 10 вендор + 10 предоплата + 5 срок = 100.</p>
+    </div>
+  </div>
+
+  <div class="sc-step">
+    <div class="sc-n">3</div>
+    <div style="flex:1">
+      <h3>Вердикт</h3>
+      <div class="sc-verdicts">
+        <div class="sc-v fit"><span class="badge fit">Подходит – КП готово</span>
+          <p>отбор пройден, все позиции найдены без пометок, маржа не ниже {{ s.min_margin|pct }}</p></div>
+        <div class="sc-v partial"><span class="badge partial">Частично – проверить</span>
+          <p>отбор пройден, но есть что проверить: позиции, маржа, ошибка агента</p></div>
+        <div class="sc-v reject"><span class="badge reject">Не подходит</span>
+          <p>не прошла отбор – балл 0</p></div>
+      </div>
+      <p class="small">Отдельно от балла – 5 условий менеджера с брифинга (колонка «Условия»): по ним отсортирован
+        отчет xlsx (истекшие в него не попадают, каждое утро он уходит на почту), наверху – «5 из 5». У каждой закупки в карточке – разбор балла по пунктам.</p>
+    </div>
+  </div>
+</div>

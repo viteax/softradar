@@ -101,17 +101,12 @@
       <p class="small">{{ kp.requests or "?" }} запросов к модели · {{ r.tokens }} токенов · {% if kp.prompt_tokens %}вход {{ kp.prompt_tokens }} / выход {{ kp.completion_tokens }} · {% endif %}≈ {{ "%.2f"|format(s.cost(kp.prompt_tokens or 0, kp.completion_tokens or 0, r.tokens or 0)) }} ₽{% if kp.model %} · {{ kp.model }}{% endif %}</p>
       <div class="trace">
       {% for st in r.trace %}
+        {% set v = st|step %}
         <div class="step">
-          {% if st.type == "tool" %}
-            <div class="h">{{ st.step }}. {{ {"read_document": "📄 Читает документ", "search_catalog": "🔎 Ищет в каталоге", "get_variants": "🏷 Подбирает артикул"}.get(st.name, st.name) }}</div>
-            <div class="small">{{ st.args|pretty }}</div>
-            <details><summary>ответ инструмента</summary><pre>{{ st.result }}</pre></details>
-          {% elif st.type == "submit" %}
-            <div class="h">{{ st.step }}. ✅ Сдает итог</div>
-            <details><summary>структурированный результат</summary><pre>{{ st.args|pretty }}</pre></details>
-          {% else %}
-            <div class="h">{{ st.step }}. 💬 Ответ текстом</div><pre>{{ st.content }}</pre>
-          {% endif %}
+          <div class="h">{{ st.step }}. {{ v.icon }} {{ v.title }}</div>
+          {% for ln in v.lines %}<div class="step-line{{ ' strong' if ln.strong }}">{% if ln.url %}<a href="{{ ln.url }}" target="_blank" rel="noopener">{{ ln.text }} ↗</a>{% else %}{{ ln.text }}{% endif %}</div>{% endfor %}
+          {% if st.type != "text" %}<details class="raw"><summary>детали для разработчика</summary>
+            {% if st.args %}<pre>{{ st.args|pretty }}</pre>{% endif %}{% if st.result %}<pre>{{ st.result }}</pre>{% endif %}</details>{% endif %}
         </div>
       {% endfor %}
       </div>

@@ -23,6 +23,7 @@ from .filters import MSK, expired, now_msk, vendor_of
 from .kp import STATUSES, VERDICT, kp_docx, report_xlsx, rub
 from .pipeline import Pipeline, WholeSite, _mask
 from .pricing import conditions
+from .trace import describe
 
 log = logging.getLogger(__name__)
 HERE = Path(__file__).parent
@@ -56,6 +57,7 @@ env.filters.update(
 )
 env.globals["VERDICT"] = VERDICT
 env.globals["STATUSES"] = STATUSES
+env.filters["step"] = describe
 # версия CSS по содержимому: после деплоя браузер не держит старые стили из кэша
 env.globals["CSS_V"] = hashlib.md5((HERE / "static" / "style.css").read_bytes()).hexdigest()[:8]
 env.globals["VENDOR_NAMES"] = VENDOR_NAMES

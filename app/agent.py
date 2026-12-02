@@ -16,6 +16,7 @@ from .db import DB
 from .docs import fetch_text
 from .gigachat import GigaChat
 from .models import Tender
+from .trace import compact
 
 log = logging.getLogger(__name__)
 MAX_STEPS = 12
@@ -313,7 +314,7 @@ class Agent:
                     log.warning("инструмент %s: %s", name, e)
                     result = json.dumps({"error": f"{type(e).__name__}: {e}"}, ensure_ascii=False)
                 res.trace.append(
-                    {"step": step + 1, "type": "tool", "name": name, "args": args, "result": result[:1200]}
+                    {"step": step + 1, "type": "tool", "name": name, "args": args, "result": compact(result)}
                 )
             assistant_msg = {"role": "assistant", "content": msg.get("content") or "", "function_call": call}
             if msg.get("functions_state_id"):

@@ -173,8 +173,8 @@ th.sortable .arr { color: var(--red); }
 .fl-n { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center;
   background: var(--red); color: #fff; font-weight: 700; font-size: 13px; }
 .fl-b { display: flex; flex-direction: column; gap: 6px; flex: 1; }
-.fl-h { font-weight: 700; font-size: 15px; }
-.fl-t { font-size: 13.5px; color: var(--muted); }
+.fl-h { font-weight: 700; font-size: 16px; color: var(--ink); }
+.fl-t { font-size: 14px; line-height: 1.5; color: #374151; }
 .fl-v { margin-top: auto; padding-top: 8px; border-top: 1px dashed var(--line); font-size: 13.5px; }
 .fl-v b { font-size: 17px; }
 @media (max-width: 900px) { .flow { grid-template-columns: 1fr; } .flow li::after { display: none; } }

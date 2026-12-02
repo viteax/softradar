@@ -83,7 +83,13 @@ details summary { cursor: pointer; color: var(--muted); }
 .summary { font-size: 15px; background: var(--red-soft); border-radius: 10px; padding: 12px 14px; margin: 0 0 14px; }
 .eco { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
 .eco .kpi .v { font-size: 20px; }
-footer { color: var(--muted); font-size: 12px; padding: 30px 0; }
+body { min-height: 100vh; display: flex; flex-direction: column; }
+main { flex: 1 0 auto; width: 100%; padding-bottom: 40px; }
+.site-footer { background: #fff; border-top: 1px solid var(--line); color: var(--muted); font-size: 12.5px; }
+.site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px;
+  padding-top: 18px; padding-bottom: 18px; }
+.site-footer b { color: var(--ink); }
+.site-footer .r { color: var(--red); }
 .empty { padding: 40px; text-align: center; color: var(--muted); }
 .arch { font-family: ui-monospace, Consolas, monospace; font-size: 12.5px; background: var(--gray-soft);
   padding: 14px; border-radius: 10px; overflow-x: auto; white-space: pre; }

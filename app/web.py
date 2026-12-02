@@ -2,6 +2,7 @@
 
 import asyncio
 import contextlib
+import hashlib
 import json
 import logging
 import time
@@ -55,6 +56,8 @@ env.filters.update(
 )
 env.globals["VERDICT"] = VERDICT
 env.globals["STATUSES"] = STATUSES
+# версия CSS по содержимому: после деплоя браузер не держит старые стили из кэша
+env.globals["CSS_V"] = hashlib.md5((HERE / "static" / "style.css").read_bytes()).hexdigest()[:8]
 env.globals["VENDOR_NAMES"] = VENDOR_NAMES
 
 

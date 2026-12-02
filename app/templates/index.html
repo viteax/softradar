@@ -33,9 +33,32 @@
   {% for k, label in [("fit","Подходят"),("partial","Частично"),("queue","Ждут анализа"),("reject","Не подходят"),("filtered","Отсеяны фильтром"),("expired","Срок истек")] %}
   <a href="/?tab={{ k }}" class="{{ 'on' if tab == k }}">{{ label }}<span class="n">{{ groups[k]|length }}</span></a>
   {% endfor %}
+  <a href="/?tab=history" class="{{ 'on' if tab == 'history' }}">История прогонов<span class="n">{{ hist|length }}</span></a>
 </div>
 <div class="tbl">
-{% if rows %}
+{% if tab == "history" %}
+{% if hist %}
+<table>
+  <tr><th>Прогон</th><th>Найдено / фильтр</th><th>Что изменилось</th></tr>
+  {% for h in hist %}
+  <tr>
+    <td style="white-space:nowrap">{{ h.started|ts }}{% if loop.first %}<div class="small">последний</div>{% endif %}</td>
+    <td>{% if h.stats %}{{ h.stats.found }} / {{ h.stats.passed }}{% else %}–{% endif %}{% if h.error %}<div class="small">ошибка: {{ h.error[:80] }}</div>{% endif %}</td>
+    <td>
+      {% if not (h.new or h.analyzed or h.expired) %}<span class="small">без изменений – новых закупок нет</span>{% endif %}
+      {% if h.new %}<div><b>+{{ h.new|length }} новых</b>{% if h.new|length != h.new_passed %} <span class="small">(прошли фильтр {{ h.new_passed }})</span>{% endif %}:
+        {% for r in h.new[:8] %}<a class="chip" href="/t/{{ r.key|q }}">{{ r.data.title[:50] }}</a>{% endfor %}{% if h.new|length > 8 %}<span class="small">и еще {{ h.new|length - 8 }}</span>{% endif %}</div>{% endif %}
+      {% if h.analyzed %}<div><b>разобрано агентом {{ h.analyzed|length }}</b>:
+        {% for r in h.analyzed[:8] %}<a class="chip" href="/t/{{ r.key|q }}">{% if r.verdict %}<span class="badge {{ r.verdict }}">{{ VERDICT[r.verdict] }}{% if r.score is not none %} {{ r.score|round|int }}{% endif %}</span> {% endif %}{{ r.data.title[:45] }}</a>{% endfor %}{% if h.analyzed|length > 8 %}<span class="small">и еще {{ h.analyzed|length - 8 }}</span>{% endif %}</div>{% endif %}
+      {% if h.expired %}<div><b>истек прием КП: {{ h.expired|length }}</b>:
+        {% for r in h.expired[:8] %}<a class="chip" href="/t/{{ r.key|q }}">{{ r.data.title[:50] }}</a>{% endfor %}</div>{% endif %}
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+<p class="small" style="padding:8px 12px">Новые – впервые найдены за этот прогон; разобрано – в том числе вручную через «Разобрать» в промежутке до следующего прогона.</p>
+{% else %}<div class="empty">Прогонов еще не было</div>{% endif %}
+{% elif rows %}
 <table>
   <tr><th>Балл</th><th>Закупка</th><th class="num">НМЦ, ₽</th><th class="num">КП, ₽</th><th class="num">Маржа</th><th>Прием КП до</th><th>Условия и риски</th></tr>
   {% for r in rows %}{% set d = r.data %}{% set a = r.analysis or {} %}{% set eco = (r.kp or {}).economics or {} %}

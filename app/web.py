@@ -4,6 +4,7 @@ import asyncio
 import contextlib
 import json
 import logging
+import time
 from datetime import datetime
 from pathlib import Path
 from urllib.parse import quote
@@ -69,6 +70,36 @@ def bucket(r: dict) -> str:
     return "queue" if r.get("filter_ok") else "filtered"
 
 
+def history(rows: list[dict], runs: list[dict], now: float) -> list[dict]:
+    """Что изменилось за каждый прогон: окно – от его старта до старта следующего (последний – до сейчас).
+    Новые – first_seen в окне, разобраны – analyzed в окне (вместе с ручными «Разобрать»), истекли – подходящие
+    и частичные, у которых прием КП закончился в окне."""
+    out = []
+    for i, run in enumerate(runs):  # runs – от нового к старому
+        start, end = run["started"], (runs[i - 1]["started"] if i else now)
+        lo, hi = (datetime.fromtimestamp(x, MSK).replace(tzinfo=None).isoformat() for x in (start, end))
+        new = [r for r in rows if start <= (r.get("first_seen") or 0) < end]
+        done = [r for r in rows if start <= (r.get("analyzed") or 0) < end]
+        gone = [
+            r
+            for r in rows
+            if r.get("verdict") in ("fit", "partial")
+            and lo <= str((r.get("data") or {}).get("deadline") or "") < hi
+        ]
+        out.append(
+            {
+                "started": start,
+                "stats": json.loads(run["stats"] or "{}"),
+                "error": run["error"],
+                "new": sorted(new, key=lambda r: (not r.get("filter_ok"), -(r.get("score") or 0))),
+                "new_passed": sum(1 for r in new if r.get("filter_ok")),
+                "analyzed": sorted(done, key=lambda r: -(r.get("score") or 0)),
+                "expired": gone,
+            }
+        )
+    return out
+
+
 async def index(request: Request) -> HTMLResponse:
     rows = db.tenders()
     tab = request.query_params.get("tab") or ""
@@ -80,9 +111,10 @@ async def index(request: Request) -> HTMLResponse:
         "filtered": [],
         "expired": [],
     }
+    hist = history(rows, [dict(r) for r in db.q("SELECT * FROM runs ORDER BY id DESC LIMIT 12")], time.time())
     for r in rows:
         groups[bucket(r)].append(r)
-    if tab not in groups:
+    if tab not in groups and tab != "history":
         tab = next((k for k in ("fit", "partial", "queue", "reject", "filtered") if groups[k]), "fit")
     runs = db.q("SELECT * FROM runs ORDER BY id DESC LIMIT 1")
     analyzed = [r for r in rows if r.get("analyzed")]
@@ -91,7 +123,8 @@ async def index(request: Request) -> HTMLResponse:
         "index.html",
         groups=groups,
         tab=tab,
-        rows=groups[tab],
+        rows=groups.get(tab, []),
+        hist=hist,
         last_run=dict(runs[0]) | {"stats": json.loads(runs[0]["stats"] or "{}")} if runs else None,
         running=pipeline.running,
         progress=pipeline.progress,

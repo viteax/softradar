@@ -55,3 +55,36 @@ def test_mail_button_feedback():
     page = client.get("/?mail=err").text
     assert "Отчет не отправлен" in page and "почта не настроена" in page
     assert "Отчет отправлен на почту" in client.get("/?mail=ok").text
+
+
+def test_run_history():
+    """История прогонов: что нашли, разобрали и что истекло за каждый прогон."""
+    import json
+    from datetime import timedelta
+
+    from app.filters import now_msk
+    from app.web import history
+
+    t0 = 1_000_000.0
+    runs = [
+        {"started": t0 + 3600, "stats": json.dumps({"found": 300, "passed": 53}), "error": None},
+        {"started": t0, "stats": None, "error": None},
+    ]
+    soon = (now_msk() + timedelta(days=1)).isoformat()
+    rows = [
+        {"key": "a", "first_seen": t0 + 10, "filter_ok": 1, "data": {"deadline": soon}},
+        {
+            "key": "b",
+            "first_seen": t0 + 3700,
+            "analyzed": t0 + 3800,
+            "verdict": "fit",
+            "score": 90,
+            "data": {},
+        },
+        {"key": "c", "first_seen": t0 + 3700, "filter_ok": 0, "data": {}},
+    ]
+    h = history(rows, runs, t0 + 7200)
+    assert [r["key"] for r in h[0]["new"]] == ["b", "c"] and h[0]["new_passed"] == 0
+    assert [r["key"] for r in h[0]["analyzed"]] == ["b"]
+    assert [r["key"] for r in h[1]["new"]] == ["a"] and not h[1]["analyzed"]
+    assert client.get("/?tab=history").status_code == 200

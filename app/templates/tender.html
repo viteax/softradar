@@ -70,7 +70,8 @@
         <div class="kpi"><div class="v">{{ eco.total_catalog|rub }}</div><div class="l">по каталогу, ₽</div></div>
         <div class="kpi"><div class="v">{{ eco.offer_total|rub }}</div><div class="l">сумма КП, ₽</div></div>
         <div class="kpi"><div class="v">{{ eco.cost_est|rub }}</div><div class="l">оценка себестоимости, ₽</div></div>
-        <div class="kpi"><div class="v">{{ eco.margin|rub }}</div><div class="l">маржа, ₽ ({{ eco.margin_pct|pct }})</div></div>
+        {% if eco.margin_pct < 0 %}<div class="kpi"><div class="v"><span class="badge partial" style="font-size:14px">проверить</span></div><div class="l">маржа не считается: каталог дороже НМЦ</div></div>
+        {% else %}<div class="kpi"><div class="v">{{ eco.margin|rub }}</div><div class="l">маржа, ₽ ({{ eco.margin_pct|pct }})</div></div>{% endif %}
       </div>
       <p class="small">Себестоимость = цена каталога × (1 − {{ eco.discount_assumed|pct }}) – допущение скидки партнера для вендора «{{ eco.vendor_key }}», <a href="/settings">настраивается</a>. {{ eco.note }} КП действительно до {{ eco.valid_until }}.</p>
     </div>

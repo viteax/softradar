@@ -87,7 +87,7 @@
     </td>
     <td class="num">{{ (eco.nmc or d.price)|rub if (eco.nmc or d.price) else "не указ." }}</td>
     <td class="num">{{ eco.offer_total|rub if eco.offer_total else "–" }}</td>
-    <td class="num">{{ eco.margin_pct|pct if eco.offer_total else "–" }}</td>
+    <td class="num">{% if not eco.offer_total %}–{% elif eco.margin_pct < 0 %}<span class="badge partial" title="{{ eco.note }}">проверить</span>{% else %}{{ eco.margin_pct|pct }}{% endif %}</td>
     <td>{{ d.deadline|dt }}<div class="small">{{ d.deadline|left }}</div></td>
     <td style="max-width:300px">
       {% if a.payment_terms %}<div class="small">💳 {{ a.payment_terms[:90] }}</div>{% endif %}

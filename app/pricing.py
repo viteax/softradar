@@ -146,6 +146,12 @@ def economics(t: Tender, analysis: dict, lines: list[KpLine], s: Settings) -> di
         offer, note = nmc, "цена каталога выше НМЦ – КП по НМЦ, скидка за счет маржи"
     margin = round(offer - cost, 2) if total else 0.0
     margin_pct = round(margin / offer, 4) if offer else 0.0
+    if margin < 0 and nmc:
+        # себестоимость выше НМЦ – это не убыточная сделка, а почти всегда ошибка разбора
+        note = (
+            f"цена каталога в {total / nmc:.1f} раза выше НМЦ – вероятно, НМЦ указана за единицу, "
+            "неверное количество или артикул; проверить позиции"
+        )
     validity = max(int(analysis.get("kp_validity_days") or 0), 30)
     return {
         "total_catalog": total,
@@ -204,6 +210,11 @@ def score(t: Tender, a: dict, lines: list[KpLine], eco: dict, s: Settings) -> tu
         add = min(15, round(mp * 60))
         pts += add
         why.append(f"✓ оценка маржи {mp:.0%} (+{add})")
+    elif eco["total_catalog"] and mp < 0:
+        pts -= 10
+        why.append(
+            "✗ маржа отрицательная: каталог дороже НМЦ – НМЦ за единицу? проверить количество и артикулы (−10)"
+        )
     elif eco["total_catalog"]:
         why.append(f"✗ маржа {mp:.0%} ниже порога {s.min_margin:.0%}")
     days = payment_days(a) or 0

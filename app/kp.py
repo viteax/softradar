@@ -228,7 +228,13 @@ def report_xlsx(rows: list[dict]) -> bytes:
                 a.get("customer_inn"),
                 eco.get("nmc") or d.get("price"),
                 eco.get("offer_total"),
-                round((eco.get("margin_pct") or 0) * 100, 1) if eco else None,
+                (
+                    "проверить позиции"
+                    if (eco.get("margin_pct") or 0) < 0
+                    else round((eco.get("margin_pct") or 0) * 100, 1)
+                )
+                if eco
+                else None,
                 a.get("payment_terms"),
                 {True: "да", False: "нет"}.get(a.get("prepayment"), "?"),
                 payment_days(a),

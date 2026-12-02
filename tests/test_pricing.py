@@ -215,3 +215,15 @@ def test_mail_headers(monkeypatch):
     m = sent["msg"]
     assert m["Date"] and m["Message-ID"].endswith("@yandex.ru>")
     assert "bot@yandex.ru" in m["From"] and m["From"] != "bot@yandex.ru"
+
+
+def test_negative_margin_flagged():
+    """Каталог сильно дороже НМЦ – не «маржа −15975%», а пометка «проверить позиции» и штраф."""
+    s = Settings()
+    t = tender(price=3143)
+    lines = [KpLine(request_name="KEDR", qty=110, sku="KL9", name="EDR", unit_price=6000, matched=True)]
+    a = {"decision": "подавать КП", "vendor": "Kaspersky"}
+    eco = economics(t, a, lines, s)
+    assert eco["margin_pct"] < 0 and "проверить позиции" in eco["note"]
+    pts, verdict, why = score(t, a, lines, eco, s)
+    assert verdict == "partial" and any("маржа отрицательная" in w for w in why)

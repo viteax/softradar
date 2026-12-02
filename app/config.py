@@ -64,7 +64,7 @@ class Settings:
     data_dir: Path = field(default_factory=lambda: Path(_env("DATA_DIR", "data")))
     max_price: float = field(default_factory=lambda: float(_env("MAX_PRICE", "1000000")))
     queries: list[str] = field(default_factory=lambda: _list("SEARCH_QUERIES", DEFAULT_QUERIES))
-    sources: list[str] = field(default_factory=lambda: _list("SOURCES", "roseltorg,fabrikant,eis"))
+    sources: list[str] = field(default_factory=lambda: _list("SOURCES", "roseltorg,eis"))
     pages_per_query: int = field(default_factory=lambda: int(_env("PAGES_PER_QUERY", "2")))
     run_interval_min: int = field(default_factory=lambda: int(_env("RUN_INTERVAL_MIN", "60")))
     max_analyze_per_run: int = field(default_factory=lambda: int(_env("MAX_ANALYZE_PER_RUN", "40")))

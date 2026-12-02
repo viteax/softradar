@@ -356,8 +356,8 @@ async def add_url(request: Request) -> Response:
             text="Это ссылка на площадку целиком, а не на одну закупку. Площадку робот обходит сам каждые "
             f"{settings.run_interval_min} мин по {len(settings.queries)} запросам – прогон запущен сейчас, "
             "новые закупки появятся на дашборде (ход – в строке прогона и во вкладке «История прогонов»). "
-            "Чтобы разобрать одну закупку, вставьте ссылку на ее карточку: roseltorg.ru/procedure/… или "
-            "fabrikant.ru/…/procedure/…",
+            "Чтобы разобрать одну закупку, вставьте ссылку на ее карточку: roseltorg.ru/procedure/…, "
+            "fabrikant.ru/…/procedure/… или zakupki.gov.ru/…?regNumber=…",
         )
     except ValueError as e:
         return render("message.html", 400, text=str(e))

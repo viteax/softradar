@@ -12,7 +12,7 @@
 <ol class="flow">
   <li><div class="fl-n">1</div><div class="fl-b">
     <div class="fl-h">Сбор с площадок <span class="who code">код</span></div>
-    <div class="fl-t">Росэлторг (все секции, включая 223-ФЗ и Росатом) и Фабрикант – {{ s.queries|length }} поисковых запросов,
+    <div class="fl-t">Росэлторг (все секции, включая 223-ФЗ и Росатом), Фабрикант и ЕИС (все 44-ФЗ и 223-ФЗ со всех площадок) – {{ s.queries|length }} поисковых запросов,
       автоматически каждые {{ s.run_interval_min }} мин или по кнопке</div>
     {% if run.found %}<div class="fl-v"><b>{{ run.found }}</b> закупок ПО за проход</div>{% endif %}
   </div></li>
@@ -91,7 +91,7 @@
 <div class="tbl api"><table>
   <tr><th>Метод</th><th>Адрес</th><th>Что делает</th><th>Поля формы</th></tr>
   <tr><td><span class="m post">POST</span></td><td><code>/run</code></td><td>Запустить обход площадок сейчас, не дожидаясь расписания</td><td>–</td></tr>
-  <tr><td><span class="m post">POST</span></td><td><code>/add</code></td><td>Разобрать одну закупку по ссылке</td><td><code>url</code> – ссылка roseltorg.ru или fabrikant.ru</td></tr>
+  <tr><td><span class="m post">POST</span></td><td><code>/add</code></td><td>Разобрать одну закупку по ссылке</td><td><code>url</code> – ссылка roseltorg.ru, fabrikant.ru или zakupki.gov.ru</td></tr>
   <tr><td><span class="m post">POST</span></td><td><code>/t/{ключ}/status</code></td><td>Сменить статус работы и записать комментарий в журнал</td><td><code>status</code>, <code>note</code></td></tr>
   <tr><td><span class="m post">POST</span></td><td><code>/report/send</code></td><td>Отправить отчет на почту менеджеру</td><td>–</td></tr>
 </table></div>

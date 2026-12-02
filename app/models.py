@@ -12,7 +12,7 @@ class Doc:
 
 @dataclass
 class Tender:
-    source: str  # roseltorg | fabrikant
+    source: str  # roseltorg | fabrikant | eis
     number: str  # номер процедуры на площадке
     url: str
     title: str

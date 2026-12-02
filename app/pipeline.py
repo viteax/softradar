@@ -21,7 +21,7 @@ from .llm_openai import OpenAIChat
 from .mailer import send_report
 from .models import KpLine, Tender
 from .pricing import build_lines, conditions, economics, score
-from .sources import client, fabrikant, roseltorg
+from .sources import client, eis, fabrikant, roseltorg
 
 log = logging.getLogger(__name__)
 
@@ -32,7 +32,7 @@ def _mask(email: str) -> str:
     return f"{name[:1]}***@{domain}" if domain else "менеджера"
 
 
-SOURCES = {"roseltorg": roseltorg, "fabrikant": fabrikant}
+SOURCES = {"roseltorg": roseltorg, "fabrikant": fabrikant, "eis": eis}
 
 
 class WholeSite(ValueError):
@@ -80,6 +80,7 @@ class Pipeline:
     # --- сбор ---
     async def collect(self) -> dict[str, Tender]:
         found: dict[str, Tender] = {}
+        numbers: set[str] = set()
         for name in self.s.sources:
             mod = SOURCES.get(name)
             if not mod:
@@ -91,6 +92,11 @@ class Pipeline:
                     self.say(f"{name}: «{q}» – ошибка {e}")
                     continue
                 for t in items:
+                    # 44-ФЗ с Росэлторга есть и в ЕИС под тем же реестровым номером – берем первую площадку
+                    num = t.number.split("/")[0]
+                    if t.key not in found and num in numbers:
+                        continue
+                    numbers.add(num)
                     found.setdefault(t.key, t)
                 self.say(f"{name}: «{q}» – {len(items)} шт., всего уникальных {len(found)}")
                 await asyncio.sleep(1.2)  # бережно к площадкам
@@ -230,9 +236,9 @@ class Pipeline:
     async def _card(self, t: Tender) -> Tender:
         """НМЦ, заказчик, способ и срок есть только в поисковой выдаче, в карточке процедуры их нет:
         ищем закупку по номеру, а если не нашли – берем то, что уже знаем из базы."""
-        if t.source == "roseltorg":
+        if t.source in ("roseltorg", "eis"):
             try:
-                for found in await roseltorg.search(self.http, t.number, 1, 10**12):
+                for found in await SOURCES[t.source].search(self.http, t.number, 1, 10**12):
                     if found.number.split("/")[0] == t.number:
                         found.url = found.url or t.url
                         return found
@@ -278,8 +284,10 @@ class Pipeline:
             t = Tender(
                 source="fabrikant", number=re.sub(r"\W+", "-", url.split("//")[-1])[-40:], url=url, title=""
             )
+        elif "zakupki.gov.ru" in url and (m := re.search(r"(?:regNumber|purchaseNoticeNumber)=(\d+)", url)):
+            t = Tender(source="eis", number=m.group(1), url=url, title="")
         else:
-            raise ValueError("поддерживаются ссылки roseltorg.ru/procedure/… и fabrikant.ru")
+            raise ValueError("поддерживаются ссылки roseltorg.ru/procedure/…, fabrikant.ru и zakupki.gov.ru")
         t = await self._card(t)
         t = await self.enrich(t)
         if not t.title:

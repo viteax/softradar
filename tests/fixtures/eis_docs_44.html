@@ -1,0 +1,979 @@
+
+<!DOCTYPE html>
+<html>
+<head><meta name='hmac-token-name' content='Ajax-Token'/>
+  <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+  <meta name="apple-itunes-app" content="app-id=1457694118">
+  <meta name="google-play-app" content="app-id=ru.gov.zakupki.mobile">
+  <title>Сведения закупки</title>
+      <link type="text/css" rel="stylesheet" media="all" href="/epz/static/css/app.css"/>
+      <link type="text/css" rel="stylesheet" href="/epz/static/css/jquery_msgbox.css"/>
+</head>
+<body class="cardLayout"><noscript><img src="/ffc8e5a1843941c1cb03c08c5db6ab74.gif" width="0" height="0" alt="" /></noscript>
+<div id="critical_notice"></div>
+        <header class="header header-top">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-5" style="z-index: 1;">
+                        <span class="logo text-base-micro">Официальный сайт Единой информационной системы в сфере закупок</span>
+                    </div>
+                    <div class="col-1"></div>
+                    <div class="col-3">
+                        <a data-modalup href="/epz/nsi/kladr/chooseRegion.html">
+                            <div class="region d-flex align-items-center pr-0" data-toggle="modal-region"
+                                 data-target=".modal-region">
+                      <span class="region-city w-space-nowrap">
+                        <span class="region-city__icon">
+                          <img src="/epz/static/img/icons/icon_region.svg"
+                               title="Информация о местоположении пользователя используется в поисковых запросах для динамической детализации результатов поиска.">
+                        </span>
+                        <span class="region-city__text region-city__text_base text-base-micro">Мой регион: </span>
+                      </span>
+                                <span id = "chooseRegion">
+                                <span class="region-city pl-1">
+                        <span class="region-city__text region-city__text_prime text-base-micro region_name"
+                              id="popUpUserRegion">
+                        </span>
+                      </span>
+                                <span class="region-city__icon pl-1">
+                            <img src="/epz/static/img/icons/icon_arrow_region.svg" alt="">
+                      </span>
+                                </span>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-1">
+                        <div class="header-links-group offset-block">
+                            <a href="#" class="header-link header-link_top">
+                                <span class="header-link__icon poorVisionLink">
+                                  <img class="glass-icon" src="/epz/static/img/icons/icon_eye.svg" alt="">
+                                </span>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-2">
+                        <div class="account">
+                            <div class="account-block">
+                        <span class="icon">
+                            <img src="/epz/static/img/icons/icon_user.svg" alt="">
+                        </span>
+                                <span class="text padLeft4">Личный кабинет</span>
+                                <span class="button-open icon">
+                            <img src="/epz/static/img/icons/icon_arrow_lk.svg" alt="">
+                        </span>
+                            </div>
+                            <ul class="account-vars">
+                                <li class="account__var" data-toggle="modal-account44">
+                                    <a class="account__link" data-modalup
+                                       href="/epz/main/public/chooseAuth44.html" target="_blank">
+                                <span class="icon">
+                                  <img src="/epz/static/img/icons/arrow.svg" alt="">
+                                </span>
+                                        <span class="text text_bottom">Личный кабинет</span>
+                                        <span class="subtext">44-Ф3</span>
+                                    </a>
+                                </li>
+                                <li class="account__var" data-toggle="modal-account223">
+                                    <a class="account__link" data-modalup
+                                       href="/epz/main/public/chooseAuth223.html" target="_blank">
+                                <span class="icon">
+                                  <img src="/epz/static/img/icons/arrow.svg" alt="">
+                                </span>
+                                        <span class="text text_bottom">Личный кабинет</span>
+                                        <span class="subtext">223-ФЗ</span>
+                                    </a>
+                                </li>
+                                <li class="account__var" data-toggle="modal-account-private">
+                                    <a href="https://zakupki.gov.ru/auth/welcome" class="account__link">
+                                <span class="icon">
+                                  <img src="/epz/static/img/icons/arrow.svg" alt="">
+                                </span>
+                                        <span class="text text_bottom">Личный кабинет участника закупок</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <header class="header header-mid">
+            <div class="container">
+                <div class="row">
+                    <div class="col-6">
+                        <div class="custom-tooltip-main blockMain btn-wrap-params">
+                            <span id="eis-tooltiptext" class="tooltiptext">  Официальный сайт единой информационной системы в сфере закупок в информационно-телекоммуникационной сети Интернет (далее – Официальный сайт ЕИС) предназначен для обеспечения свободного и безвозмездного доступа к полной и достоверной информации о контрактной системе в сфере закупок и закупках товаров, работ, услуг отдельными видами юридических лиц, а также для формирования, обработки и хранения такой информации.   Порядок размещения информации на Официальном сайте ЕИС и ее содержание регламентируется Федеральным законом от 05.04.2013 № 44-ФЗ «О контрактной системе в сфере закупок товаров, работ, услуг для обеспечения государственных и муниципальных нужд» и Федеральным законом от 18.07.2011 № 223-ФЗ «О закупках товаров, работ, услуг отдельными видами юридических лиц», а также соответствующими подзаконными актами.</span>
+                        </div>
+                    </div>
+                    <div class="col-sm-auto" style="font-size: 13px;">
+                        <a href="/epz/main/public/user-feedback.html">
+                            <img src="/epz/static/img/icons/icon_envelop_circle.svg" alt="">
+                            <span class="banners-top-item__title">Техническая поддержка</span>
+                        </a>
+                    </div>
+                    <div class="col-sm-auto pr-0" style="font-size: 13px;">
+                        <a href="/epz/main/public/qa/view.html">
+                            <img src="/epz/static/img/icons/icon_faq.svg" alt="">
+                            <span class="banners-top-item__title">Часто задаваемые вопросы</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </header>
+<header class="header header-bottom">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <ul class="menu-mega mb-0">
+                    <ul class="menu-list">
+                        <li class="main-item" style="cursor: pointer;">
+                            <img src="/epz/static/img/icons/icon_sitemap.svg" alt="">
+                            <a href="/epz/main/public/siteMap.html"
+                               class="main-link">Все разделы</a>
+                        </li>
+    <li class="main-item parent-node" style="cursor: pointer;">
+    <a
+         href="http://zakupki.gov.ru/epz/order/extendedsearch/results.html" 
+        class="main-link  _order "
+        data-law = "   "
+    >
+        Закупки
+    </a>
+    </li>
+    <li class="main-item parent-node" style="cursor: pointer;">
+    <a
+        class="main-link "
+        data-law = " "
+    >
+        Контракты и договоры
+    </a>
+    <ul>
+    <li class="submenu-col">
+            <ul class="submenu-list menu-list child-node">
+        <li class="submenu-list__item">
+            <a  href="http://zakupki.gov.ru/epz/contract/search/results.html" 
+                class="submenu-list__link  _contract  "
+            data-law="FZ44"
+            >
+            <span class="link__text">Реестр контрактов</span>
+            <span class="link__desc">44-ФЗ</span>
+        </a>
+        </li>
+        <li class="submenu-list__item">
+            <a  href="http://zakupki.gov.ru/epz/contractfz223/search/results.html" 
+                class="submenu-list__link  _contractfz223  "
+            data-law="FZ223"
+            >
+            <span class="link__text">Реестр договоров</span>
+            <span class="link__desc">223-ФЗ</span>
+        </a>
+        </li>
+        <li class="submenu-list__item">
+            <a  href="https://zakupki.gov.ru/epz/capitalrepairs/search/results.html" 
+                class="submenu-list__link  _capitalrepairs  "
+            data-law="PPRF615"
+            >
+            <span class="link__text">Реестр договоров о проведении капитального ремонта</span>
+            <span class="link__desc">ПП РФ-615</span>
+        </a>
+        </li>
+        <li class="submenu-list__item">
+            <a  href="https://zakupki.gov.ru/epz/dizk/search/results.html" 
+                class="submenu-list__link  _dizk  "
+            data-law="FZ44"
+            >
+            <span class="link__text">Дополнительная информация о контрактах</span>
+            <span class="link__desc">44-ФЗ</span>
+        </a>
+        </li>
+        <li class="submenu-list__item">
+            <a  href="http://zakupki.gov.ru/epz/btk/search/results.html" 
+                class="submenu-list__link  _btk  "
+            data-law="FZ44"
+            >
+            <span class="link__text">Библиотека типовых контрактов, типовых условий контрактов</span>
+            <span class="link__desc">44-ФЗ</span>
+        </a>
+        </li>
+            </ul>
+    </li>
+    </ul>
+    </li>
+    <li class="main-item parent-node" style="cursor: pointer;">
+    <a
+        class="main-link "
+        data-law = " "
+    >
+        Планирование
+    </a>
+    <ul>
+    <li class="submenu-col">
+            <ul class="submenu-list menu-list child-node">
+        <li class="submenu-list__item">
+            <a  href="https://zakupki.gov.ru/epz/orderplan/search/results.html?morphology=on&search-filter=%D0%94%D0%B0%D1%82%D0%B5+%D1%80%D0%B0%D0%B7%D0%BC%D0%B5%D1%89%D0%B5%D0%BD%D0%B8%D1%8F&structured=true&fz44=on&customerPlaceWithNested=on&actualPeriodRangeYearFrom=2020&sortBy=BY_MODIFY_DATE&pageNumber=1&sortDirection=false&recordsPerPage=_10&searchType=false" 
+                class="submenu-list__link  _orderplan  "
+            data-law="FZ44"
+            >
+            <span class="link__text">Планы-графики закупок</span>
+            <span class="link__desc">44-ФЗ</span>
+        </a>
+        </li>
+        <li class="submenu-list__item">
+            <a  href="http://zakupki.gov.ru/epz/orderplan/search/results.html?morphology=on&structured=true&searchType=false&fz223=on&region_regions_5277335=region_regions_5277335&regionDeleted=false&sortBy=BY_MODIFY_DATE&pageNumber=1&sortDirection=false&recordsPerPage=_10" 
+                class="submenu-list__link  _orderplan  "
+            data-law="FZ223"
+            >
+            <span class="link__text">Планы закупки</span>
+            <span class="link__desc">223-ФЗ</span>
+        </a>
+        </li>
+        <li class="submenu-list__item">
+            <a  href="https://zakupki.gov.ru/epz/oboz/search/results.html" 
+                class="submenu-list__link  _oboz  "
+            data-law="FZ44"
+            >
+            <span class="link__text">Обязательное общественное обсуждение закупок</span>
+            <span class="link__desc">44-ФЗ</span>
+        </a>
+        </li>
+        <li class="submenu-list__item">
+            <a  href="http://zakupki.gov.ru/epz/pricereq/search/results.html" 
+                class="submenu-list__link  _pricereq  "
+            data-law="FZ44"
+            >
+            <span class="link__text">Запросы цен товаров, работ, услуг</span>
+            <span class="link__desc">44-ФЗ</span>
+        </a>
+        </li>
+        <li class="submenu-list__item">
+            <a  href="http://zakupki.gov.ru/epz/normalizationrules/search/results.html" 
+                class="submenu-list__link  _normalizationrules  "
+            data-law="FZ44"
+            >
+            <span class="link__text">Правила нормирования в сфере закупок</span>
+            <span class="link__desc">44-ФЗ</span>
+        </a>
+        </li>
+        <li class="submenu-list__item">
+            <a  href="https://zakupki.gov.ru/epz/orderclause/search/results.html" 
+                class="submenu-list__link  _orderclause  "
+            data-law="FZ223"
+            >
+            <span class="link__text">Положения о закупке</span>
+            <span class="link__desc">223-ФЗ</span>
+        </a>
+        </li>
+        <li class="submenu-list__item">
+            <a  href="https://zakupki.gov.ru/epz/typalclause/search/results.html" 
+                class="submenu-list__link  _typalclause  "
+            data-law="FZ223"
+            >
+            <span class="link__text">Типовые положения о закупке</span>
+            <span class="link__desc">223-ФЗ</span>
+        </a>
+        </li>
+            </ul>
+    </li>
+    </ul>
+    </li>
+    <li class="main-item parent-node" style="cursor: pointer;">
+    <a
+         href="http://zakupki.gov.ru/epz/ktru/start/startPage.html" 
+        class="main-link  _ktru "
+        data-law = " FZ44  "
+    >
+        Каталог
+    </a>
+    </li>
+    <li class="main-item parent-node" style="cursor: pointer;">
+    <a
+        class="main-link "
+        data-law = " "
+    >
+        Документы
+    </a>
+    <ul>
+    <li class="submenu-col">
+            <ul class="submenu-list menu-list child-node">
+        <li class="submenu-list__item">
+            <a  href="http://zakupki.gov.ru/epz/main/public/document/view.html?sectionId=1255" 
+                class="submenu-list__link  _document  "
+            data-law="1255"
+            >
+            <span class="link__text">Законодательство в сфере закупок</span>
+            <span class="link__desc"></span>
+        </a>
+            <ul class="submenu-list menu-list child-node">
+        <li class="submenu-list__item">
+            <a  href="http://zakupki.gov.ru/epz/main/public/document/view.html?sectionId=907" 
+                class="submenu-list__link  _document  "
+            data-law="907"
+            >
+            <span class="link__text">Нормативные правовые акты</span>
+            <span class="link__desc">44-ФЗ</span>
+        </a>
+        </li>
+        <li class="submenu-list__item">
+            <a  href="http://zakupki.gov.ru/epz/main/public/document/view.html?sectionId=908" 
+                class="submenu-list__link  _document  "
+            data-law="908"
+            >
+            <span class="link__text">Нормативные правовые акты</span>
+            <span class="link__desc">223-ФЗ</span>
+        </a>
+        </li>
+        <li class="submenu-list__item">
+            <a  href="http://zakupki.gov.ru/epz/main/public/document/view.html?sectionId=1261" 
+                class="submenu-list__link  _document  "
+            data-law="1261"
+            >
+            <span class="link__text">Национальный режим</span>
+            <span class="link__desc"></span>
+        </a>
+        </li>
+        <li class="submenu-list__item">
+            <a  href="http://zakupki.gov.ru/epz/main/public/document/view.html?sectionId=910" 
+                class="submenu-list__link  _document  "
+            data-law="910"
+            >
+            <span class="link__text">Разъяснения законодательства</span>
+            <span class="link__desc"></span>
+        </a>
+        </li>
+            </ul>
+        </li>
+        <li class="submenu-list__item">
+            <a  href="https://zakupki.gov.ru/epz/legalacts/search/results.html" 
+                class="submenu-list__link  _legalacts  "
+            data-law=""
+            >
+            <span class="link__text">Нормативно-методическая информация, предусмотренная для размещения в ЕИС</span>
+            <span class="link__desc"></span>
+        </a>
+        </li>
+        <li class="submenu-list__item">
+            <a  href="http://zakupki.gov.ru/epz/main/public/document/view.html?sectionId=1254" 
+                class="submenu-list__link  _document  "
+            data-law="1254"
+            >
+            <span class="link__text">Сведения о банках и финансовых организациях</span>
+            <span class="link__desc"></span>
+        </a>
+        </li>
+        <li class="submenu-list__item">
+            <a  href="http://zakupki.gov.ru/epz/main/public/document/view.html?sectionId=1253" 
+                class="submenu-list__link  _document  "
+            data-law="1253"
+            >
+            <span class="link__text">Материалы для работы в ЕИС</span>
+            <span class="link__desc"></span>
+        </a>
+        </li>
+        <li class="submenu-list__item">
+            <a  href="http://zakupki.gov.ru/epz/main/public/document/view.html?sectionId=1252" 
+                class="submenu-list__link  _document  "
+            data-law="1252"
+            >
+            <span class="link__text">Техническая информация</span>
+            <span class="link__desc"></span>
+        </a>
+        </li>
+        <li class="submenu-list__item">
+            <a  href="https://zakupki.gov.ru/epz/main/public/document/view.html?searchString=&sectionId=2369&strictEqual=false" 
+                class="submenu-list__link  _document  "
+            data-law="2369"
+            >
+            <span class="link__text">Информация о привлечении участника закупки к административной ответственности<br>по ст. 19.28 КоАП</span>
+            <span class="link__desc"></span>
+        </a>
+        </li>
+            </ul>
+    </li>
+    </ul>
+    </li>
+    <li class="main-item parent-node" style="cursor: pointer;">
+    <a
+         href="http://zakupki.gov.ru/epz/main/public/news/news-search.html" 
+        class="main-link  _news "
+        data-law = " FZ44,FZ223,PPRF615  "
+    >
+        Новости
+    </a>
+    </li>
+                    </ul>
+                </ul>
+            </div>
+        </div>
+    </div>
+</header>
+<div class="cardWrapper outerWrapper">
+  <div class="wrapper">
+    <div class="cardHeaderBlock">
+<div class="poorVisionSettingsBlock">
+            <span>
+                <a class="poorVisionLink poorVisionBannerCards"></a>
+            </span>
+</div>
+<div class="container">
+<div class="breadcrumb rowSpaceBetween flex-wrap">
+    <div class="navBreadcrumb time-zone_block">
+        <div class="navBreadcrumb__item navBreadcrumb__item_first">
+            <a
+                        data-back-url="/epz/order/extendedsearch/results.html"
+                            onclick="goToSearchUrl(true, this.dataset.backUrl)"
+                    class="navBreadcrumb__icon navBreadcrumb__icon_back align-middle cursor-pointer">
+            </a>
+            <a
+                        data-back-url="/epz/order/extendedsearch/results.html"
+                            onclick="goToSearchUrl(true, this.dataset.backUrl)"
+                    class="navBreadcrumb__text cursor-pointer">
+                Назад к результатам поиска
+            </a>
+        </div>
+            <div class="navBreadcrumb__item navBreadcrumb__item_active">
+                <span class="navBreadcrumb__icon align-middle">
+                </span>
+                <span class="navBreadcrumb__text">
+                        № 0301200077626000094
+            </span>
+        </div>
+    </div>
+        <div class="breadcrumb__addition time-zone">
+            <div class="time-zone__title">
+                Информация указана по местному времени организации, осуществляющей закупку
+            </div>
+            <div class="time-zone__value">
+                <span>Екатеринбург МСК+2 (UTC+5)</span>
+            </div>
+        </div>
+        <div class="breadcrumb__addition subscribeRss mt-4">
+                    <a class="subscribeRss__link" href="/epz/order/notice/rss?regNumber=0301200077626000094" target="_blank">
+                        Подписаться на RSS
+                    </a>
+        </div>
+</div>
+    <div class="cardMainInfo row">
+        <div class="sectionMainInfo borderRight col-6">
+            <div class="sectionMainInfo__header">
+                <div class="rowSpaceBetween">
+                    <div class="cardMainInfo__title d-flex text-truncate"
+                    >44-ФЗ
+                        <span class="cardMainInfo__title distancedText ml-1">
+                            Запрос котировок в электронной форме
+                        </span>
+                    </div>
+                    <div class="blockIcon">
+                            <a data-modalup href="/epz/order/notice/printForm/listModal.html?regNumber=0301200077626000094" class="distancedText">
+                                <img src="/epz/static/img/icons/icon_key.svg" alt=""/>
+                            </a>
+                            <a href="/epz/order/notice/printForm/view.html?regNumber=0301200077626000094" target="_blank">
+                                <img src="/epz/static/img/icons/icon_print_small.svg" alt=""/>
+                            </a>
+                    </div>
+                </div>
+                <div class="cardMainInfo__status">
+                    <span class="cardMainInfo__purchaseLink distancedText">
+                        <a href="#" target="_blank">№ 0301200077626000094</a>
+                    </span>
+                    <span class="cardMainInfo__state distancedText">Подача заявок</span>
+                </div>
+            </div>
+            <div class="sectionMainInfo__body">
+                    <div class="cardMainInfo__section">
+                        <span class="cardMainInfo__title">Объект закупки</span>
+                        <span class="cardMainInfo__content text-break">Неисключительные права на использование программного обеспечения Kaspersky Endpoint Security для бизнеса - Расширенный, продление подписки на 1 год</span>
+                    </div>
+                <div class="cardMainInfo__section">
+                    <span class="cardMainInfo__title">
+                                Заказчик
+                    </span>
+                    <span class="cardMainInfo__content">
+                        <a href="/epz/organization/view/info.html?organizationCode=03012000776" target="_blank">ГОСУДАРСТВЕННОЕ БЮДЖЕТНОЕ УЧРЕЖДЕНИЕ АВАРИЙНО-СПАСАТЕЛЬНАЯ СЛУЖБА РЕСПУБЛИКИ БАШКОРТОСТАН</a>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="sectionMainInfo borderRight col-3 colSpaceBetween">
+            <div class="price">
+                    <span class="cardMainInfo__title">
+                        Начальная цена
+                    </span>
+                    <span class="cardMainInfo__content cost">
+                        193 027,10 ₽
+                    </span>
+            </div>
+            <div class="date">
+                <div class="row">
+                    <div class="cardMainInfo__section col-6">
+                        <span class="cardMainInfo__title">Размещено</span>
+                        <span class="cardMainInfo__content">
+                            02.12.2026 
+                        </span>
+                    </div>
+                    <div class="cardMainInfo__section col-6">
+                            <span class="cardMainInfo__title">Обновлено</span>
+                            <span class="cardMainInfo__content">
+                            02.12.2026 
+                        </span>
+                    </div>
+                </div>
+                <div class="cardMainInfo__section">
+                        <span class="cardMainInfo__title">Окончание подачи заявок</span>
+                        <span class="cardMainInfo__content">09.12.2026 </span>
+                </div>
+            </div>
+        </div>
+        <div class="sectionMainInfo col-3 colSpaceBetween mt-auto rel-links">
+            <div></div>
+            <div class="rel-links">
+                    <a href="/epz/order/notice/view/common-info.html?regNumber=0301200077626000094#positionKTRU">Позиция КТРУ</a>
+                    <a class="cursorPointer" onclick="openPlanGraphSearchUrl('262027807443902720100100940015829244')">Позиция
+                        плана-графика</a>
+                    <a class="cursorPointer" onclick="openContractUrl('0301200077626000094')">Контракт</a>
+                    <a class="cursorPointer" onclick="openComplaintSearch('0301200077626000094')">Жалоба</a>
+                    <a class="cursorPointer" onclick="openUnscheduledInspection('0301200077626000094')">Внеплановая
+                        проверка</a>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="container">
+    <div class="tabsNav d-flex align-items-end">
+    <a href="/epz/order/notice/zk20/view/common-info.html?regNumber=0301200077626000094"
+                    class="tabsNav__item"
+    >
+        Общая информация
+    </a>
+    <a href="/epz/order/notice/zk20/view/documents.html?regNumber=0301200077626000094"
+                    class="tabsNav__item tabsNav__item_active"
+    >
+        Документы
+    </a>
+    <a href="/epz/order/notice/zk20/view/event-journal.html?regNumber=0301200077626000094"
+                    class="tabsNav__item"
+    >
+        Журнал событий
+    </a>
+    </div>
+</div>
+    </div>
+        <div class="container">
+            <div class="blockInfo">
+                <label class="switch classSelectorClickAttach">
+                    <input type="checkbox" class="inactive-redaction-toggle">
+                    <span class="slider round"></span>
+                    <span class="slider-text" id="revisionViewToggle">Отображать недействующие редакции</span>
+                </label>
+            </div>
+        </div>
+        <hr class="graySeparator">
+<div class="container">
+    <div class="col-sm-12 blockInfo">
+        <h2 class="blockInfo__title">Извещение, изменение извещения о проведении запроса котировок в электронной форме</h2>
+            <div class="row no-gutters notice-documents blockInfo__section first-row-active-documents closedInactiveDocuments borderNone">
+        <div class="col-sm-6 b-r">
+            <div class="row no-gutters">
+                    <div class="col-sm-2">
+                            <div class="float-left">
+                                <a data-modalup href="/epz/order/notice/signview/listModal.html?reestrNumber=0301200077626000094&documentNumber=№0301200077626000094">
+                                    <span class="icon icon-big icon-cryptoSign"></span>
+                                </a>
+                            </div>
+                            <div class="float-right">
+                                <a href="/epz/order/notice/printForm/viewByVersionNumber.html?regNumber=0301200077626000094&versionNumber=1&qualifier=regNumberAndVersion" title="Печатная форма" target="_blank">
+                                    <span class="icon icon-big icon-print"></span>
+                                </a>
+                            </div>
+                    </div>
+                <div class="col-sm-10">
+                    <div class="col">
+                        <div class="section__value docName">
+                                    <span class="">
+                                            Извещение о проведении запроса котировок в электронной форме от 02.12.2026 №0301200077626000094
+                                    </span>
+                        </div>
+                        <div class="row">
+                                <div class="col-sm">
+                                    <div class="section__attrib">Размещено</div>
+                                    <div class="section__value ">
+                                        02.12.2026 17:38 <span class='timeZoneName' title='Екатеринбург, стандартное время'>(МСК+2)</span>
+                                    </div>
+                                </div>
+                                <div class="col-sm">
+                                    <div class="section__attrib">Редакция</div>
+                                    <div class="section__value ">
+                                            Действующая
+                                    </div>
+                                </div>
+                        </div>
+                            <div class="">
+                                <div class="row">
+                                    <div class="col-sm-12">
+                                        <br>
+                                        <div style="font-size: 14px">Пройден контроль по ч.5.1 ст. 99 44-ФЗ</div>
+                                        <div style="font-size: 14px">(автоматизированный контроль средствами ЕИС)</div>
+                                    </div>
+                                </div>
+                            </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+            <div class="col-sm-6">
+                <div class="blockFilesTabDocs">
+                    <div class="section__title mb-3">Прикрепленные файлы</div>
+                        <div class="attachment row ">
+                            <div class="col clipText">
+                                    <a data-modalup class="pWidth_840 vAlignMiddle margRight5 cryptoSignsSmall" href="/epz/order/notice/signview/ep/listModal.html?reestrNumber=0301200077626000094&uid=01A236C23DB97C8AA092B04D614FA83D">
+                                        <span class="icon icon-small icon-cryptoSign_small vAlignMiddle"></span>
+                                    </a>
+                                <img alt="ZIP архив" src="/epz/static/img/icons/type/zip.svg" class="vAlignMiddle margRight5" data-tooltip="<span class='custom-tooltiptext'>ZIP архив</span>"/>
+                                <span class="section__value">
+                                    <a href="https://zakupki.gov.ru/44fz/filestore/public/1.0/download/priz/file.html?uid=01A236C23DB97C8AA092B04D614FA83D" title="Расчет НМЦ-Касп.xlsx.zip">
+                                        Расчет НМЦ-Касп.xlsx.zip
+                                    </a>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="attachment row ">
+                            <div class="col clipText">
+                                    <a data-modalup class="pWidth_840 vAlignMiddle margRight5 cryptoSignsSmall" href="/epz/order/notice/signview/ep/listModal.html?reestrNumber=0301200077626000094&uid=01A236C22CFA75F6BF6E6904327A24B1">
+                                        <span class="icon icon-small icon-cryptoSign_small vAlignMiddle"></span>
+                                    </a>
+                                <img alt="ZIP архив" src="/epz/static/img/icons/type/zip.svg" class="vAlignMiddle margRight5" data-tooltip="<span class='custom-tooltiptext'>ZIP архив</span>"/>
+                                <span class="section__value">
+                                    <a href="https://zakupki.gov.ru/44fz/filestore/public/1.0/download/priz/file.html?uid=01A236C22CFA75F6BF6E6904327A24B1" title="Проект_ГПД.docx.zip">
+                                        Проект_ГПД.docx.zip
+                                    </a>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="attachment row ">
+                            <div class="col clipText">
+                                    <a data-modalup class="pWidth_840 vAlignMiddle margRight5 cryptoSignsSmall" href="/epz/order/notice/signview/ep/listModal.html?reestrNumber=0301200077626000094&uid=01A236C2348E7FD08E271961381B3339">
+                                        <span class="icon icon-small icon-cryptoSign_small vAlignMiddle"></span>
+                                    </a>
+                                <img alt="ZIP архив" src="/epz/static/img/icons/type/zip.svg" class="vAlignMiddle margRight5" data-tooltip="<span class='custom-tooltiptext'>ZIP архив</span>"/>
+                                <span class="section__value">
+                                    <a href="https://zakupki.gov.ru/44fz/filestore/public/1.0/download/priz/file.html?uid=01A236C2348E7FD08E271961381B3339" title="Описание объекта закупки (34).docx.zip">
+                                        Описание объекта закупки (34).docx.zip
+                                    </a>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="attachment row ">
+                            <div class="col clipText">
+                                    <a data-modalup class="pWidth_840 vAlignMiddle margRight5 cryptoSignsSmall" href="/epz/order/notice/signview/ep/listModal.html?reestrNumber=0301200077626000094&uid=01A236C223EB7D869C21CB2255B4E948">
+                                        <span class="icon icon-small icon-cryptoSign_small vAlignMiddle"></span>
+                                    </a>
+                                <img alt="ZIP архив" src="/epz/static/img/icons/type/zip.svg" class="vAlignMiddle margRight5" data-tooltip="<span class='custom-tooltiptext'>ZIP архив</span>"/>
+                                <span class="section__value">
+                                    <a href="https://zakupki.gov.ru/44fz/filestore/public/1.0/download/priz/file.html?uid=01A236C223EB7D869C21CB2255B4E948" title="Требования к составу заявки.docx.zip">
+                                        Требования к составу заявки.docx.zip
+                                    </a>
+                                </span>
+                            </div>
+                        </div>
+                </div>
+            </div>
+            </div>
+    </div>
+</div>
+<hr class="graySeparator">
+<div class="container">
+    <div class="col-sm-12 blockInfo">
+        <h2 class="blockInfo__title">Изменение организации, осуществляющей размещение</h2>
+            <span class="section__title">Информация отсутствует</span>
+    </div>
+</div>
+<hr class="graySeparator">
+<div class="container">
+    <div class="col-sm-12 blockInfo">
+        <h2 class="blockInfo__title">Квитанции результатов согласования извещения на проведение запроса котировок в электронной форме</h2>
+            <span class="section__title">Информация отсутствует</span>
+    </div>
+</div>
+<hr class="graySeparator">
+<div class="container">
+    <div class="col-sm-12 blockInfo">
+        <h2 class="blockInfo__title">Отмена определения поставщика (подрядчика, исполнителя)</h2>
+            <span class="section__title">Информация отсутствует</span>
+    </div>
+</div>
+<hr class="graySeparator">
+<div class="container">
+    <div class="col-sm-12 blockInfo">
+        <h2 class="blockInfo__title">Протоколы работы комиссии</h2>
+        <span class="section__title">Сведения отсутствуют</span>
+    </div>
+</div>
+<hr class="graySeparator">
+  </div>
+</div>
+<footer class="footer">
+    <div class="wrapperFooter">
+                    <div class="container">
+                        <div class="poll-banner">
+                            <div class="row align-items-center">
+                                <div class="col-9">
+                                    <div class="figure-footer d-flex align-items-center noselect">
+                                        <div class="figure-footer__icon">
+                                            <img src="/epz/static/img/icons/ico_sub.svg" alt="" class="icon">
+                                        </div>
+                                        <div class="figure-footer__text">
+                                            <h4 class="heading-h4 poll-title">Поделитесь мнением о качестве работы единой
+                                                информационной системы</h4>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-3 text-right">
+                                    <a href="/epz/main/public/quiz/list.html"
+                                       class="btn btn-default poll-button">
+                                        <span class="separator"></span>
+                                        <span class="btn-text">Перейти к опросу</span>
+                                    </a>
+                                </div>
+                            </div>
+                            <figure class="poll__logo">
+                                <img src="/epz/static/img/icons/icon-footer-eagle.svg" alt="">
+                            </figure>
+                        </div>
+                    </div>
+                <div class="container">
+                    <div class="partners-wrap">
+                        <div class="partners partners-slider">
+                            <figure class="partner">
+                                <p class="partner-logo-wrap">
+                                    <a target="_blank" href="http://www.sberbank-ast.ru/"><img class="partner__logo"
+                                                                                               src="/epz/static/img/partners/sberbank_new.svg"
+                                                                                               alt=""></a>
+                                </p>
+                                <figcaption class="partner__desc"> Система торгов <br> Сбербанк-АСТ
+                                </figcaption>
+                                <a target="_blank" href="http://www.sberbank-ast.ru/"
+                                   class="partner__link">SBERBANK-AST.RU</a>
+                            </figure>
+                            <figure class="partner">
+                                <p class="partner-logo-wrap">
+                                    <a target="_blank" href="http://www.roseltorg.ru/"><img class="partner__logo"
+                                                                                            src="/epz/static/img/partners/rostorg_new.svg"
+                                                                                            alt=""></a>
+                                </p>
+                                <figcaption class="partner__desc"> Единая электронная торговая <br> площадка
+                                </figcaption>
+                                <a target="_blank" href="http://www.roseltorg.ru/"
+                                   class="partner__link">ROSELTORG.RU</a>
+                            </figure>
+                            <figure class="partner">
+                                <p class="partner-logo-wrap">
+                                    <a target="_blank" href="http://etp.zakazrf.ru/"><img class="partner__logo"
+                                                                                          src="/epz/static/img/partners/etp.svg"
+                                                                                          alt=""></a>
+                                </p>
+                                <figcaption class="partner__desc"> Общероссийская система <br> электронной торговли
+                                </figcaption>
+                                <a target="_blank" href="http://etp.zakazrf.ru/"
+                                   class="partner__link">ETP.ZAKAZRF.RU</a>
+                            </figure>
+                            <figure class="partner">
+                                <p class="partner-logo-wrap">
+                                    <a target="_blank" href="http://www.rts-tender.ru/"><img class="partner__logo"
+                                                                                             src="/epz/static/img/partners/rts.svg"
+                                                                                             alt=""></a>
+                                </p>
+                                <figcaption class="partner__desc"> Электронная площадка <br> России
+                                </figcaption>
+                                <a target="_blank" href="http://www.rts-tender.ru/"
+                                   class="partner__link">RTS-TENDER.RU</a>
+                            </figure>
+                            <figure class="partner">
+                                <p class="partner-logo-wrap">
+                                    <a target="_blank" href="https://www.fabrikant.ru/"><img class="partner__logo"
+                                                                                      src="/epz/static/img/partners/ets.svg"
+                                                                                      alt=""></a>
+                                </p>
+                                <figcaption class="partner__desc"> Электронная торговая <br> площадка «Фабрикант»
+                                </figcaption>
+                                <a target="_blank" href="https://www.fabrikant.ru/"
+                                   class="partner__link">FABRIKANT.RU</a>
+                            </figure>
+                            <figure class="partner">
+                                <p class="partner-logo-wrap">
+                                    <a target="_blank" href="https://gz.lot-online.ru/"><img class="partner__logo"
+                                                                                            src="/epz/static/img/partners/newGZ.svg"
+                                                                                            alt=""></a>
+                                </p>
+                                <figcaption class="partner__desc"> Всероссийская <br> универсальная площадка
+                                </figcaption>
+                                <a target="_blank" href="https://gz.lot-online.ru/"
+                                   class="partner__link">GZ.LOT-ONLINE.RU</a>
+                            </figure>
+                            <figure class="partner">
+                                <p class="partner-logo-wrap">
+                                    <a target="_blank" href="https://www.tektorg.ru/"><img class="partner__logo"
+                                                                                           src="/epz/static/img/partners/tektorg_new.svg"
+                                                                                           alt=""></a>
+                                </p>
+                                <figcaption class="partner__desc"> Федеральная электронная<br/>площадка ТЭК-Торг
+                                </figcaption>
+                                <a target="_blank" href="https://www.tektorg.ru/"
+                                   class="partner__link">TEKTORG.RU</a>
+                            </figure>
+                            <figure class="partner">
+                                <p class="partner-logo-wrap">
+                                    <a target="_blank" href="https://etpgpb.ru/"><img class="partner__logo"
+                                                                                      src="/epz/static/img/partners/etpgpb.svg"
+                                                                                      alt=""></a>
+                                </p>
+                                <figcaption class="partner__desc"> Электронная торговая<br/>площадка ГПБ
+                                </figcaption>
+                                <a target="_blank" href="https://etpgpb.ru/"
+                                   class="partner__link">ETPGPB.RU</a>
+                            </figure>
+                            <figure class="partner">
+                                <p class="partner-logo-wrap">
+                                    <a target="_blank" href="https://new.etpgpb.ru/products/strateg/"><img class="partner__logo"
+                                                                                             src="/epz/static/img/partners/etpgpbspec.svg"
+                                                                                             alt=""></a>
+                                </p>
+                                <figcaption class="partner__desc"> Специализированная электронная<br/>торговая площадка ГПБ
+                                </figcaption>
+                                <a target="_blank" href="https://new.etpgpb.ru/products/strateg/"
+                                   class="partner__link">etpgpb.ru</a>
+                            </figure>
+                            <figure class="partner">
+                                <p class="partner-logo-wrap">
+                                    <a target="_blank" href="http://www.astgoz.ru/"><img class="partner__logo"
+                                                                                         src="/epz/static/img/partners/astgoz.svg"
+                                                                                         alt=""></a>
+                                </p>
+                                <figcaption class="partner__desc"> Автоматизированная система торгов государственного
+                                    оборонного
+                                    заказа <br></figcaption>
+                                <a target="_blank" href="http://www.astgoz.ru/"
+                                   class="partner__link">ASTGOZ.RU</a>
+                            </figure>
+                            <figure class="partner">
+                                <p class="partner-logo-wrap">
+                                    <a target="_blank" href="https://etprf.ru/"><img class="partner__logo"
+                                                                                            src="/epz/static/img/partners/etprf.svg"
+                                                                                            alt=""></a>
+                                </p>
+                                <figcaption class="partner__desc">Специализированная электронная площадка</figcaption>
+                                <a target="_blank" href="https://etprf.ru/"
+                                   class="partner__link">ETPRF.RU</a>
+                            </figure>
+                        </div>
+                        <span class="partners-slider__btn partners-slider__btn_prev">
+                    <img src="/epz/static/img/icons/arrow_blue.svg" alt="">
+                </span> 
+                        <span class="partners-slider__btn partners-slider__btn_next">
+                    <img src="/epz/static/img/icons/arrow_blue.svg" alt="">
+                </span> 
+                    </div>
+                </div>
+                <section class="footer-nav">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-md-12 col-lg-12">
+                                <ul class="footer-nav-list">
+                                    <li class="footer-nav__item">
+                                        <a href="/epz/main/public/news/news-search.html" class="footer-nav__link">Новости</a>
+                                    </li>
+                                    <li class="footer-nav__item">
+                                        <a href="/epz/main/public/siteMap.html?section=suppliers" class="footer-nav__link">Поставщикам</a>
+                                    </li>
+                                    <li class="footer-nav__item">
+                                        <a href="/epz/main/public/siteMap.html?section=customers" class="footer-nav__link">Заказчикам</a>
+                                    </li>
+                                    <li class="footer-nav__item">
+                                        <a href="/epz/main/public/siteMap.html?section=control-bodies" class="footer-nav__link">Органам контроля</a>
+                                    </li>
+                                    <li class="footer-nav__item">
+                                        <a href="/epz/main/public/quiz/list.html" class="footer-nav__link">Опросы</a>
+                                    </li>
+                                    <li class="footer-nav__item">
+                                        <a href="/epz/main/public/home.html#statAnchor" class="footer-nav__link">Статистика</a>
+                                    </li>
+                                    <li class="footer-nav__item">
+                                        <a href="/epz/main/public/siteMap.html" class="footer-nav__link">Карта сайта</a>
+                                    </li>
+                                    <li class="footer-nav__item">
+                                        <a href="https://zakupki.gov.ru/rpt/cat02/zakupki-traffic.xlsx" class="footer-nav__link">Отчет о посещаемости</a>
+                                    </li>
+                                    <li class="footer-nav__item">
+                                        <a href="/epz/main/public/qa/view.html" class="footer-nav__link">Часто задаваемые вопросы</a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="footer-links">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-4 col-sm-4 col-md-4 col-lg-4">
+                                <figure class="logo">
+                                    <img src="/epz/static/img/header/emblem.svg" alt="">
+                                    <figcaption class="logo__name filterParametrs"> Единая информационная система<br> в сфере закупок</figcaption>
+                                </figure>
+                                <div class="copyright">
+                                    <small class="copyright__text">© Федеральное казначейство, 2026</small>
+                                    <small class="copyright__text"> Версия hotfix/16.3.5.89 rev8fbe6e7f от 25.11.2026</small>
+                                </div>
+                            </div>
+                            <div class="col-4 col-sm-4 col-md-4 col-lg-4">
+                                <nav class="usefull-links">
+                                    <span class="list-title">Официальные ресурсы</span>
+                                    <ul class="list">
+                                        <li class="list-item">
+                                            <a target="_blank" href="http://www.kremlin.ru" class="list-item__link">Президент Российской Федерации</a>
+                                        </li>
+                                        <li class="list-item">
+                                            <a target="_blank" href="http://www.government.ru" class="list-item__link">Правительство Российской Федерации</a>
+                                        </li>
+                                        <li class="list-item">
+                                            <a target="_blank" href="http://www.economy.gov.ru" class="list-item__link">Министерство экономического развития Российской Федерации</a>
+                                        </li>
+                                        <li class="list-item">
+                                            <a target="_blank" href="https://minfin.gov.ru" class="list-item__link">Министерство финансов Российской Федерации</a>
+                                        </li>
+                                        <li class="list-item">
+                                            <a target="_blank" href="http://www.fas.gov.ru" class="list-item__link">Федеральная антимонопольная служба</a>
+                                        </li>
+                                        <li class="list-item">
+                                            <a target="_blank" href="http://roskazna.gov.ru" class="list-item__link">Федеральное казначейство</a>
+                                        </li>
+                                    </ul>
+                                </nav>
+                            </div>
+                            <div class="col-4 col-sm-4 col-md-4 col-lg-4">
+                                <nav class="usefull-links">
+                                    <span class="list-title">Техническая информация</span>
+                                    <ul class="list">
+                                        <li class="list-item">
+                                            <a href="/epz/main/public/user-feedback.html" class="list-item__link">Техническая поддержка</a>
+                                        </li>
+                                        <li class="list-item">
+                                            <a data-modalup href="/epz/main/public/userFeedback/openFeedbackForm.html" class="list-item__link">Ваши идеи по улучшению сайта</a>
+                                        </li>
+                                    </ul>
+                                </nav>
+                                <figure class="btn-on-top">
+                                    <a class="btn-on-top__link">
+                                        <img class="btn-on-top__image" src="/epz/static/img/icons/arrow-on-top.svg" alt="">
+                                    </a>
+                                </figure>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+        <div class="clear"></div>
+    </div>
+</footer>
+<!-- Yandex.Metrika counter -->
+<noscript><div><img src="https://mc.yandex.ru/watch/36706425" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+<div id="custom-tooltip"></div>
+</body>
+</html>

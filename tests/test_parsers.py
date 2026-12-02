@@ -6,7 +6,7 @@ from app.catalog import parse_search as catalog_search
 from app.catalog import parse_variants, pick_variant
 from app.docs import extract
 from app.models import Tender
-from app.sources import fabrikant, money, roseltorg, ru_datetime
+from app.sources import eis, fabrikant, money, roseltorg, ru_datetime
 
 F = Path(__file__).parent / "fixtures"
 
@@ -33,6 +33,47 @@ def test_fabrikant_search():
     assert first.price == 2789901.27
     assert first.msp_only is True
     assert first.law == "44-ФЗ"
+
+
+def test_eis_search():
+    items = eis.parse_search(read("eis_search.html"))
+    assert len(items) == 10
+    first = items[0]
+    assert first.number == "32616656584" and first.law == "223-ФЗ"
+    assert first.price == 1578490.0
+    assert "Kaspersky Endpoint Security" in first.title
+    assert first.customer.startswith("АКЦИОНЕРНОЕ ОБЩЕСТВО")
+    assert first.msp_only is True  # «участниками могут быть только субъекты МСП»
+    quote = next(t for t in items if t.number == "0301200077626000094")
+    assert quote.law == "44-ФЗ" and quote.procedure_type.startswith("Запрос котировок")
+    assert quote.deadline and (quote.deadline.day, quote.deadline.month) == (9, 12)
+    assert quote.url.startswith("https://zakupki.gov.ru/epz/order/notice/zk20/")
+
+
+def test_eis_detail_and_docs():
+    t44 = Tender(source="eis", number="0301200077626000094", url="u", title="")
+    t44, docs_url = eis.parse_detail(read("eis_detail_44.html"), t44)
+    assert docs_url and docs_url.endswith("documents.html?regNumber=0301200077626000094")
+    assert t44.title.startswith("Неисключительные права") and t44.price == 193027.1
+    assert t44.deadline and (t44.deadline.hour, t44.deadline.minute) == (8, 0)  # 10:00 МСК+2
+    assert t44.region == "Башкортостан Респ"
+    assert t44.msp_only is True  # преимущество по ч. 3 ст. 30 44-ФЗ – только СМП
+    assert "РОСЭЛТОРГ (АО«ЕЭТП»)" in t44.tags
+    docs = eis.parse_docs(read("eis_docs_44.html"))
+    assert len(docs) == 4 and docs[0].name == "Расчет НМЦ-Касп.xlsx.zip"
+    t223 = Tender(source="eis", number="32616656584", url="u", title="")
+    t223, docs_url = eis.parse_detail(read("eis_detail_223.html"), t223)
+    assert "noticeGuid=" in (docs_url or "")
+    assert t223.deadline and (t223.deadline.day, t223.deadline.hour) == (11, 10)
+    assert [d.name for d in eis.parse_docs(read("eis_docs_223.html"))] == [
+        "Извещение АЭФ № 83-2026.doc",
+        "Аукционная документация №83-2026.docx",
+    ]
+    edited = """<a href="/223/filestore/public/1.0/download/fz223/file.html?uid=A">Извещение.doc</a>
+    <a href="/223/filestore/public/1.0/download/fz223/file.html?uid=B">Н(М)ЦК.pdf</a>
+    <a href="/223/filestore/public/1.0/download/fz223/file.html?uid=C">Извещение (ред. от 02.12.2026).doc</a>
+    <a href="/223/filestore/public/1.0/download/fz223/file.html?uid=D">Н(М)ЦК.pdf</a>"""
+    assert [d.url[-1] for d in eis.parse_docs(edited)] == ["C", "D"]
 
 
 def test_catalog():

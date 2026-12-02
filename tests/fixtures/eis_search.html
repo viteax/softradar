@@ -1,0 +1,2803 @@
+
+<!DOCTYPE html>
+<html>
+<head><meta name='hmac-token-name' content='Ajax-Token'/>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8"/>
+    <meta name="description" content="Официальный сайт единой информационной системы в сфере закупок 44 ФЗ и 223 ФЗ"/>
+    <meta name="apple-itunes-app" content="app-id=1457694118">
+    <meta name="google-play-app" content="app-id=ru.gov.zakupki.mobile">
+    <title>Закупки</title>
+    <link href="/epz/static/images/icons/Portal.ico" rel="shortcut icon">
+            <link type="text/css" rel="stylesheet" media="all" href="/epz/static/css/app.css"/>
+    <link type="text/css" rel="stylesheet" media="all" href="/epz/static/css/skin.css"/>
+    <link type="text/css" rel="stylesheet" href="/epz/static/css/jquery.datepick.css"/>
+    <link type="text/css" rel="stylesheet" href="/epz/static/css/ui.dynatree.css"/>
+            <link type="text/css" rel="stylesheet" href="/epz/static/css/jquery_msgbox.css"/>
+</head>
+<body><noscript><img src="/ffc8e5a1843941c1cb03c08c5db6ab74.gif" width="0" height="0" alt="" /></noscript>
+<div id="critical_notice"></div>
+        <header class="header header-top">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-5" style="z-index: 1;">
+                        <span class="logo text-base-micro">Официальный сайт Единой информационной системы в сфере закупок</span>
+                    </div>
+                    <div class="col-1"></div>
+                    <div class="col-3">
+                        <a data-modalup href="/epz/nsi/kladr/chooseRegion.html">
+                            <div class="region d-flex align-items-center pr-0" data-toggle="modal-region"
+                                 data-target=".modal-region">
+                      <span class="region-city w-space-nowrap">
+                        <span class="region-city__icon">
+                          <img src="/epz/static/img/icons/icon_region.svg"
+                               title="Информация о местоположении пользователя используется в поисковых запросах для динамической детализации результатов поиска.">
+                        </span>
+                        <span class="region-city__text region-city__text_base text-base-micro">Мой регион: </span>
+                      </span>
+                                <span id = "chooseRegion">
+                                <span class="region-city pl-1">
+                        <span class="region-city__text region-city__text_prime text-base-micro region_name"
+                              id="popUpUserRegion">
+                        </span>
+                      </span>
+                                <span class="region-city__icon pl-1">
+                            <img src="/epz/static/img/icons/icon_arrow_region.svg" alt="">
+                      </span>
+                                </span>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-1">
+                        <div class="header-links-group offset-block">
+                            <a href="#" class="header-link header-link_top">
+                                <span class="header-link__icon poorVisionLink">
+                                  <img class="glass-icon" src="/epz/static/img/icons/icon_eye.svg" alt="">
+                                </span>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-2">
+                        <div class="account">
+                            <div class="account-block">
+                        <span class="icon">
+                            <img src="/epz/static/img/icons/icon_user.svg" alt="">
+                        </span>
+                                <span class="text padLeft4">Личный кабинет</span>
+                                <span class="button-open icon">
+                            <img src="/epz/static/img/icons/icon_arrow_lk.svg" alt="">
+                        </span>
+                            </div>
+                            <ul class="account-vars">
+                                <li class="account__var" data-toggle="modal-account44">
+                                    <a class="account__link" data-modalup
+                                       href="/epz/main/public/chooseAuth44.html" target="_blank">
+                                <span class="icon">
+                                  <img src="/epz/static/img/icons/arrow.svg" alt="">
+                                </span>
+                                        <span class="text text_bottom">Личный кабинет</span>
+                                        <span class="subtext">44-Ф3</span>
+                                    </a>
+                                </li>
+                                <li class="account__var" data-toggle="modal-account223">
+                                    <a class="account__link" data-modalup
+                                       href="/epz/main/public/chooseAuth223.html" target="_blank">
+                                <span class="icon">
+                                  <img src="/epz/static/img/icons/arrow.svg" alt="">
+                                </span>
+                                        <span class="text text_bottom">Личный кабинет</span>
+                                        <span class="subtext">223-ФЗ</span>
+                                    </a>
+                                </li>
+                                <li class="account__var" data-toggle="modal-account-private">
+                                    <a href="https://zakupki.gov.ru/auth/welcome" class="account__link">
+                                <span class="icon">
+                                  <img src="/epz/static/img/icons/arrow.svg" alt="">
+                                </span>
+                                        <span class="text text_bottom">Личный кабинет участника закупок</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <header class="header header-mid">
+            <div class="container">
+                <div class="row">
+                    <div class="col-6">
+                        <div class="custom-tooltip-main blockMain btn-wrap-params">
+                            <span id="eis-tooltiptext" class="tooltiptext">  Официальный сайт единой информационной системы в сфере закупок в информационно-телекоммуникационной сети Интернет (далее – Официальный сайт ЕИС) предназначен для обеспечения свободного и безвозмездного доступа к полной и достоверной информации о контрактной системе в сфере закупок и закупках товаров, работ, услуг отдельными видами юридических лиц, а также для формирования, обработки и хранения такой информации.   Порядок размещения информации на Официальном сайте ЕИС и ее содержание регламентируется Федеральным законом от 05.04.2013 № 44-ФЗ «О контрактной системе в сфере закупок товаров, работ, услуг для обеспечения государственных и муниципальных нужд» и Федеральным законом от 18.07.2011 № 223-ФЗ «О закупках товаров, работ, услуг отдельными видами юридических лиц», а также соответствующими подзаконными актами.</span>
+                        </div>
+                    </div>
+                    <div class="col-sm-auto" style="font-size: 13px;">
+                        <a href="/epz/main/public/user-feedback.html">
+                            <img src="/epz/static/img/icons/icon_envelop_circle.svg" alt="">
+                            <span class="banners-top-item__title">Техническая поддержка</span>
+                        </a>
+                    </div>
+                    <div class="col-sm-auto pr-0" style="font-size: 13px;">
+                        <a href="/epz/main/public/qa/view.html">
+                            <img src="/epz/static/img/icons/icon_faq.svg" alt="">
+                            <span class="banners-top-item__title">Часто задаваемые вопросы</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </header>
+<header class="header header-bottom">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <ul class="menu-mega mb-0">
+                    <ul class="menu-list">
+                        <li class="main-item" style="cursor: pointer;">
+                            <img src="/epz/static/img/icons/icon_sitemap.svg" alt="">
+                            <a href="/epz/main/public/siteMap.html"
+                               class="main-link">Все разделы</a>
+                        </li>
+    <li class="main-item parent-node" style="cursor: pointer;">
+    <a
+         href="http://zakupki.gov.ru/epz/order/extendedsearch/results.html" 
+        class="main-link  _order "
+        data-law = "   "
+    >
+        Закупки
+    </a>
+    </li>
+    <li class="main-item parent-node" style="cursor: pointer;">
+    <a
+        class="main-link "
+        data-law = " "
+    >
+        Контракты и договоры
+    </a>
+    <ul>
+    <li class="submenu-col">
+            <ul class="submenu-list menu-list child-node">
+        <li class="submenu-list__item">
+            <a  href="http://zakupki.gov.ru/epz/contract/search/results.html" 
+                class="submenu-list__link  _contract  "
+            data-law="FZ44"
+            >
+            <span class="link__text">Реестр контрактов</span>
+            <span class="link__desc">44-ФЗ</span>
+        </a>
+        </li>
+        <li class="submenu-list__item">
+            <a  href="http://zakupki.gov.ru/epz/contractfz223/search/results.html" 
+                class="submenu-list__link  _contractfz223  "
+            data-law="FZ223"
+            >
+            <span class="link__text">Реестр договоров</span>
+            <span class="link__desc">223-ФЗ</span>
+        </a>
+        </li>
+        <li class="submenu-list__item">
+            <a  href="https://zakupki.gov.ru/epz/capitalrepairs/search/results.html" 
+                class="submenu-list__link  _capitalrepairs  "
+            data-law="PPRF615"
+            >
+            <span class="link__text">Реестр договоров о проведении капитального ремонта</span>
+            <span class="link__desc">ПП РФ-615</span>
+        </a>
+        </li>
+        <li class="submenu-list__item">
+            <a  href="https://zakupki.gov.ru/epz/dizk/search/results.html" 
+                class="submenu-list__link  _dizk  "
+            data-law="FZ44"
+            >
+            <span class="link__text">Дополнительная информация о контрактах</span>
+            <span class="link__desc">44-ФЗ</span>
+        </a>
+        </li>
+        <li class="submenu-list__item">
+            <a  href="http://zakupki.gov.ru/epz/btk/search/results.html" 
+                class="submenu-list__link  _btk  "
+            data-law="FZ44"
+            >
+            <span class="link__text">Библиотека типовых контрактов, типовых условий контрактов</span>
+            <span class="link__desc">44-ФЗ</span>
+        </a>
+        </li>
+            </ul>
+    </li>
+    </ul>
+    </li>
+    <li class="main-item parent-node" style="cursor: pointer;">
+    <a
+        class="main-link "
+        data-law = " "
+    >
+        Планирование
+    </a>
+    <ul>
+    <li class="submenu-col">
+            <ul class="submenu-list menu-list child-node">
+        <li class="submenu-list__item">
+            <a  href="https://zakupki.gov.ru/epz/orderplan/search/results.html?morphology=on&search-filter=%D0%94%D0%B0%D1%82%D0%B5+%D1%80%D0%B0%D0%B7%D0%BC%D0%B5%D1%89%D0%B5%D0%BD%D0%B8%D1%8F&structured=true&fz44=on&customerPlaceWithNested=on&actualPeriodRangeYearFrom=2020&sortBy=BY_MODIFY_DATE&pageNumber=1&sortDirection=false&recordsPerPage=_10&searchType=false" 
+                class="submenu-list__link  _orderplan  "
+            data-law="FZ44"
+            >
+            <span class="link__text">Планы-графики закупок</span>
+            <span class="link__desc">44-ФЗ</span>
+        </a>
+        </li>
+        <li class="submenu-list__item">
+            <a  href="http://zakupki.gov.ru/epz/orderplan/search/results.html?morphology=on&structured=true&searchType=false&fz223=on&region_regions_5277335=region_regions_5277335&regionDeleted=false&sortBy=BY_MODIFY_DATE&pageNumber=1&sortDirection=false&recordsPerPage=_10" 
+                class="submenu-list__link  _orderplan  "
+            data-law="FZ223"
+            >
+            <span class="link__text">Планы закупки</span>
+            <span class="link__desc">223-ФЗ</span>
+        </a>
+        </li>
+        <li class="submenu-list__item">
+            <a  href="https://zakupki.gov.ru/epz/oboz/search/results.html" 
+                class="submenu-list__link  _oboz  "
+            data-law="FZ44"
+            >
+            <span class="link__text">Обязательное общественное обсуждение закупок</span>
+            <span class="link__desc">44-ФЗ</span>
+        </a>
+        </li>
+        <li class="submenu-list__item">
+            <a  href="http://zakupki.gov.ru/epz/pricereq/search/results.html" 
+                class="submenu-list__link  _pricereq  "
+            data-law="FZ44"
+            >
+            <span class="link__text">Запросы цен товаров, работ, услуг</span>
+            <span class="link__desc">44-ФЗ</span>
+        </a>
+        </li>
+        <li class="submenu-list__item">
+            <a  href="http://zakupki.gov.ru/epz/normalizationrules/search/results.html" 
+                class="submenu-list__link  _normalizationrules  "
+            data-law="FZ44"
+            >
+            <span class="link__text">Правила нормирования в сфере закупок</span>
+            <span class="link__desc">44-ФЗ</span>
+        </a>
+        </li>
+        <li class="submenu-list__item">
+            <a  href="https://zakupki.gov.ru/epz/orderclause/search/results.html" 
+                class="submenu-list__link  _orderclause  "
+            data-law="FZ223"
+            >
+            <span class="link__text">Положения о закупке</span>
+            <span class="link__desc">223-ФЗ</span>
+        </a>
+        </li>
+        <li class="submenu-list__item">
+            <a  href="https://zakupki.gov.ru/epz/typalclause/search/results.html" 
+                class="submenu-list__link  _typalclause  "
+            data-law="FZ223"
+            >
+            <span class="link__text">Типовые положения о закупке</span>
+            <span class="link__desc">223-ФЗ</span>
+        </a>
+        </li>
+            </ul>
+    </li>
+    </ul>
+    </li>
+    <li class="main-item parent-node" style="cursor: pointer;">
+    <a
+         href="http://zakupki.gov.ru/epz/ktru/start/startPage.html" 
+        class="main-link  _ktru "
+        data-law = " FZ44  "
+    >
+        Каталог
+    </a>
+    </li>
+    <li class="main-item parent-node" style="cursor: pointer;">
+    <a
+        class="main-link "
+        data-law = " "
+    >
+        Документы
+    </a>
+    <ul>
+    <li class="submenu-col">
+            <ul class="submenu-list menu-list child-node">
+        <li class="submenu-list__item">
+            <a  href="http://zakupki.gov.ru/epz/main/public/document/view.html?sectionId=1255" 
+                class="submenu-list__link  _document  "
+            data-law="1255"
+            >
+            <span class="link__text">Законодательство в сфере закупок</span>
+            <span class="link__desc"></span>
+        </a>
+            <ul class="submenu-list menu-list child-node">
+        <li class="submenu-list__item">
+            <a  href="http://zakupki.gov.ru/epz/main/public/document/view.html?sectionId=907" 
+                class="submenu-list__link  _document  "
+            data-law="907"
+            >
+            <span class="link__text">Нормативные правовые акты</span>
+            <span class="link__desc">44-ФЗ</span>
+        </a>
+        </li>
+        <li class="submenu-list__item">
+            <a  href="http://zakupki.gov.ru/epz/main/public/document/view.html?sectionId=908" 
+                class="submenu-list__link  _document  "
+            data-law="908"
+            >
+            <span class="link__text">Нормативные правовые акты</span>
+            <span class="link__desc">223-ФЗ</span>
+        </a>
+        </li>
+        <li class="submenu-list__item">
+            <a  href="http://zakupki.gov.ru/epz/main/public/document/view.html?sectionId=1261" 
+                class="submenu-list__link  _document  "
+            data-law="1261"
+            >
+            <span class="link__text">Национальный режим</span>
+            <span class="link__desc"></span>
+        </a>
+        </li>
+        <li class="submenu-list__item">
+            <a  href="http://zakupki.gov.ru/epz/main/public/document/view.html?sectionId=910" 
+                class="submenu-list__link  _document  "
+            data-law="910"
+            >
+            <span class="link__text">Разъяснения законодательства</span>
+            <span class="link__desc"></span>
+        </a>
+        </li>
+            </ul>
+        </li>
+        <li class="submenu-list__item">
+            <a  href="https://zakupki.gov.ru/epz/legalacts/search/results.html" 
+                class="submenu-list__link  _legalacts  "
+            data-law=""
+            >
+            <span class="link__text">Нормативно-методическая информация, предусмотренная для размещения в ЕИС</span>
+            <span class="link__desc"></span>
+        </a>
+        </li>
+        <li class="submenu-list__item">
+            <a  href="http://zakupki.gov.ru/epz/main/public/document/view.html?sectionId=1254" 
+                class="submenu-list__link  _document  "
+            data-law="1254"
+            >
+            <span class="link__text">Сведения о банках и финансовых организациях</span>
+            <span class="link__desc"></span>
+        </a>
+        </li>
+        <li class="submenu-list__item">
+            <a  href="http://zakupki.gov.ru/epz/main/public/document/view.html?sectionId=1253" 
+                class="submenu-list__link  _document  "
+            data-law="1253"
+            >
+            <span class="link__text">Материалы для работы в ЕИС</span>
+            <span class="link__desc"></span>
+        </a>
+        </li>
+        <li class="submenu-list__item">
+            <a  href="http://zakupki.gov.ru/epz/main/public/document/view.html?sectionId=1252" 
+                class="submenu-list__link  _document  "
+            data-law="1252"
+            >
+            <span class="link__text">Техническая информация</span>
+            <span class="link__desc"></span>
+        </a>
+        </li>
+        <li class="submenu-list__item">
+            <a  href="https://zakupki.gov.ru/epz/main/public/document/view.html?searchString=&sectionId=2369&strictEqual=false" 
+                class="submenu-list__link  _document  "
+            data-law="2369"
+            >
+            <span class="link__text">Информация о привлечении участника закупки к административной ответственности<br>по ст. 19.28 КоАП</span>
+            <span class="link__desc"></span>
+        </a>
+        </li>
+            </ul>
+    </li>
+    </ul>
+    </li>
+    <li class="main-item parent-node" style="cursor: pointer;">
+    <a
+         href="http://zakupki.gov.ru/epz/main/public/news/news-search.html" 
+        class="main-link  _news "
+        data-law = " FZ44,FZ223,PPRF615  "
+    >
+        Новости
+    </a>
+    </li>
+                    </ul>
+                </ul>
+            </div>
+        </div>
+    </div>
+</header>
+<form id="quickSearchForm_header" action="/epz/order/extendedsearch/results.html" method="GET" class="formValidation search search-quick">
+    <section class="content content-search-registry-bar">
+        <div class="container">
+<div class="searchBlockAll zakupkiSearch">
+    <div class="searchBox  titleTop">
+        <div class="row">
+            <div class="col-lg-12 search__title "
+            >
+                <span class="align-top l-height-normal">Закупки</span>
+            </div>
+        </div>
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="search-group searchField">
+                        <input type="dirname"
+                               id="searchString"
+                               role="search"
+                               name="searchString"
+                               class="text-truncate search__input box-shadow-search-input autocompleteOrder clearValue withoutAutocomplete"
+                               data-tooltip='<span class="custom-tooltiptext">Введите полностью или часть номера, наименования закупки, идентификационного кода закупки (ИКЗ), наименования или ИНН Заказчика</span>'
+                               placeholder="Введите полностью или часть номера, наименования закупки, идентификационного кода закупки (ИКЗ), наименования или ИНН Заказчика"
+                               value="Kaspersky"
+                               autocomplete="off">
+                        <div class="clear__btn">
+                            <img src="/epz/static/img/icons/icon_cross.svg">
+                        </div>
+                        <button type="submit" class="search__btn" onclick="submitQuickSearchForm();return false;">
+                            <img src="/epz/static/img/icons/icon_search.svg" alt="">
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="sub-search "">
+                <div class="row justify-content-end">
+                    <div class="col-auto text-right d-flex justify-content-end">
+                        <div class="search-group">
+                            <input type="checkbox" id="morphology" name="morphology" checked style="display: none">
+                            <span onclick="strictEqualWrapperClick()">
+                                    <input class="checkbox-search"
+                                           id="strictEqual"
+                                           type="checkbox"
+                                           value="true"
+                                           name="strictEqual"
+                                           onclick="uncheckSearchStringCheckBox($('#morphology'));"
+                                    />
+                                    <label for="strictEqual"
+                                           alt="Искать точно, как в запросе">Искать точно, как в запросе</label>
+                                </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+    </div>
+</div>
+        </div>
+    </section>
+    <section class="content content-search-registry-block">
+        <div class="container">
+            <div class="row">
+                <div class="col-9 search-results">
+<div class="d-flex">
+    <div class="search-results__title"><span class="align-top l-height-normal">Результаты поиска</span></div>
+    <div class="search-results__total">
+                338 записей
+    </div>
+</div>
+<div class="sort-by-block noselect">
+    <div class="d-flex justify-content-between align-items-baseline">
+        <div class="open-lots-block">
+            <input class="checkbox-custom"
+                   id="checkbox-open-lots"
+                   type="checkbox"
+                   value="value1"
+                   onclick="$('input#showLotsInfoHidden').val(this.checked)"
+            >
+            <label for="checkbox-open-lots">Открыть лоты</label>
+        </div>
+        <div class="d-flex align-items-baseline sort-by-list">
+            <div class="dropdown__text sort-by-list__title">Сортировать по:</div>
+            <div class="dropdown" id="sort-by-dropdown">
+                <input type="text" name="search-filter" class="dropdown-select" value="Дате размещения" readonly hidden>
+                <div class="dropdown-inner innerHtmlTrue">
+                  <span class="dropdown__text dropdown__text_selected dropdown-select_fake">
+                    UPDATE_DATE
+                  </span>
+                    <span class="dropdown__text">
+                  <img src="/epz/static/img/icons/icon_arrow_region.svg" alt="">
+                </span>
+                </div>
+                <ul class="dropdown-list" data-collapse="false" style="top: 22px;">
+                        <li type="UPDATE_DATE" class="dropdown-list__item dropdown-list__item-normal dropdown-list__item_selected">
+                            Дате обновления
+                        </li>
+                        <li type="UPDATE_DATE" class="dropdown-list__item dropdown-list__item-reverse ">
+                            Дате обновления
+                        </li>
+                        <li type="PUBLISH_DATE" class="dropdown-list__item dropdown-list__item-normal ">
+                            Дате размещения
+                        </li>
+                        <li type="PUBLISH_DATE" class="dropdown-list__item dropdown-list__item-reverse ">
+                            Дате размещения
+                        </li>
+                        <li type="PRICE" class="dropdown-list__item dropdown-list__item-normal ">
+                            Цене
+                        </li>
+                        <li type="PRICE" class="dropdown-list__item dropdown-list__item-reverse ">
+                            Цене
+                        </li>
+                        <li type="RELEVANCE" class="dropdown-list__item dropdown-list__item-normal ">
+                            Релевантности
+                        </li>
+                        <li type="RELEVANCE" class="dropdown-list__item dropdown-list__item-reverse ">
+                            Релевантности
+                        </li>
+                </ul>
+            </div>
+            <a href="#" class="downLoad-search"
+               data-criteria-url="?searchString=Kaspersky&amp;morphology=on&amp;fz44=on&amp;fz223=on&amp;af=on&amp;currencyIdGeneral=-1&amp;recordsPerPage=_10&amp;pageNumber=1&amp;sortBy=UPDATE_DATE&amp;sortDirection=false&amp;search-filter=%D0%94%D0%B0%D1%82%D0%B5+%D1%80%D0%B0%D0%B7%D0%BC%D0%B5%D1%89%D0%B5%D0%BD%D0%B8%D1%8F"
+               onclick="return downloadCsv(this.getAttribute('data-criteria-url'), '338');">
+                <img class="downLoad-icon" src="/epz/static/img/icons/download.svg" alt="" title="Выгрузить результаты поиска">
+            </a>
+            <a class="loadSettings" data-modalup href="#"></a>
+            <a target="_blank" class="rss-search cursorPointer"
+               data-rss-url="/epz/order/extendedsearch/rss.html?searchString=Kaspersky&amp;morphology=on&amp;fz44=on&amp;fz223=on&amp;af=on&amp;currencyIdGeneral=-1&amp;recordsPerPage=_10&amp;pageNumber=1&amp;sortBy=UPDATE_DATE&amp;sortDirection=false&amp;search-filter=%D0%94%D0%B0%D1%82%D0%B5+%D1%80%D0%B0%D0%B7%D0%BC%D0%B5%D1%89%D0%B5%D0%BD%D0%B8%D1%8F"
+               onclick="rssSubscribe(this.getAttribute('data-rss-url'), 256)">
+                <img class="rss-icon" src="/epz/static/img/icons/icon_rss.svg" alt="" title="Подписаться на RSS-ленту">
+            </a>
+        </div>
+    </div>
+    <div class="clear"></div>
+</div>
+<div class="search-registry-entrys-block">
+        <div class="search-registry-entry-block box-shadow-search-input">
+            <div class="row no-gutters registry-entry__form mr-0">
+                <div class="col-8 pr-0">
+                    <div class="registry-entry__header">
+                        <div class="row registry-entry__header-top m-0">
+                            <div class="col p-0 d-flex">
+                                <div class="col-9 p-0 registry-entry__header-top__title text-truncate"
+                                         data-tooltip='<span class="custom-tooltiptext">Аукцион в электронной форме, участниками которого могут быть только субъекты малого и среднего предпринимательства</span>'
+                                >
+                                   223-ФЗ
+                                   Аукцион в электронной форме, участниками которого могут быть только субъекты малого и среднего предпринимательства
+                                </div>
+                                <div class="w-space-nowrap ml-auto registry-entry__header-top__icon">
+                                                <a href="/epz/order/notice/notice223/signview/listModal.html?purchaseNoticeGuid=e32f5b41-a8d6-479d-8ab2-21435cf64c4c&amp;purchaseNoticeNumber=32616656584" class="distancedText newExternalPopUpLink" data-modalup>
+                                                    <img src="/epz/static/img/icons/icon_key.svg" alt="">
+                                                </a>
+                                                <a href="/epz/order/notice/notice223/printForm/view.html?purchaseNoticeGuid=e32f5b41-a8d6-479d-8ab2-21435cf64c4c&purchaseNoticeNumber=32616656584" target="_blank" class="m-0">
+                                                    <img src="/epz/static/img/icons/icon_print_small.svg" alt="">
+                                                </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="d-flex registry-entry__header-mid align-items-center">
+                                <div class="registry-entry__header-mid__number">
+                                    <a target="_blank" href="https://zakupki.gov.ru/223/purchase/public/purchase/info/common-info.html?regNumber=32616656584">
+                                        № 32616656584
+                                    </a>
+                                </div>
+                                <div class="registry-entry__header-mid__title text-normal">
+                                            Подача заявок
+                                </div>
+                        </div>
+                    </div>
+                    <div class="registry-entry__body">
+                            <div class="registry-entry__body-block">
+                                <div class="registry-entry__body-title">Объект закупки</div>
+                                <div class="registry-entry__body-value">83/2026 Предоставление простой (неисключительной) лицензии на право использования программного обеспечения программы для ЭВМ «<span class='highlightColor'>Kaspersky</span> Endpoint Security для бизнеса – Расширенный Russian Edition»</div>
+                            </div>
+                        <div class="registry-entry__body-block">
+                                            <div class="registry-entry__body-title">Заказчик</div>
+                                    <div class="registry-entry__body-href">
+                                        <a target="_blank" href="/epz/organization/view223/info.html?&inn=8601065381&kpp=860101001&ogrn=1178617020262"
+                                           >
+                                            АКЦИОНЕРНОЕ ОБЩЕСТВО  "ЮГРА-ЭКОЛОГИЯ"
+                                        </a>
+                                    </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col col d-flex flex-column registry-entry__right-block b-left">
+                    <div class="price-block">
+                            <div class="price-block__title">Начальная цена
+                            </div>
+                            <div class="price-block__value" style="overflow-wrap:anywhere">
+                                1 578 490,00 &#8381;
+                            </div>
+                    </div>
+                    <div class="data-block mt-auto">
+                        <div class="row">
+                            <div class="col-6">
+                                <div class="data-block__title">Размещено</div>
+                                <div class="data-block__value">02.12.2026</div>
+                            </div>
+                            <div class="col-6">
+                                    <div class="data-block__title">Обновлено</div>
+                                    <div class="data-block__value">02.12.2026</div>
+                            </div>
+                        </div>
+                            <div class="data-block__title">Окончание подачи заявок</div>
+                            <div class="data-block__value">11.12.2026</div>
+                    </div>
+                    <div class="href-block mt-auto d-none">
+                                <div class="href d-flex">
+                                    <a href="/epz/order/notice/notice223/documents.html?purchaseNoticeNumber=32616656584&noticeGuid=e32f5b41-a8d6-479d-8ab2-21435cf64c4c" target="_blank">
+                                        Документы
+                                    </a>
+                                </div>
+                                <div class="href d-flex">
+                                    <a href="/epz/order/notice/notice223/contract-info.html?purchaseNoticeNumber=32616656584" target="_blank">
+                                        Договор
+                                    </a>
+                                </div>
+                                <div class="href align-self-center">
+                                            <a href="/epz/order/notice/notice223/plan.html?regNumber=32616656584" target="_blank">План закупки</a>
+                                </div>
+                                <div class="href d-flex">
+                                    <a onclick="openComplaintSearch('32616656584', false, true, false)">
+                                        Жалоба
+                                    </a>
+                                </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="search-registry-entry-block box-shadow-search-input">
+            <div class="row no-gutters registry-entry__form mr-0">
+                <div class="col-8 pr-0">
+                    <div class="registry-entry__header">
+                        <div class="row registry-entry__header-top m-0">
+                            <div class="col p-0 d-flex">
+                                <div class="col-9 p-0 registry-entry__header-top__title text-truncate"
+                                >
+                                   44-ФЗ
+                                   Электронный аукцион
+                                </div>
+                                <div class="w-space-nowrap ml-auto registry-entry__header-top__icon">
+                                                <a data-modalup href="/epz/order/notice/printForm/listModal.html?regNumber=0848500004326000035">
+                                                    <img src="/epz/static/img/icons/icon_key.svg" alt="">
+                                                </a>
+                                                <a href="/epz/order/notice/printForm/view.html?regNumber=0848500004326000035"
+                                                   target="_blank" class="m-0">
+                                                    <img src="/epz/static/img/icons/icon_print_small.svg" alt="">
+                                                </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="d-flex registry-entry__header-mid align-items-center">
+                                <div class="registry-entry__header-mid__number">
+                                    <a target="_blank" href="/epz/order/notice/ea20/view/common-info.html?regNumber=0848500004326000035">
+                                        № 0848500004326000035
+                                    </a>
+                                </div>
+                                <div class="registry-entry__header-mid__title text-normal">
+                                            Подача заявок
+                                </div>
+                        </div>
+                    </div>
+                    <div class="registry-entry__body">
+                            <div class="registry-entry__body-block">
+                                <div class="registry-entry__body-title">Объект закупки</div>
+                                <div class="registry-entry__body-value">Оказание услуг по продлению неисключительного права на использование антивирусного программного обеспечения <span class='highlightColor'>Kaspersky</span></div>
+                            </div>
+                        <div class="registry-entry__body-block">
+                                            <div class="registry-entry__body-title">Заказчик</div>
+                                            <div class="registry-entry__body-href">
+                                                <a target="_blank" href="/epz/organization/view/info.html?organizationCode=08485000043"
+                                                >
+                                                            ГОСУДАРСТВЕННОЕ КАЗЕННОЕ УЧРЕЖДЕНИЕ МОСКОВСКОЙ ОБЛАСТИ "ЦЕНТР ИНФОРМАЦИОННОЙ БЕЗОПАСНОСТИ МОСКОВСКОЙ ОБЛАСТИ"
+                                                </a>
+                                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col col d-flex flex-column registry-entry__right-block b-left">
+                    <div class="price-block">
+                            <div class="price-block__title">Начальная цена
+                            </div>
+                            <div class="price-block__value" style="overflow-wrap:anywhere">
+                                1 644 360,00 &#8381;
+                            </div>
+                    </div>
+                    <div class="data-block mt-auto">
+                        <div class="row">
+                            <div class="col-6">
+                                <div class="data-block__title">Размещено</div>
+                                <div class="data-block__value">02.12.2026</div>
+                            </div>
+                            <div class="col-6">
+                                    <div class="data-block__title">Обновлено</div>
+                                    <div class="data-block__value">02.12.2026</div>
+                            </div>
+                        </div>
+                            <div class="data-block__title">Окончание подачи заявок</div>
+                            <div class="data-block__value">10.12.2026</div>
+                    </div>
+                    <div class="href-block mt-auto d-none">
+                                <div class="href d-flex">
+                                    <a href="/epz/order/notice/ea20/view/documents.html?regNumber=0848500004326000035" target="_blank">
+                                        Документы
+                                    </a>
+                                </div>
+                                <div class="href d-flex">
+                                    <a onclick="openContractUrl('0848500004326000035')">
+                                        Контракт</a>
+                                </div>
+                                <div class="href align-self-center">
+                                    <a class="cursorPointer"
+                                       onclick="openPlanGraphSearchUrl('262502420364050240100101190015829242')">
+                                        Позиция плана-графика
+                                    </a>
+                                </div>
+                                <div class="href d-flex">
+                                    <a onclick="openComplaintSearch('0848500004326000035', false, false, true)">
+                                        Жалоба
+                                    </a>
+                                </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="search-registry-entry-block box-shadow-search-input">
+            <div class="row no-gutters registry-entry__form mr-0">
+                <div class="col-8 pr-0">
+                    <div class="registry-entry__header">
+                        <div class="row registry-entry__header-top m-0">
+                            <div class="col p-0 d-flex">
+                                <div class="col-9 p-0 registry-entry__header-top__title text-truncate"
+                                >
+                                   44-ФЗ
+                                   Запрос котировок в электронной форме
+                                </div>
+                                <div class="w-space-nowrap ml-auto registry-entry__header-top__icon">
+                                                <a data-modalup href="/epz/order/notice/printForm/listModal.html?regNumber=0301200077626000094">
+                                                    <img src="/epz/static/img/icons/icon_key.svg" alt="">
+                                                </a>
+                                                <a href="/epz/order/notice/printForm/view.html?regNumber=0301200077626000094"
+                                                   target="_blank" class="m-0">
+                                                    <img src="/epz/static/img/icons/icon_print_small.svg" alt="">
+                                                </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="d-flex registry-entry__header-mid align-items-center">
+                                <div class="registry-entry__header-mid__number">
+                                    <a target="_blank" href="/epz/order/notice/zk20/view/common-info.html?regNumber=0301200077626000094">
+                                        № 0301200077626000094
+                                    </a>
+                                </div>
+                                <div class="registry-entry__header-mid__title text-normal">
+                                            Подача заявок
+                                </div>
+                        </div>
+                    </div>
+                    <div class="registry-entry__body">
+                            <div class="registry-entry__body-block">
+                                <div class="registry-entry__body-title">Объект закупки</div>
+                                <div class="registry-entry__body-value">Неисключительные права на использование программного обеспечения <span class='highlightColor'>Kaspersky</span> Endpoint Security для бизнеса - Расширенный, продление подписки на 1 год</div>
+                            </div>
+                        <div class="registry-entry__body-block">
+                                            <div class="registry-entry__body-title">Заказчик</div>
+                                            <div class="registry-entry__body-href">
+                                                <a target="_blank" href="/epz/organization/view/info.html?organizationCode=03012000776"
+                                                >
+                                                            ГОСУДАРСТВЕННОЕ БЮДЖЕТНОЕ УЧРЕЖДЕНИЕ АВАРИЙНО-СПАСАТЕЛЬНАЯ СЛУЖБА РЕСПУБЛИКИ БАШКОРТОСТАН
+                                                </a>
+                                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col col d-flex flex-column registry-entry__right-block b-left">
+                    <div class="price-block">
+                            <div class="price-block__title">Начальная цена
+                            </div>
+                            <div class="price-block__value" style="overflow-wrap:anywhere">
+                                193 027,10 &#8381;
+                            </div>
+                    </div>
+                    <div class="data-block mt-auto">
+                        <div class="row">
+                            <div class="col-6">
+                                <div class="data-block__title">Размещено</div>
+                                <div class="data-block__value">02.12.2026</div>
+                            </div>
+                            <div class="col-6">
+                                    <div class="data-block__title">Обновлено</div>
+                                    <div class="data-block__value">02.12.2026</div>
+                            </div>
+                        </div>
+                            <div class="data-block__title">Окончание подачи заявок</div>
+                            <div class="data-block__value">09.12.2026</div>
+                    </div>
+                    <div class="href-block mt-auto d-none">
+                                <div class="href d-flex">
+                                    <a href="/epz/order/notice/zk20/view/documents.html?regNumber=0301200077626000094" target="_blank">
+                                        Документы
+                                    </a>
+                                </div>
+                                <div class="href d-flex">
+                                    <a onclick="openContractUrl('0301200077626000094')">
+                                        Контракт</a>
+                                </div>
+                                <div class="href align-self-center">
+                                    <a class="cursorPointer"
+                                       onclick="openPlanGraphSearchUrl('262027807443902720100100940015829244')">
+                                        Позиция плана-графика
+                                    </a>
+                                </div>
+                                <div class="href d-flex">
+                                    <a onclick="openComplaintSearch('0301200077626000094', false, false, true)">
+                                        Жалоба
+                                    </a>
+                                </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="search-registry-entry-block box-shadow-search-input">
+            <div class="row no-gutters registry-entry__form mr-0">
+                <div class="col-8 pr-0">
+                    <div class="registry-entry__header">
+                        <div class="row registry-entry__header-top m-0">
+                            <div class="col p-0 d-flex">
+                                <div class="col-9 p-0 registry-entry__header-top__title text-truncate"
+                                >
+                                   44-ФЗ
+                                   Электронный аукцион
+                                </div>
+                                <div class="w-space-nowrap ml-auto registry-entry__header-top__icon">
+                                                <a data-modalup href="/epz/order/notice/printForm/listModal.html?regNumber=0342100014726000126">
+                                                    <img src="/epz/static/img/icons/icon_key.svg" alt="">
+                                                </a>
+                                                <a href="/epz/order/notice/printForm/view.html?regNumber=0342100014726000126"
+                                                   target="_blank" class="m-0">
+                                                    <img src="/epz/static/img/icons/icon_print_small.svg" alt="">
+                                                </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="d-flex registry-entry__header-mid align-items-center">
+                                <div class="registry-entry__header-mid__number">
+                                    <a target="_blank" href="/epz/order/notice/ea20/view/common-info.html?regNumber=0342100014726000126">
+                                        № 0342100014726000126
+                                    </a>
+                                </div>
+                                <div class="registry-entry__header-mid__title text-normal">
+                                            Подача заявок
+                                </div>
+                        </div>
+                    </div>
+                    <div class="registry-entry__body">
+                            <div class="registry-entry__body-block">
+                                <div class="registry-entry__body-title">Объект закупки</div>
+                                <div class="registry-entry__body-value">Оказание услуг по продлению права пользования (передача неисключительных прав) на антивирусное программное обеспечение</div>
+                            </div>
+                        <div class="registry-entry__body-block">
+                                            <div class="registry-entry__body-title">Заказчик</div>
+                                            <div class="registry-entry__body-href">
+                                                <a target="_blank" href="/epz/organization/view/info.html?organizationCode=03421000147"
+                                                >
+                                                            ФЕДЕРАЛЬНОЕ ГОСУДАРСТВЕННОЕ БЮДЖЕТНОЕ УЧРЕЖДЕНИЕ САНАТОРИЙ "ЛЕСНОЕ" МИНИСТЕРСТВА ЗДРАВООХРАНЕНИЯ РОССИЙСКОЙ ФЕДЕРАЦИИ
+                                                </a>
+                                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col col d-flex flex-column registry-entry__right-block b-left">
+                    <div class="price-block">
+                            <div class="price-block__title">Начальная цена
+                            </div>
+                            <div class="price-block__value" style="overflow-wrap:anywhere">
+                                181 755,00 &#8381;
+                            </div>
+                    </div>
+                    <div class="data-block mt-auto">
+                        <div class="row">
+                            <div class="col-6">
+                                <div class="data-block__title">Размещено</div>
+                                <div class="data-block__value">02.12.2026</div>
+                            </div>
+                            <div class="col-6">
+                                    <div class="data-block__title">Обновлено</div>
+                                    <div class="data-block__value">02.12.2026</div>
+                            </div>
+                        </div>
+                            <div class="data-block__title">Окончание подачи заявок</div>
+                            <div class="data-block__value">10.12.2026</div>
+                    </div>
+                    <div class="href-block mt-auto d-none">
+                                <div class="href d-flex">
+                                    <a href="/epz/order/notice/ea20/view/documents.html?regNumber=0342100014726000126" target="_blank">
+                                        Документы
+                                    </a>
+                                </div>
+                                <div class="href d-flex">
+                                    <a onclick="openContractUrl('0342100014726000126')">
+                                        Контракт</a>
+                                </div>
+                                <div class="href align-self-center">
+                                    <a class="cursorPointer"
+                                       onclick="openPlanGraphSearchUrl('261632300001663240100100140015829244')">
+                                        Позиция плана-графика
+                                    </a>
+                                </div>
+                                <div class="href d-flex">
+                                    <a onclick="openComplaintSearch('0342100014726000126', false, false, true)">
+                                        Жалоба
+                                    </a>
+                                </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="search-registry-entry-block box-shadow-search-input">
+            <div class="row no-gutters registry-entry__form mr-0">
+                <div class="col-8 pr-0">
+                    <div class="registry-entry__header">
+                        <div class="row registry-entry__header-top m-0">
+                            <div class="col p-0 d-flex">
+                                <div class="col-9 p-0 registry-entry__header-top__title text-truncate"
+                                >
+                                   44-ФЗ
+                                   Электронный аукцион
+                                </div>
+                                <div class="w-space-nowrap ml-auto registry-entry__header-top__icon">
+                                                <a data-modalup href="/epz/order/notice/printForm/listModal.html?regNumber=0318200025626000213">
+                                                    <img src="/epz/static/img/icons/icon_key.svg" alt="">
+                                                </a>
+                                                <a href="/epz/order/notice/printForm/view.html?regNumber=0318200025626000213"
+                                                   target="_blank" class="m-0">
+                                                    <img src="/epz/static/img/icons/icon_print_small.svg" alt="">
+                                                </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="d-flex registry-entry__header-mid align-items-center">
+                                <div class="registry-entry__header-mid__number">
+                                    <a target="_blank" href="/epz/order/notice/ea20/view/common-info.html?regNumber=0318200025626000213">
+                                        № 0318200025626000213
+                                    </a>
+                                </div>
+                                <div class="registry-entry__header-mid__title text-normal">
+                                            Подача заявок
+                                </div>
+                        </div>
+                    </div>
+                    <div class="registry-entry__body">
+                            <div class="registry-entry__body-block">
+                                <div class="registry-entry__body-title">Объект закупки</div>
+                                <div class="registry-entry__body-value">Оказание услуг по продлению лицензии программного обеспечения (<span class='highlightColor'>Kaspersky</span> Endpoint Security для бизнеса – Стандартный)</div>
+                            </div>
+                        <div class="registry-entry__body-block">
+                                            <div class="registry-entry__body-title">Заказчик</div>
+                                            <div class="registry-entry__body-href">
+                                                <a target="_blank" href="/epz/organization/view/info.html?organizationCode=03182000256"
+                                                >
+                                                            ГОСУДАРСТВЕННОЕ БЮДЖЕТНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ "СПЕЦИАЛИЗИРОВАННАЯ КЛИНИЧЕСКАЯ ПСИХИАТРИЧЕСКАЯ БОЛЬНИЦА №1" МИНИСТЕРСТВА ЗДРАВООХРАНЕНИЯ КРАСНОДАРСКОГО КРАЯ
+                                                </a>
+                                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col col d-flex flex-column registry-entry__right-block b-left">
+                    <div class="price-block">
+                            <div class="price-block__title">Начальная цена
+                            </div>
+                            <div class="price-block__value" style="overflow-wrap:anywhere">
+                                336 757,38 &#8381;
+                            </div>
+                    </div>
+                    <div class="data-block mt-auto">
+                        <div class="row">
+                            <div class="col-6">
+                                <div class="data-block__title">Размещено</div>
+                                <div class="data-block__value">02.12.2026</div>
+                            </div>
+                            <div class="col-6">
+                                    <div class="data-block__title">Обновлено</div>
+                                    <div class="data-block__value">02.12.2026</div>
+                            </div>
+                        </div>
+                            <div class="data-block__title">Окончание подачи заявок</div>
+                            <div class="data-block__value">10.12.2026</div>
+                    </div>
+                    <div class="href-block mt-auto d-none">
+                                <div class="href d-flex">
+                                    <a href="/epz/order/notice/ea20/view/documents.html?regNumber=0318200025626000213" target="_blank">
+                                        Документы
+                                    </a>
+                                </div>
+                                <div class="href d-flex">
+                                    <a onclick="openContractUrl('0318200025626000213')">
+                                        Контракт</a>
+                                </div>
+                                <div class="href align-self-center">
+                                    <a class="cursorPointer"
+                                       onclick="openPlanGraphSearchUrl('262230902310223090100102080015829244')">
+                                        Позиция плана-графика
+                                    </a>
+                                </div>
+                                <div class="href d-flex">
+                                    <a onclick="openComplaintSearch('0318200025626000213', false, false, true)">
+                                        Жалоба
+                                    </a>
+                                </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="search-registry-entry-block box-shadow-search-input">
+            <div class="row no-gutters registry-entry__form mr-0">
+                <div class="col-8 pr-0">
+                    <div class="registry-entry__header">
+                        <div class="row registry-entry__header-top m-0">
+                            <div class="col p-0 d-flex">
+                                <div class="col-9 p-0 registry-entry__header-top__title text-truncate"
+                                >
+                                   44-ФЗ
+                                   Электронный аукцион
+                                </div>
+                                <div class="w-space-nowrap ml-auto registry-entry__header-top__icon">
+                                                <a data-modalup href="/epz/order/notice/printForm/listModal.html?regNumber=0368500000626000077">
+                                                    <img src="/epz/static/img/icons/icon_key.svg" alt="">
+                                                </a>
+                                                <a href="/epz/order/notice/printForm/view.html?regNumber=0368500000626000077"
+                                                   target="_blank" class="m-0">
+                                                    <img src="/epz/static/img/icons/icon_print_small.svg" alt="">
+                                                </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="d-flex registry-entry__header-mid align-items-center">
+                                <div class="registry-entry__header-mid__number">
+                                    <a target="_blank" href="/epz/order/notice/ea20/view/common-info.html?regNumber=0368500000626000077">
+                                        № 0368500000626000077
+                                    </a>
+                                </div>
+                                <div class="registry-entry__header-mid__title text-normal">
+                                            Подача заявок
+                                </div>
+                        </div>
+                    </div>
+                    <div class="registry-entry__body">
+                            <div class="registry-entry__body-block">
+                                <div class="registry-entry__body-title">Объект закупки</div>
+                                <div class="registry-entry__body-value">Продление неисключительных (пользовательских) прав (продление лицензии) на использование программного обеспечения (продукта) <span class='highlightColor'>Kaspersky</span> Endpoint Security для почтовых серверов Russian Edition.</div>
+                            </div>
+                        <div class="registry-entry__body-block">
+                                            <div class="registry-entry__body-title">Заказчик</div>
+                                            <div class="registry-entry__body-href">
+                                                <a target="_blank" href="/epz/organization/view/info.html?organizationCode=03685000006"
+                                                >
+                                                            ГОСУДАРСТВЕННОЕ УЧРЕЖДЕНИЕ "УЛЬЯНОВСКАЯ ГОСУДАРСТВЕННАЯ АПТЕКА"
+                                                </a>
+                                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col col d-flex flex-column registry-entry__right-block b-left">
+                    <div class="price-block">
+                            <div class="price-block__title">Начальная цена
+                            </div>
+                            <div class="price-block__value" style="overflow-wrap:anywhere">
+                                147 980,00 &#8381;
+                            </div>
+                    </div>
+                    <div class="data-block mt-auto">
+                        <div class="row">
+                            <div class="col-6">
+                                <div class="data-block__title">Размещено</div>
+                                <div class="data-block__value">02.12.2026</div>
+                            </div>
+                            <div class="col-6">
+                                    <div class="data-block__title">Обновлено</div>
+                                    <div class="data-block__value">02.12.2026</div>
+                            </div>
+                        </div>
+                            <div class="data-block__title">Окончание подачи заявок</div>
+                            <div class="data-block__value">10.12.2026</div>
+                    </div>
+                    <div class="href-block mt-auto d-none">
+                                <div class="href d-flex">
+                                    <a href="/epz/order/notice/ea20/view/documents.html?regNumber=0368500000626000077" target="_blank">
+                                        Документы
+                                    </a>
+                                </div>
+                                <div class="href d-flex">
+                                    <a onclick="openContractUrl('0368500000626000077')">
+                                        Контракт</a>
+                                </div>
+                                <div class="href align-self-center">
+                                    <a class="cursorPointer"
+                                       onclick="openPlanGraphSearchUrl('262732100792473270100100990015829244')">
+                                        Позиция плана-графика
+                                    </a>
+                                </div>
+                                <div class="href d-flex">
+                                    <a onclick="openComplaintSearch('0368500000626000077', false, false, true)">
+                                        Жалоба
+                                    </a>
+                                </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="search-registry-entry-block box-shadow-search-input">
+            <div class="row no-gutters registry-entry__form mr-0">
+                <div class="col-8 pr-0">
+                    <div class="registry-entry__header">
+                        <div class="row registry-entry__header-top m-0">
+                            <div class="col p-0 d-flex">
+                                <div class="col-9 p-0 registry-entry__header-top__title text-truncate"
+                                >
+                                   223-ФЗ
+                                   Иной способ
+                                </div>
+                                <div class="w-space-nowrap ml-auto registry-entry__header-top__icon">
+                                                <a href="/epz/order/notice/notice223/signview/listModal.html?purchaseNoticeGuid=a0a8f1e9-41c2-4de7-9e3d-a255e2dfb101&amp;purchaseNoticeNumber=32616655526" class="distancedText newExternalPopUpLink" data-modalup>
+                                                    <img src="/epz/static/img/icons/icon_key.svg" alt="">
+                                                </a>
+                                                <a href="/epz/order/notice/notice223/printForm/view.html?purchaseNoticeGuid=a0a8f1e9-41c2-4de7-9e3d-a255e2dfb101&purchaseNoticeNumber=32616655526" target="_blank" class="m-0">
+                                                    <img src="/epz/static/img/icons/icon_print_small.svg" alt="">
+                                                </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="d-flex registry-entry__header-mid align-items-center">
+                                <div class="registry-entry__header-mid__number">
+                                    <a target="_blank" href="https://zakupki.gov.ru/223/purchase/public/purchase/info/common-info.html?regNumber=32616655526">
+                                        № 32616655526
+                                    </a>
+                                </div>
+                                <div class="registry-entry__header-mid__title text-normal">
+                                            Подача заявок
+                                </div>
+                        </div>
+                    </div>
+                    <div class="registry-entry__body">
+                            <div class="registry-entry__body-block">
+                                <div class="registry-entry__body-title">Объект закупки</div>
+                                <div class="registry-entry__body-value">Поставка лицензий <span class='highlightColor'>Kaspersky</span> (846/2026)</div>
+                            </div>
+                        <div class="registry-entry__body-block">
+                                            <div class="registry-entry__body-title">Заказчик</div>
+                                    <div class="registry-entry__body-href">
+                                        <a target="_blank" href="/epz/organization/view223/info.html?&inn=7205011944&kpp=720301001&ogrn=1027201233620"
+                                           >
+                                            АКЦИОНЕРНОЕ ОБЩЕСТВО "СИБИРСКО-УРАЛЬСКАЯ ЭНЕРГЕТИЧЕСКАЯ КОМПАНИЯ"
+                                        </a>
+                                    </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col col d-flex flex-column registry-entry__right-block b-left">
+                    <div class="price-block">
+                            <div class="price-block__title">Начальная цена
+                            </div>
+                            <div class="price-block__value" style="overflow-wrap:anywhere">
+                                9 945 929,00 &#8381;
+                            </div>
+                    </div>
+                    <div class="data-block mt-auto">
+                        <div class="row">
+                            <div class="col-6">
+                                <div class="data-block__title">Размещено</div>
+                                <div class="data-block__value">02.12.2026</div>
+                            </div>
+                            <div class="col-6">
+                                    <div class="data-block__title">Обновлено</div>
+                                    <div class="data-block__value">02.12.2026</div>
+                            </div>
+                        </div>
+                            <div class="data-block__title">Окончание подачи заявок</div>
+                            <div class="data-block__value">10.12.2026</div>
+                    </div>
+                    <div class="href-block mt-auto d-none">
+                                <div class="href d-flex">
+                                    <a href="/epz/order/notice/notice223/documents.html?purchaseNoticeNumber=32616655526&noticeGuid=a0a8f1e9-41c2-4de7-9e3d-a255e2dfb101" target="_blank">
+                                        Документы
+                                    </a>
+                                </div>
+                                <div class="href d-flex">
+                                    <a href="/epz/order/notice/notice223/contract-info.html?purchaseNoticeNumber=32616655526" target="_blank">
+                                        Договор
+                                    </a>
+                                </div>
+                                <div class="href align-self-center">
+                                            <a href="/epz/order/notice/notice223/plan.html?regNumber=32616655526" target="_blank">План закупки</a>
+                                </div>
+                                <div class="href d-flex">
+                                    <a onclick="openComplaintSearch('32616655526', false, true, false)">
+                                        Жалоба
+                                    </a>
+                                </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="search-registry-entry-block box-shadow-search-input">
+            <div class="row no-gutters registry-entry__form mr-0">
+                <div class="col-8 pr-0">
+                    <div class="registry-entry__header">
+                        <div class="row registry-entry__header-top m-0">
+                            <div class="col p-0 d-flex">
+                                <div class="col-9 p-0 registry-entry__header-top__title text-truncate"
+                                >
+                                   44-ФЗ
+                                   Электронный аукцион
+                                </div>
+                                    <div data-tooltip='<span class="custom-tooltiptext">Закупка является централизованной</span>'>
+                                        <img class="icon-order-group" src="/epz/static/img/icons/icon_centralized.svg" alt="">
+                                    </div>
+                                <div class="w-space-nowrap ml-auto registry-entry__header-top__icon">
+                                                <a data-modalup href="/epz/order/notice/printForm/listModal.html?regNumber=0187300003526000434">
+                                                    <img src="/epz/static/img/icons/icon_key.svg" alt="">
+                                                </a>
+                                                <a href="/epz/order/notice/printForm/view.html?regNumber=0187300003526000434"
+                                                   target="_blank" class="m-0">
+                                                    <img src="/epz/static/img/icons/icon_print_small.svg" alt="">
+                                                </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="d-flex registry-entry__header-mid align-items-center">
+                                <div class="registry-entry__header-mid__number">
+                                    <a target="_blank" href="/epz/order/notice/ea20/view/common-info.html?regNumber=0187300003526000434">
+                                        № 0187300003526000434
+                                    </a>
+                                </div>
+                                <div class="registry-entry__header-mid__title text-normal">
+                                            Подача заявок
+                                </div>
+                        </div>
+                    </div>
+                    <div class="registry-entry__body">
+                            <div class="registry-entry__body-block">
+                                <div class="registry-entry__body-title">Объект закупки</div>
+                                <div class="registry-entry__body-value">Оказание услуг по предоставлению простой (неисключительной) лицензии, обеспечивающей продление техподдержки и обновление антивирусных баз антивирусного продукта «<span class='highlightColor'>Kaspersky</span> Endpoint Security для бизнеса – Стандартный Russian Edition» (СМП, СОНКО)</div>
+                            </div>
+                        <div class="registry-entry__body-block">
+                                            <div class="registry-entry__body-title">Организация, осуществляющая
+                                                размещение
+                                            </div>
+                                            <div class="registry-entry__body-href">
+                                                <a target="_blank"
+                                                   href="/epz/organization/view/info.html?organizationCode=01873000035"
+                                                   >
+                                                    АДМИНИСТРАЦИЯ КОНДИНСКОГО РАЙОНА
+                                                </a>
+                                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col col d-flex flex-column registry-entry__right-block b-left">
+                    <div class="price-block">
+                            <div class="price-block__title">Начальная цена
+                            </div>
+                            <div class="price-block__value" style="overflow-wrap:anywhere">
+                                560 325,50 &#8381;
+                            </div>
+                    </div>
+                    <div class="data-block mt-auto">
+                        <div class="row">
+                            <div class="col-6">
+                                <div class="data-block__title">Размещено</div>
+                                <div class="data-block__value">02.12.2026</div>
+                            </div>
+                            <div class="col-6">
+                                    <div class="data-block__title">Обновлено</div>
+                                    <div class="data-block__value">02.12.2026</div>
+                            </div>
+                        </div>
+                            <div class="data-block__title">Окончание подачи заявок</div>
+                            <div class="data-block__value">10.12.2026</div>
+                    </div>
+                    <div class="href-block mt-auto d-none">
+                                <div class="href d-flex">
+                                    <a href="/epz/order/notice/ea20/view/documents.html?regNumber=0187300003526000434" target="_blank">
+                                        Документы
+                                    </a>
+                                </div>
+                                <div class="href d-flex">
+                                    <a onclick="openContractUrl('0187300003526000434')">
+                                        Контракт</a>
+                                </div>
+                                <div class="href align-self-center">
+                                    <a class="cursorPointer"
+                                       onclick="openPlanGraphSearchUrl('263861601100486160100101140015829242')">
+                                        Позиция плана-графика
+                                    </a>
+                                </div>
+                                <div class="href d-flex">
+                                    <a onclick="openComplaintSearch('0187300003526000434', false, false, true)">
+                                        Жалоба
+                                    </a>
+                                </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="search-registry-entry-block box-shadow-search-input">
+            <div class="row no-gutters registry-entry__form mr-0">
+                <div class="col-8 pr-0">
+                    <div class="registry-entry__header">
+                        <div class="row registry-entry__header-top m-0">
+                            <div class="col p-0 d-flex">
+                                <div class="col-9 p-0 registry-entry__header-top__title text-truncate"
+                                >
+                                   44-ФЗ
+                                   Запрос котировок в электронной форме
+                                </div>
+                                <div class="w-space-nowrap ml-auto registry-entry__header-top__icon">
+                                                <a data-modalup href="/epz/order/notice/printForm/listModal.html?regNumber=0323500000226000023">
+                                                    <img src="/epz/static/img/icons/icon_key.svg" alt="">
+                                                </a>
+                                                <a href="/epz/order/notice/printForm/view.html?regNumber=0323500000226000023"
+                                                   target="_blank" class="m-0">
+                                                    <img src="/epz/static/img/icons/icon_print_small.svg" alt="">
+                                                </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="d-flex registry-entry__header-mid align-items-center">
+                                <div class="registry-entry__header-mid__number">
+                                    <a target="_blank" href="/epz/order/notice/zk20/view/common-info.html?regNumber=0323500000226000023">
+                                        № 0323500000226000023
+                                    </a>
+                                </div>
+                                <div class="registry-entry__header-mid__title text-normal">
+                                            Подача заявок
+                                </div>
+                        </div>
+                    </div>
+                    <div class="registry-entry__body">
+                            <div class="registry-entry__body-block">
+                                <div class="registry-entry__body-title">Объект закупки</div>
+                                <div class="registry-entry__body-value">Оказание услуг по продлению неисключительных прав использования программного обеспечения <span class='highlightColor'>Kaspersky</span> Endpoint Security для бизнеса – Стандартный Russian Edition 25-49 Node 1 year renewal License</div>
+                            </div>
+                        <div class="registry-entry__body-block">
+                                            <div class="registry-entry__body-title">Заказчик</div>
+                                            <div class="registry-entry__body-href">
+                                                <a target="_blank" href="/epz/organization/view/info.html?organizationCode=03235000002"
+                                                >
+                                                            ГОСУДАРСТВЕННОЕ БЮДЖЕТНОЕ УЧРЕЖДЕНИЕ АМУРСКОЙ ОБЛАСТИ "ДИРЕКЦИЯ РАЗВИТИЯ КОММУНАЛЬНОГО КОМПЛЕКСА"
+                                                </a>
+                                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col col d-flex flex-column registry-entry__right-block b-left">
+                    <div class="price-block">
+                            <div class="price-block__title">Начальная цена
+                            </div>
+                            <div class="price-block__value" style="overflow-wrap:anywhere">
+                                98 712,00 &#8381;
+                            </div>
+                    </div>
+                    <div class="data-block mt-auto">
+                        <div class="row">
+                            <div class="col-6">
+                                <div class="data-block__title">Размещено</div>
+                                <div class="data-block__value">02.12.2026</div>
+                            </div>
+                            <div class="col-6">
+                                    <div class="data-block__title">Обновлено</div>
+                                    <div class="data-block__value">02.12.2026</div>
+                            </div>
+                        </div>
+                            <div class="data-block__title">Окончание подачи заявок</div>
+                            <div class="data-block__value">09.12.2026</div>
+                    </div>
+                    <div class="href-block mt-auto d-none">
+                                <div class="href d-flex">
+                                    <a href="/epz/order/notice/zk20/view/documents.html?regNumber=0323500000226000023" target="_blank">
+                                        Документы
+                                    </a>
+                                </div>
+                                <div class="href d-flex">
+                                    <a onclick="openContractUrl('0323500000226000023')">
+                                        Контракт</a>
+                                </div>
+                                <div class="href align-self-center">
+                                    <a class="cursorPointer"
+                                       onclick="openPlanGraphSearchUrl('262280126065328010100100320015829244')">
+                                        Позиция плана-графика
+                                    </a>
+                                </div>
+                                <div class="href d-flex">
+                                    <a onclick="openComplaintSearch('0323500000226000023', false, false, true)">
+                                        Жалоба
+                                    </a>
+                                </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="search-registry-entry-block box-shadow-search-input">
+            <div class="row no-gutters registry-entry__form mr-0">
+                <div class="col-8 pr-0">
+                    <div class="registry-entry__header">
+                        <div class="row registry-entry__header-top m-0">
+                            <div class="col p-0 d-flex">
+                                <div class="col-9 p-0 registry-entry__header-top__title text-truncate"
+                                         data-tooltip='<span class="custom-tooltiptext">Аукцион в электронной форме, участниками которого могут быть только субъекты малого и среднего предпринимательства</span>'
+                                >
+                                   223-ФЗ
+                                   Аукцион в электронной форме, участниками которого могут быть только субъекты малого и среднего предпринимательства
+                                </div>
+                                <div class="w-space-nowrap ml-auto registry-entry__header-top__icon">
+                                                <a href="/epz/order/notice/notice223/signview/listModal.html?purchaseNoticeGuid=cf60991e-b12c-4416-a81c-e588f8c9d83f&amp;purchaseNoticeNumber=32616654191" class="distancedText newExternalPopUpLink" data-modalup>
+                                                    <img src="/epz/static/img/icons/icon_key.svg" alt="">
+                                                </a>
+                                                <a href="/epz/order/notice/notice223/printForm/view.html?purchaseNoticeGuid=cf60991e-b12c-4416-a81c-e588f8c9d83f&purchaseNoticeNumber=32616654191" target="_blank" class="m-0">
+                                                    <img src="/epz/static/img/icons/icon_print_small.svg" alt="">
+                                                </a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="d-flex registry-entry__header-mid align-items-center">
+                                <div class="registry-entry__header-mid__number">
+                                    <a target="_blank" href="https://zakupki.gov.ru/223/purchase/public/purchase/info/common-info.html?regNumber=32616654191">
+                                        № 32616654191
+                                    </a>
+                                </div>
+                                <div class="registry-entry__header-mid__title text-normal">
+                                            Подача заявок
+                                </div>
+                        </div>
+                    </div>
+                    <div class="registry-entry__body">
+                            <div class="registry-entry__body-block">
+                                <div class="registry-entry__body-title">Объект закупки</div>
+                                <div class="registry-entry__body-value">Предоставление на условиях простой (неисключительной) лицензии прав на использование антивирусного программного обеспечения <span class='highlightColor'>Kaspersky</span> Industrial CyberSecurity</div>
+                            </div>
+                        <div class="registry-entry__body-block">
+                                            <div class="registry-entry__body-title">Заказчик</div>
+                                    <div class="registry-entry__body-href">
+                                        <a target="_blank" href="/epz/organization/view223/info.html?&inn=1200013440&kpp=120001001&ogrn=1241200000293"
+                                           >
+                                            АКЦИОНЕРНОЕ ОБЩЕСТВО "ЙОШКАР-ОЛИНСКАЯ ТЕПЛОЭЛЕКТРОЦЕНТРАЛЬ №1"
+                                        </a>
+                                    </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col col d-flex flex-column registry-entry__right-block b-left">
+                    <div class="price-block">
+                            <div class="price-block__title">Начальная цена
+                            </div>
+                            <div class="price-block__value" style="overflow-wrap:anywhere">
+                                952 391,64 &#8381;
+                            </div>
+                    </div>
+                    <div class="data-block mt-auto">
+                        <div class="row">
+                            <div class="col-6">
+                                <div class="data-block__title">Размещено</div>
+                                <div class="data-block__value">02.12.2026</div>
+                            </div>
+                            <div class="col-6">
+                                    <div class="data-block__title">Обновлено</div>
+                                    <div class="data-block__value">02.12.2026</div>
+                            </div>
+                        </div>
+                            <div class="data-block__title">Окончание подачи заявок</div>
+                            <div class="data-block__value">10.12.2026</div>
+                    </div>
+                    <div class="href-block mt-auto d-none">
+                                <div class="href d-flex">
+                                    <a href="/epz/order/notice/notice223/documents.html?purchaseNoticeNumber=32616654191&noticeGuid=cf60991e-b12c-4416-a81c-e588f8c9d83f" target="_blank">
+                                        Документы
+                                    </a>
+                                </div>
+                                <div class="href d-flex">
+                                    <a href="/epz/order/notice/notice223/contract-info.html?purchaseNoticeNumber=32616654191" target="_blank">
+                                        Договор
+                                    </a>
+                                </div>
+                                <div class="href align-self-center">
+                                            <a href="/epz/order/notice/notice223/plan.html?regNumber=32616654191" target="_blank">План закупки</a>
+                                </div>
+                                <div class="href d-flex">
+                                    <a onclick="openComplaintSearch('32616654191', false, true, false)">
+                                        Жалоба
+                                    </a>
+                                </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+</div>
+<div class="paginator-block">
+    <div class="d-flex justify-content-between">
+    <div class="paginator align-self-center m-0">
+<ul class="pages">
+    <li class="page">
+        <a class="page__link page__link_active">
+            <span class="link-text">1</span>
+        </a>
+    </li>
+            <li class="page">
+                        <a href="javascript:goToPage(2)" data-pagenumber="2" class="page__link">
+                            <span class="link-text">2</span>
+                        </a>
+            </li>
+            <li class="page">
+                        <a href="javascript:goToPage(3)" data-pagenumber="3" class="page__link">
+                            <span class="link-text">3</span>
+                        </a>
+            </li>
+            <li class="page">
+                <span class="link-text-enum">...</span>
+            </li>
+        <li class="page">
+                    <a href="javascript:goToPage(34)" data-pagenumber="34" class="page__link">
+                        <span class="link-text">34</span>
+                    </a>
+        </li>
+                <a href="javascript:goToPage(2)" data-pagenumber="2" class="paginator-button paginator-button-next">
+                    <img src="/epz/static/img/icons/arrow-prime.svg" alt="">
+                </a>
+</ul>
+    </div>
+<div >
+    <div class="show-by align-self-center d-flex">
+        <div class="align-self-center show-by__title">Показать&nbsp;по&nbsp;:</div>
+        <div id="resultsPerPageSelector" class="select-wrap align-self-center show-by__select">
+            <div class="select-group">
+                <div class="select select-text select-record-per-page--number"
+                     data-selected-value="10"
+                     data-select-then-eval-function=""
+                >10</div>
+                <span class="select-icon"></span>
+            </div>
+            <div class="select-group">
+                <ul class="select-vars">
+                                    <li id="_10" class="select-vars__item select-text">10</li>
+                                    <li id="_20" class="select-vars__item select-text">20</li>
+                                    <li id="_50" class="select-vars__item select-text">50</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+    </div>
+</div>
+                </div>
+                <div class="col-3 quick-search-param">
+<div class="row">
+    <div class="col-12">
+        <div class="heading-h3 param-title pt-2">Параметры поиска</div>
+    </div>
+</div>
+<div class="filters">
+        <div class="pt-4 pb-4">
+            <div class="row">
+                <div id="top-back-button" class="input-group col-12">
+                    <a href="#" class="btn-icon__text display-flex justify-content-between"
+                       onclick="goExtendedSearch('/epz/order/extendedsearch/search.html')">
+                        <span class="btn-icon__icon">Все параметры</span>
+                        <span id="all-search-options-top"><img src="/epz/static/img/icons/arrow_blue.svg" alt=""></span>
+                    </a>
+                </div>
+            </div>
+        </div>
+            <div class="block 
+                        ">
+                <div class="row TagRow">
+                        <!-- Признак но основе которого определяется что тэг должен показываться по умолчанию -->
+<input type="hidden" id="pageNumber" name="pageNumber" value="1">
+<input type="hidden" name="sortDirection" value="false">
+<input type="hidden" name="recordsPerPage" value="_10">
+<input type="hidden" id="showLotsInfoHidden"  name="showLotsInfoHidden" value="false">
+                </div>
+            </div>
+            <div class="block fz44_tag 
+                          fz94_tag 
+                          fz223_tag 
+                          ppRf615_tag 
+                          search_tag 
+                        ">
+                <div class="row savedSearchSettingsTagRow">
+                        <!-- Признак но основе которого определяется что тэг должен показываться по умолчанию -->
+    <div id="savedSearchSettingsTag"
+         class="col-12 fz44_tag 
+                          fz94_tag 
+                          fz223_tag 
+                          ppRf615_tag 
+                          search_tag active_tag archive_active_tag archive_tag">
+        <div class="search-group">
+            <span class="d-block  filter-title--small solo-title mr-2 mw-80">Сохраненные параметры
+            </span>
+            <a data-modalup href="/epz/order//saved/search/settings/list.html" id="savedSearchSettingsAnchor"
+               class="cat-text cat-text_small ml-1  pseudoBetween">
+                    Выбрать</a>
+            <div class="listOrg p-0 savedSettings">
+                <ul id="savedSearchSettingsTagDataContainer"></ul>
+            </div>
+        </div>
+        <input id="savedSearchSettingsIdHidden" name="savedSearchSettingsIdHidden" type="hidden" value="">
+    </div>
+                </div>
+            </div>
+            <div class="block fz44_tag 
+                          fz94_tag 
+                          fz223_tag 
+                          ppRf615_tag 
+                          search_tag 
+                        ">
+                <div class="row exclTextTagRow">
+                        <!-- Признак но основе которого определяется что тэг должен показываться по умолчанию -->
+                </div>
+            </div>
+            <div class="block fz44_tag 
+                          fz94_tag 
+                          fz223_tag 
+                          ppRf615_tag 
+                          search_tag 
+                        ">
+                <div class="row regionsTagRow">
+                        <!-- Признак но основе которого определяется что тэг должен показываться по умолчанию -->
+                </div>
+            </div>
+            <div class="block 
+                        ">
+                <div class="row TagRow">
+                        <!-- Признак но основе которого определяется что тэг должен показываться по умолчанию -->
+<input type="hidden" name="sortBy" value="UPDATE_DATE">
+                </div>
+            </div>
+            <div class="block fz44_tag 
+                          fz94_tag 
+                          fz223_tag 
+                          ppRf615_tag 
+                          search_tag 
+                        ">
+                <div class="row TagRow">
+                        <!-- Признак но основе которого определяется что тэг должен показываться по умолчанию -->
+<div class="col-12">
+    <div id="placeOfSearchTag" class="fz44_tag 
+                          fz94_tag 
+                          fz223_tag 
+                          ppRf615_tag 
+                          search_tag  none-border-top-ext">
+        <div class="search-group">
+                    <div class="filter-title--small">Закон</div>
+            <div class="checkbox-list">
+                <input type="checkbox" onchange="_placeOfSearchDispatchEventLaw(false)" class="checkbox-search"
+                       checked
+                       id="fz44" name="fz44"
+                       data-className=".fz44_tag"
+                       data-systemtype="FZ44"
+                       data-placeOfSearch="FZ_44">
+                <label for="fz44" class="params-text">
+                    44-ФЗ
+                </label>
+            </div>
+            <div class="checkbox-list">
+                <input type="checkbox" onchange="_placeOfSearchDispatchEventLaw(false)" class="checkbox-search"
+                       checked
+                       id="fz223" name="fz223"
+                       data-className=".fz223_tag"
+                       data-systemtype="FZ223"
+                       data-placeOfSearch="FZ_223">
+                <label for="fz223"
+                       class="params-text">223-ФЗ
+                </label>
+            </div>
+                <div class="checkbox-list">
+                    <input type="checkbox" onchange="_placeOfSearchDispatchEventLaw(false)" class="checkbox-search"
+                    id="ppRf615" name="ppRf615"
+                           data-className=".ppRf615_tag"
+                           data-systemtype="PP615"
+                           data-placeOfSearch="PP_RF_615">
+                    <label for="ppRf615"
+                           class="params-text"> ПП РФ 615 (Капитальный ремонт)
+                    </label>
+                </div>
+        </div>
+    </div>
+</div>
+                </div>
+            </div>
+            <div class="block fz44_tag 
+                          fz94_tag 
+                          fz223_tag 
+                          ppRf615_tag 
+                          search_tag 
+                        ">
+                <div class="row TagRow">
+                        <!-- Признак но основе которого определяется что тэг должен показываться по умолчанию -->
+    <div id="orderStages" class="fz44_tag 
+                          fz94_tag 
+                          fz223_tag 
+                          ppRf615_tag 
+                          search_tag  col-12">
+        <div class="search-group">
+            <div class="filter-title--small">Этап закупки</div>
+            <div class="search-group checkbox-list">
+                <input type="checkbox"  checked 
+                       id="af"
+                       name="af"
+                       class="checkbox-search"
+                />
+                <label for="af" class="params-text">
+                    Подача заявок
+                </label>
+            </div>
+            <div class="search-group checkbox-list">
+                <input type="checkbox" 
+                       id="ca"
+                       name="ca"
+                       class="checkbox-search"
+                />
+                <label for="ca" class="params-text">
+                    Работа комиссии
+                </label>
+            </div>
+            <div class="search-group checkbox-list">
+                <input type="checkbox" 
+                       id="pc"
+                       name="pc"
+                       class="checkbox-search"
+                />
+                <label for="pc" class="params-text">
+                    Закупка завершена
+                </label>
+            </div>
+            <div class="search-group checkbox-list">
+                <input type="checkbox" 
+                       id="pa"
+                       name="pa"
+                       class="checkbox-search"
+                />
+                <label for="pa" class="params-text">
+                    Закупка отменена
+                </label>
+            </div>
+        </div>
+    </div>
+                </div>
+            </div>
+            <div class="block fz44_tag 
+                          fz94_tag 
+                          fz223_tag 
+                          ppRf615_tag 
+                          search_tag 
+                        ">
+                <div class="row TagRow">
+                        <!-- Признак но основе которого определяется что тэг должен показываться по умолчанию -->
+    <div id="placingWayTag"
+         class="col-12
+             fz44_tag 
+                          fz94_tag 
+                          fz223_tag 
+                          ppRf615_tag 
+                          search_tag 
+             col-4
+    ">
+    <div class="search-group ">
+        <span class="d-block  filter-title--small pl-0 col-8">
+                Способ определения поставщика (подрядчика, исполнителя)
+        </span>
+        <a id="placingWayLink" data-modalup
+           class="cat-text cat-text_small  pseudoBetween"
+           data-modal-before-open-function="setLawsForPlacingWays"
+           data-modal-before-open-function-params="getSelectedSystemTypesFunctionWrapper"
+                            href="/epz/order/placing-way/modal.html?inputName=placingWayList&selected=&isFz223=false&modalTitle=Способ определения поставщика (подрядчика, исполнителя)&callFromExtendedSearch=false"
+        >
+            Выбрать
+        </a>
+        <a id="placingWay223Link" data-modalup
+           class="cat-text cat-text_small p-0 col-4 fz223_tag search_tag"
+           data-modal-before-open-function="setLaws223ForPlacingWays"
+           data-modal-before-open-function-params="getSelectedSystemTypesFunctionWrapper"
+           href="/epz/order/placing-way/modal.html?inputName=placingWayList223&selected=&isFz223=true&modalTitle=Способ определения поставщика (подрядчика, исполнителя)">
+            Выбрать прочие способы 223-ФЗ
+        </a>
+        <input type="hidden" data-codes name="placingWayList" value="">
+        <input type="hidden" name="selectedLaws" value="">
+            <div class="checkbox-list" style="display: none;">
+                <input type="checkbox" class="checkbox-search" id="competitionCh19St48" name="competitionCh19St48">
+                <label class="params-text" for="competitionCh19St48">Конкурс проводится в соответствии с ч.19 ст.48 Закона №44-ФЗ</label>
+            </div>
+    </div>
+</div>
+                </div>
+            </div>
+            <div class="block fz44_tag 
+                          fz94_tag 
+                          ppRf615_tag 
+                          search_tag 
+                        ">
+                <div class="row etpTagRow">
+                        <!-- Признак но основе которого определяется что тэг должен показываться по умолчанию -->
+                </div>
+            </div>
+            <div class="block 
+                          fz223_tag 
+                          search_tag 
+                        ">
+                <div class="row nationalRegimeTagRow">
+                        <!-- Признак но основе которого определяется что тэг должен показываться по умолчанию -->
+                </div>
+            </div>
+            <div class="block fz44_tag 
+                          search_tag 
+                        ">
+                <div class="row bankSupportTagTagRow">
+                        <!-- Признак но основе которого определяется что тэг должен показываться по умолчанию -->
+                </div>
+            </div>
+            <div class="block fz44_tag 
+                          search_tag 
+                        ">
+                <div class="row TagRow">
+                        <!-- Признак но основе которого определяется что тэг должен показываться по умолчанию -->
+                </div>
+            </div>
+            <div class="block fz44_tag 
+                          search_tag 
+                        ">
+                <div class="row priceContractAdvantages44TagRow">
+                        <!-- Признак но основе которого определяется что тэг должен показываться по умолчанию -->
+                </div>
+            </div>
+            <div class="block fz44_tag 
+                          search_tag 
+                        ">
+                <div class="row requirementsToPurchase44TagRow">
+                        <!-- Признак но основе которого определяется что тэг должен показываться по умолчанию -->
+                </div>
+            </div>
+            <div class="block fz44_tag 
+                          search_tag 
+                        ">
+                <div class="row restrictionsToPurchase44TagRow">
+                        <!-- Признак но основе которого определяется что тэг должен показываться по умолчанию -->
+                </div>
+            </div>
+            <div class="block fz44_tag 
+                          fz94_tag 
+                          fz223_tag 
+                          ppRf615_tag 
+                          search_tag 
+                        ">
+                <div class="row TagRow">
+                        <!-- Признак но основе которого определяется что тэг должен показываться по умолчанию -->
+        <div class="col-12">
+            <div class="filter-title--small p-0">Цена
+            </div>
+        </div>
+    <div id="priceContractSearchTagContractPrice"
+         class="fz44_tag 
+                          fz94_tag 
+                          fz223_tag 
+                          ppRf615_tag 
+                          search_tag  col-12">
+        <div class="form-group form-group_small">
+            <label>Тип цены</label>
+            <div class="select-wrap">
+                <div class="select-group select-dropdown">
+                    <div id="select-title" class="select select-text priceFromGeneral"
+                         data-initial="Начальная (максимальная) цена контракта (договора)">Начальная (максимальная) цена контракта (договора)</div>
+                    <span class="select-icon"></span>
+                </div>
+                <div class="select-group">
+                    <ul class="select-vars select-vars_open" style="display: none;">
+                            <li data-class="classGeneral"
+                                class="select-vars__item select-text selectPrice ">
+                                    Начальная (максимальная) цена контракта (договора)
+                            </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="fz44_tag 
+                          fz94_tag 
+                          fz223_tag 
+                          ppRf615_tag 
+                          search_tag  col-12 mt-3">
+        <div class="form-group form-group_small">
+            <div class="row">
+                <div class="col-6 quick-price">
+                    <label data-for="priceFromGeneral">Минимальная</label>
+                    <div class="form-group_small form-group_no-icon">
+                        <input type="dirname"
+                               class=" price_from form-group__input numeric js-digit-number classGeneral "
+                               id="priceFromGeneral"
+                               name="priceFromGeneral"
+                               value=""
+                               data-default_value=""
+                               placeholder="0"
+                               maxlength="26"/>
+                        <input type="dirname"
+                               class=" price_from form-group__input numeric numeric js-digit-number classGWS d-none "
+                               id="priceFromGWS"
+                               name="priceFromGWS"
+                               title=""
+                               value=""
+                               data-default_value=""
+                               placeholder="0"
+                               maxlength="26"/>
+                        <input type="dirname"
+                               class=" price_from form-group__input numeric numeric js-digit-number classUnitGWS d-none "
+                               id="priceFromUnitGWS"
+                               name="priceFromUnitGWS"
+                               title=""
+                               value=""
+                               data-default_value=""
+                               placeholder="0"
+                               maxlength="26"/>
+                    </div>
+                </div>
+                <div class="col-6 quick-price">
+                    <label data-for="priceToGeneral">Максимальная</label>
+                    <div class="form-group_small form-group_no-icon">
+                        <input type="dirname"
+                               class=" price_to form-group__input numeric js-digit-number classGeneral "
+                               id="priceToGeneral"
+                               name="priceToGeneral"
+                               title=""
+                               value=""
+                               data-validate='{"required": "false", "compareNumbers": "#priceFromGeneral","checkNumbers": "#priceFromGeneral"}'
+                               data-validate_message='{"compareNumbers": "Минимальное значение не может быть больше максимального",
+                               "checkNumbers":"Цены указаны неверно"}'
+                               data-default_value=""
+                               data-validate-number-range=""
+                               data-tag_name="priceContractSearchTag"
+                               placeholder="9 000 000 000"
+                               maxlength="26"/>
+                        <input type="dirname"
+                               class=" price_to form-group__input numeric js-digit-number classGWS d-none "
+                               id="priceToGWS"
+                               name="priceToGWS"
+                               title=""
+                               value=""
+                               data-validate='{"required": "false", "compareNumbers": "#priceFromGWS","checkNumbers": "#priceFromGWS"}'
+                               data-validate_message='{"compareNumbers": "Минимальное значение не может быть больше максимального",
+                            "checkNumbers":"Цены указаны неверно"}'
+                               data-default_value=""
+                               data-validate-number-range=""
+                               data-tag_name="priceContractSearchTag"
+                               placeholder="9 000 000 000"
+                               maxlength="26"/>
+                        <input type="dirname"
+                               class=" price_to form-group__input numeric js-digit-number classUnitGWS d-none "
+                               id="priceToUnitGWS"
+                               name="priceToUnitGWS"
+                               title=""
+                               value=""
+                               data-validate='{"required": "false", "compareNumbers": "#priceFromUnitGWS","checkNumbers": "#priceFromUnitGWS"}'
+                               data-validate_message='{"compareNumbers": "Минимальное значение не может быть больше максимального",
+                            "checkNumbers":"Цены указаны неверно"}'
+                               data-default_value=""
+                               data-validate-number-range=""
+                               data-tag_name="priceContractSearchTag"
+                               placeholder="9 000 000 000"
+                               maxlength="26"/>
+                    </div>
+                </div>
+                <div class="col-12">
+                    <div class="cats cats_small">
+                        <div id="priceContractSearchTagErrorContainer" class="errorContainer"></div>
+                        <div class="cat">
+                            <span data-start="" data-end="400 000"
+                                  class="cat-text cat-text_small cat-text_separator d-inline-block pseudo-a">до 400 тыс.</span>
+                            <span data-start="400 000" data-end="1 000 000"
+                                  class="cat-text cat-text_small cat-text_separator d-inline-block pseudo-a">400 тыс. — 1 млн</span>
+                            <span data-start="1 000 000" data-end="5 000 000"
+                                  class="cat-text cat-text_small cat-text_separator d-inline-block pseudo-a">1 — 5 млн</span>
+                            <span data-start="5 000 000" data-end="20 000 000"
+                                  class="cat-text cat-text_small cat-text_separator d-inline-block pseudo-a">5 — 20 млн</span>
+                            <span data-start="20 000 000" data-end="100 000 000"
+                                  class="cat-text cat-text_small cat-text_separator d-inline-block pseudo-a">20 — 100 млн</span>
+                            <span data-start="100 000 000" data-end="1 000 000 000"
+                                  class="cat-text cat-text_small cat-text_separator d-inline-block pseudo-a">100 млн — 1 млрд</span>
+                            <span data-start="1 000 000 000" data-end=""
+                                  class="cat-text cat-text_small cat-text_separator d-inline-block pseudo-a">более 1 млрд</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+        <div class="fz44_tag 
+                          fz94_tag 
+                          fz223_tag 
+                          ppRf615_tag 
+                          search_tag  col-12 mt-3">
+            <div class="form-group  form-group_small ">
+                <label>Валюта</label>
+                <div id="select-wrap-priceContractSearchTag" class="">
+                    <div class="select-group select-dropdown">
+                        <div class="select select-text" id="currencyChangecurrencyIdGeneral"
+                             data-initial="Все валюты">
+                                    Все валюты
+                        </div>
+                        <span class="select-icon">
+                  </span>
+                    </div>
+                    <div class="select-group">
+                        <ul class="select-vars select-overflow select-vars_open" style="display: none;">
+                            <li class="select-vars__item-noEvent currencyChangecurrencyIdGeneral">
+                                <input class="select-vars__item-input"
+                                       id="contextSearchcurrencyIdGeneral"/>
+                            </li>
+                            <li class="tuningQuickSearchTitle select-vars__item select-text currencyChangecurrencyIdGeneral idContractPriceFirstEl"
+                                id="-1">
+                                Все валюты
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <input type="hidden" name="currencyIdGeneral" id="currencyIdGeneral"
+               value="-1">
+        <input type="hidden" name="currencyCodeGeneral" id="currencyCodeGeneral"
+        value="">
+                </div>
+            </div>
+            <div class="block fz44_tag 
+                          search_tag 
+                        ">
+                <div class="row advancePercentRangeTagRow">
+                        <!-- Признак но основе которого определяется что тэг должен показываться по умолчанию -->
+                </div>
+            </div>
+            <div class="block fz44_tag 
+                          fz94_tag 
+                          fz223_tag 
+                          ppRf615_tag 
+                          search_tag 
+                        ">
+                <div class="row TagRow">
+                        <!-- Признак но основе которого определяется что тэг должен показываться по умолчанию -->
+    <div id="publishDateTag"
+         class="fz44_tag 
+                          fz94_tag 
+                          fz223_tag 
+                          ppRf615_tag 
+                          search_tag  col-12 ">
+            <div class="search-group">
+                <div class="filter-title--small">
+                    Дата
+                </div>
+            </div>
+        <div class="form-group form-group_small form-group_no-icon">
+            <div class="form-group">
+                    <label for="">Размещение
+                    </label>
+                <div id="publishDate" class="datepicker">
+                    <input type="hidden" class="date-from" value="" name="publishDateFrom"
+                           id="publishDateFrom"/>
+                    <input type="hidden" class="date-to" value="" name="publishDateTo"
+                           id="publishDateTo"/>
+                </div>
+            </div>
+        </div>
+    </div>
+                </div>
+            </div>
+            <div class="block fz44_tag 
+                          fz94_tag 
+                          fz223_tag 
+                          ppRf615_tag 
+                          search_tag 
+                        ">
+                <div class="row TagRow">
+                        <!-- Признак но основе которого определяется что тэг должен показываться по умолчанию -->
+                </div>
+            </div>
+            <div class="block fz44_tag 
+                          fz223_tag 
+                          ppRf615_tag 
+                          search_tag 
+                        ">
+                <div class="row TagRow">
+                        <!-- Признак но основе которого определяется что тэг должен показываться по умолчанию -->
+    <div id="applSubmissionCloseDateTag"
+         class="fz44_tag 
+                          fz223_tag 
+                          ppRf615_tag 
+                          search_tag  col-12 ">
+        <div class="form-group form-group_small form-group_no-icon">
+            <div class="form-group">
+                    <label for="">Окончание подачи заявок
+                    </label>
+                <div id="applSubmissionCloseDate" class="datepicker">
+                    <input type="hidden" class="date-from" value="" name="applSubmissionCloseDateFrom"
+                           id="applSubmissionCloseDateFrom"/>
+                    <input type="hidden" class="date-to" value="" name="applSubmissionCloseDateTo"
+                           id="applSubmissionCloseDateTo"/>
+                </div>
+            </div>
+        </div>
+    </div>
+                </div>
+            </div>
+            <div class="block fz44_tag 
+                          ppRf615_tag 
+                          search_tag 
+                        ">
+                <div class="row TagRow">
+                        <!-- Признак но основе которого определяется что тэг должен показываться по умолчанию -->
+                </div>
+            </div>
+            <div class="block fz44_tag 
+                          search_tag 
+                        ">
+                <div class="row TagRow">
+                        <!-- Признак но основе которого определяется что тэг должен показываться по умолчанию -->
+                </div>
+            </div>
+            <div class="block fz44_tag 
+                          fz94_tag 
+                          fz223_tag 
+                          ppRf615_tag 
+                          search_tag 
+                        ">
+                <div class="row customerInputNameTagRow">
+                        <!-- Признак но основе которого определяется что тэг должен показываться по умолчанию -->
+    <div id="customerTag"
+         class="align-items-center fz44_tag 
+                          fz94_tag 
+                          fz223_tag 
+                          ppRf615_tag 
+                          search_tag  col-12 ">
+        <div class="search-group">
+        <div class="row align-items-baseline">
+            <div class="filter-title--small loc-block__title mb-0 col ">Наименование заказчика
+            </div>
+            <a id="customerAnchor" class="cat-text cat-text_small col-auto btnBtn " data-modalup
+               href="/epz/organization/chooseOrganization/chooseOrganizationDialogModal.html?&inputId=customer&page=1&organizationType=ALL&placeOfSearch=FZ_44,FZ_223&withOutLaw=">
+                    Выбрать
+            </a>
+        </div>
+        <div id="customerDisapprovedSingleSupplierTag" class="fz44_tag search_tag  checkbox-list search-group mb-0 not-use-to-switch-visibility">
+                <input type="checkbox"
+                       id="disapprovedSingleSupplier"
+                       name="disapprovedSingleSupplier"
+                       class="checkbox-search initial"
+                       >
+                <label for="disapprovedSingleSupplier" class="params-text">
+                            Отказано в заключении контракта с единственным поставщиком (подрядчиком, исполнителем)
+                </label>
+        </div>
+        <div class="listOrg p-0">
+                    <ul id="customerTagDataContainer" class="p-0">
+                    </ul>
+        </div>
+        <input type="hidden" name="customerIdOrg" id="customerIdOrg"
+               value=""/>
+        <div id="customerError" class="errorContainer"></div>
+                <input type="hidden" name="customerFz94id" id="customerIdOrg"
+                       value=""/>
+                <div id="customerError" class="errorContainer"></div>
+                <input type="hidden" name="customerTitle" id="customerIdOrg"
+                       value=""/>
+                <div id="customerError" class="errorContainer"></div>
+        </div>
+    </div>
+                </div>
+            </div>
+            <div class="block fz44_tag 
+                          fz94_tag 
+                          fz223_tag 
+                          ppRf615_tag 
+                          search_tag 
+                        ">
+                <div class="row agencyInputNameTagRow">
+                        <!-- Признак но основе которого определяется что тэг должен показываться по умолчанию -->
+                </div>
+            </div>
+            <div class="block fz44_tag 
+                          fz94_tag 
+                          fz223_tag 
+                          ppRf615_tag 
+                          search_tag 
+                        ">
+                <div class="row customerPlaceTagRow">
+                        <!-- Признак но основе которого определяется что тэг должен показываться по умолчанию -->
+                </div>
+            </div>
+            <div class="block fz44_tag 
+                          fz94_tag 
+                          fz223_tag 
+                          ppRf615_tag 
+                          search_tag 
+                        ">
+                <div class="row TagRow">
+                        <!-- Признак но основе которого определяется что тэг должен показываться по умолчанию -->
+                </div>
+            </div>
+            <div class="block fz44_tag 
+                          fz94_tag 
+                          fz223_tag 
+                          ppRf615_tag 
+                          search_tag 
+                        ">
+                <div class="row oktmoIdsTagRow">
+                        <!-- Признак но основе которого определяется что тэг должен показываться по умолчанию -->
+                </div>
+            </div>
+            <div class="block fz44_tag 
+                          fz94_tag 
+                          fz223_tag 
+                          ppRf615_tag 
+                          search_tag 
+                        ">
+                <div class="row delKladrIdsTagRow">
+                        <!-- Признак но основе которого определяется что тэг должен показываться по умолчанию -->
+                </div>
+            </div>
+            <div class="block fz44_tag 
+                          search_tag 
+                        ">
+                <div class="row deliveryPlaceGARTagRow">
+                        <!-- Признак но основе которого определяется что тэг должен показываться по умолчанию -->
+                </div>
+            </div>
+            <div class="block 
+                          fz223_tag 
+                          search_tag 
+                        ">
+                <div class="row taxpayerCodeTagRow">
+                        <!-- Признак но основе которого определяется что тэг должен показываться по умолчанию -->
+                </div>
+            </div>
+            <div class="block fz44_tag 
+                          search_tag 
+                        ">
+                <div class="row specializedOrgInputNameTagRow">
+                        <!-- Признак но основе которого определяется что тэг должен показываться по умолчанию -->
+                </div>
+            </div>
+            <div class="block fz44_tag 
+                          fz223_tag 
+                          search_tag 
+                        ">
+                <div class="row okpd2IdsTagRow">
+                        <!-- Признак но основе которого определяется что тэг должен показываться по умолчанию -->
+    <div id="okpd2IdsTag" class="fz44_tag 
+                          fz223_tag 
+                          search_tag  col-12 align-items-stretch">
+        <div class="search-group">
+            <div class="row align-items-baseline">
+                <div class="filter-title--small loc-block__title mb-0 col ">ОКПД2
+                </div>
+                <a id="okpd2IdsAnchor" class="cat-text cat-text_small col-auto btnBtn " data-modalup>
+                        Выбрать
+                </a>
+            </div>
+            <div class="listOrg p-0">
+                    <div class="search-group checkbox-list mb-0">
+                        <input id="okpd2IdsWithNested" name="okpd2IdsWithNested"
+                               class="checkbox-search"
+                               type="checkbox"
+                               >
+                        <label for="okpd2IdsWithNested" class="params-text mt-3 ">
+                                    Искать с учетом вложенных
+                        </label>
+                    </div>
+                    <div class="search-group checkbox-list">
+                        <input id="okpd2IdsSeveral" name="okpd2IdsSeveral" type="checkbox"
+                               class="checkbox-search"
+                               >
+                        <label for="okpd2IdsSeveral"
+                               class="params-text mt-3 ">Закупка содержит несколько ОКПД2
+                        </label>
+                    </div>
+                <ul id="okpd2IdsTagDataContainer" class="m-0">
+                    <a class="toggleMoreItemokpd2Ids show displayNone" count="-4"
+                       onclick="showMoreItem(this, 'okpd2Ids')">Выбрано ещё -4</a>
+                </ul>
+            </div>
+            <input type="hidden" name="okpd2Ids" id="okpd2Ids"
+                   value="">
+            <input type="hidden" name="okpd2IdsCodes" id="okpd2IdsCodes"
+                   value="">
+        </div>
+    </div>
+                </div>
+            </div>
+            <div class="block fz44_tag 
+                          search_tag 
+                        ">
+                <div class="row okpdIdsTagRow">
+                        <!-- Признак но основе которого определяется что тэг должен показываться по умолчанию -->
+                </div>
+            </div>
+            <div class="block 
+                          fz94_tag 
+                          fz223_tag 
+                          search_tag 
+                        ">
+                <div class="row okdpIdsTagRow">
+                        <!-- Признак но основе которого определяется что тэг должен показываться по умолчанию -->
+                </div>
+            </div>
+            <div class="block fz44_tag 
+                          search_tag 
+                        ">
+                <div class="row ktruIdsTagRow">
+                        <!-- Признак но основе которого определяется что тэг должен показываться по умолчанию -->
+                </div>
+            </div>
+            <div class="block 
+                          fz223_tag 
+                          search_tag 
+                        ">
+                <div class="row okved2TagRow">
+                        <!-- Признак но основе которого определяется что тэг должен показываться по умолчанию -->
+                </div>
+            </div>
+            <div class="block 
+                          fz223_tag 
+                          search_tag 
+                        ">
+                <div class="row okvedIdsTagRow">
+                        <!-- Признак но основе которого определяется что тэг должен показываться по умолчанию -->
+                </div>
+            </div>
+            <div class="block 
+                          ppRf615_tag 
+                          search_tag 
+                        ">
+                <div class="row TagRow">
+                        <!-- Признак но основе которого определяется что тэг должен показываться по умолчанию -->
+                </div>
+            </div>
+            <div class="block 
+                          ppRf615_tag 
+                          search_tag 
+                        ">
+                <div class="row selectedSubjectsTagRow">
+                        <!-- Признак но основе которого определяется что тэг должен показываться по умолчанию -->
+                </div>
+            </div>
+            <div class="block fz44_tag 
+                          search_tag 
+                        ">
+                <div class="row kvrIdsTagRow">
+                        <!-- Признак но основе которого определяется что тэг должен показываться по умолчанию -->
+                </div>
+            </div>
+            <div class="block fz44_tag 
+                          search_tag 
+                        ">
+                <div class="row koksIdsTagRow">
+                        <!-- Признак но основе которого определяется что тэг должен показываться по умолчанию -->
+                </div>
+            </div>
+            <div class="block fz44_tag 
+                          fz94_tag 
+                          ppRf615_tag 
+                          search_tag 
+                        ">
+                <div class="row participantNameTagRow">
+                        <!-- Признак но основе которого определяется что тэг должен показываться по умолчанию -->
+                </div>
+            </div>
+            <div class="block fz44_tag 
+                          search_tag 
+                        ">
+                <div class="row TagRow">
+                        <!-- Признак но основе которого определяется что тэг должен показываться по умолчанию -->
+                </div>
+            </div>
+            <div class="block fz44_tag 
+                          fz223_tag 
+                          search_tag 
+                        ">
+                <div class="row AdvancedSettingGroupTagRow">
+                        <!-- Признак но основе которого определяется что тэг должен показываться по умолчанию -->
+    <div id="AdvancedSettingGroupTag"
+         class="fz44_tag 
+                          fz223_tag 
+                          search_tag  col-12 ">
+        <div>
+            <div class="filter-title--small extendable-group-title">
+                    Дополнительная информация
+            </div>
+            <div class="row">
+    <div id="jointPurchaseTag" class="fz44_tag fz223_tag search_tag  col-12 search-group checkbox-list">
+        <input id="jointPurchase" 
+               type="checkbox"
+               name="jointPurchase"
+               class="checkbox-search initial"
+               data-initial="false"
+        >
+        <label for="jointPurchase" class="params-text">
+            Закупка является совместной
+        </label>
+    </div>
+    <div id="isByPlacedSeparateSubdivisionsTag" class="fz223_tag search_tag  col-12 search-group checkbox-list">
+        <input id="isByPlacedSeparateSubdivisions" 
+               type="checkbox"
+               name="isByPlacedSeparateSubdivisions"
+               class="checkbox-search initial"
+               data-initial="false"
+        >
+        <label for="isByPlacedSeparateSubdivisions" class="params-text">
+            Отображать только закупки, извещения которых размещены обособленными подразделениями заказчика
+        </label>
+    </div>
+    <div id="budgetUnionStateTag" class="fz44_tag search_tag  col-12 search-group checkbox-list">
+        <input id="budgetUnionState" 
+               type="checkbox"
+               name="budgetUnionState"
+               class="checkbox-search initial"
+               data-initial="false"
+        >
+        <label for="budgetUnionState" class="params-text">
+            Закупка за счет средств бюджета Союзного государства
+        </label>
+    </div>
+    <div id="isByRepresentativeCreatedTag" class="fz223_tag search_tag  col-12 search-group checkbox-list">
+        <input id="isByRepresentativeCreated" 
+               type="checkbox"
+               name="isByRepresentativeCreated"
+               class="checkbox-search initial"
+               data-initial="false"
+        >
+        <label for="isByRepresentativeCreated" class="params-text">
+            Выводить только закупки, созданные представителями Заказчиков
+        </label>
+    </div>
+    <div id="procurementSMPAndSONOTag" class="fz44_tag fz223_tag search_tag  col-12 search-group checkbox-list">
+        <input id="procurementSMPAndSONO" 
+               type="checkbox"
+               name="procurementSMPAndSONO"
+               class="checkbox-search initial"
+               data-initial="false"
+        >
+        <label for="procurementSMPAndSONO" class="params-text">
+            Закупка у СМП и СОНО
+        </label>
+    </div>
+            </div>
+            <div class="search-group expansion-block">
+                <a class="cat-text cat-text_small cat-text_slider details_AdvancedSettingGroupTag btnBtn"></a>
+            </div>
+        </div>
+    </div>
+                </div>
+            </div>
+            <div class="block fz44_tag 
+                          search_tag 
+                        ">
+                <div class="row PurchaseObjectTagRow">
+                        <!-- Признак но основе которого определяется что тэг должен показываться по умолчанию -->
+                </div>
+            </div>
+            <div class="block fz44_tag 
+                          search_tag 
+                        ">
+                <div class="row TagRow">
+                        <!-- Признак но основе которого определяется что тэг должен показываться по умолчанию -->
+                </div>
+            </div>
+            <div class="block fz44_tag 
+                          search_tag 
+                        ">
+                <div class="row MedicinesGroupTagRow">
+                        <!-- Признак но основе которого определяется что тэг должен показываться по умолчанию -->
+                </div>
+            </div>
+            <div class="block fz44_tag 
+                          fz94_tag 
+                          fz223_tag 
+                          ppRf615_tag 
+                          search_tag 
+                        ">
+                <div class="row TagRow">
+                        <!-- Признак но основе которого определяется что тэг должен показываться по умолчанию -->
+                </div>
+            </div>
+    <div class="block border-with-botandtop">
+        <div class="row">
+            <div id="bot-back-button" class="input-group col-12 mb-1 mt-2">
+                <a href="#" class="btn-icon__text display-flex justify-content-between"
+                   onclick="goExtendedSearch('/epz/order/extendedsearch/search.html')">
+                    <span class="btn-icon__icon">Все параметры</span>
+                    <span id="all-search-options-bottom"><img src="/epz/static/img/icons/arrow_blue.svg" alt=""></span>
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="block none-border padTop40">
+        <div class="row">
+            <div class="col-12">
+                <div class="input-group">
+                    <button class="btn btn-primary" onclick="submitQuickSearchForm(); return false;">
+                        <span class="btn-text">Применить</span>
+                    </button>
+                </div>
+            </div>
+            <div class="col-12"  style="margin-top: 16px;">
+                <div class="input-group">
+                    <div class="btn btn-default" onclick="SAVED_SETTINGS().saveAndSubmit(submitQuickSearchForm)">
+                        <span id="saveSettingsBtnLabel" class="btn-text">Сохранить параметры</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="btn-clear clear-form d-flex align-items-center justify-content-end mr-t" id="clearAll">
+            <span class="btn-icon">
+                <img src="/epz/static/img/icons/icon_cross_btn.svg" alt="">
+            </span>
+            <span class="btn-text clearAll">Очистить форму</span>
+        </div>
+    </div>
+</div>
+                </div>
+            </div>
+        </div>
+    </section>
+</form>
+<footer class="footer">
+    <div class="wrapperFooter">
+                    <div class="container">
+                        <div class="poll-banner">
+                            <div class="row align-items-center">
+                                <div class="col-9">
+                                    <div class="figure-footer d-flex align-items-center noselect">
+                                        <div class="figure-footer__icon">
+                                            <img src="/epz/static/img/icons/ico_sub.svg" alt="" class="icon">
+                                        </div>
+                                        <div class="figure-footer__text">
+                                            <h4 class="heading-h4 poll-title">Поделитесь мнением о качестве работы единой
+                                                информационной системы</h4>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-3 text-right">
+                                    <a href="/epz/main/public/quiz/list.html"
+                                       class="btn btn-default poll-button">
+                                        <span class="separator"></span>
+                                        <span class="btn-text">Перейти к опросу</span>
+                                    </a>
+                                </div>
+                            </div>
+                            <figure class="poll__logo">
+                                <img src="/epz/static/img/icons/icon-footer-eagle.svg" alt="">
+                            </figure>
+                        </div>
+                    </div>
+                <div class="container">
+                    <div class="partners-wrap">
+                        <div class="partners partners-slider">
+                            <figure class="partner">
+                                <p class="partner-logo-wrap">
+                                    <a target="_blank" href="http://www.sberbank-ast.ru/"><img class="partner__logo"
+                                                                                               src="/epz/static/img/partners/sberbank_new.svg"
+                                                                                               alt=""></a>
+                                </p>
+                                <figcaption class="partner__desc"> Система торгов <br> Сбербанк-АСТ
+                                </figcaption>
+                                <a target="_blank" href="http://www.sberbank-ast.ru/"
+                                   class="partner__link">SBERBANK-AST.RU</a>
+                            </figure>
+                            <figure class="partner">
+                                <p class="partner-logo-wrap">
+                                    <a target="_blank" href="http://www.roseltorg.ru/"><img class="partner__logo"
+                                                                                            src="/epz/static/img/partners/rostorg_new.svg"
+                                                                                            alt=""></a>
+                                </p>
+                                <figcaption class="partner__desc"> Единая электронная торговая <br> площадка
+                                </figcaption>
+                                <a target="_blank" href="http://www.roseltorg.ru/"
+                                   class="partner__link">ROSELTORG.RU</a>
+                            </figure>
+                            <figure class="partner">
+                                <p class="partner-logo-wrap">
+                                    <a target="_blank" href="http://etp.zakazrf.ru/"><img class="partner__logo"
+                                                                                          src="/epz/static/img/partners/etp.svg"
+                                                                                          alt=""></a>
+                                </p>
+                                <figcaption class="partner__desc"> Общероссийская система <br> электронной торговли
+                                </figcaption>
+                                <a target="_blank" href="http://etp.zakazrf.ru/"
+                                   class="partner__link">ETP.ZAKAZRF.RU</a>
+                            </figure>
+                            <figure class="partner">
+                                <p class="partner-logo-wrap">
+                                    <a target="_blank" href="http://www.rts-tender.ru/"><img class="partner__logo"
+                                                                                             src="/epz/static/img/partners/rts.svg"
+                                                                                             alt=""></a>
+                                </p>
+                                <figcaption class="partner__desc"> Электронная площадка <br> России
+                                </figcaption>
+                                <a target="_blank" href="http://www.rts-tender.ru/"
+                                   class="partner__link">RTS-TENDER.RU</a>
+                            </figure>
+                            <figure class="partner">
+                                <p class="partner-logo-wrap">
+                                    <a target="_blank" href="https://www.fabrikant.ru/"><img class="partner__logo"
+                                                                                      src="/epz/static/img/partners/ets.svg"
+                                                                                      alt=""></a>
+                                </p>
+                                <figcaption class="partner__desc"> Электронная торговая <br> площадка «Фабрикант»
+                                </figcaption>
+                                <a target="_blank" href="https://www.fabrikant.ru/"
+                                   class="partner__link">FABRIKANT.RU</a>
+                            </figure>
+                            <figure class="partner">
+                                <p class="partner-logo-wrap">
+                                    <a target="_blank" href="https://gz.lot-online.ru/"><img class="partner__logo"
+                                                                                            src="/epz/static/img/partners/newGZ.svg"
+                                                                                            alt=""></a>
+                                </p>
+                                <figcaption class="partner__desc"> Всероссийская <br> универсальная площадка
+                                </figcaption>
+                                <a target="_blank" href="https://gz.lot-online.ru/"
+                                   class="partner__link">GZ.LOT-ONLINE.RU</a>
+                            </figure>
+                            <figure class="partner">
+                                <p class="partner-logo-wrap">
+                                    <a target="_blank" href="https://www.tektorg.ru/"><img class="partner__logo"
+                                                                                           src="/epz/static/img/partners/tektorg_new.svg"
+                                                                                           alt=""></a>
+                                </p>
+                                <figcaption class="partner__desc"> Федеральная электронная<br/>площадка ТЭК-Торг
+                                </figcaption>
+                                <a target="_blank" href="https://www.tektorg.ru/"
+                                   class="partner__link">TEKTORG.RU</a>
+                            </figure>
+                            <figure class="partner">
+                                <p class="partner-logo-wrap">
+                                    <a target="_blank" href="https://etpgpb.ru/"><img class="partner__logo"
+                                                                                      src="/epz/static/img/partners/etpgpb.svg"
+                                                                                      alt=""></a>
+                                </p>
+                                <figcaption class="partner__desc"> Электронная торговая<br/>площадка ГПБ
+                                </figcaption>
+                                <a target="_blank" href="https://etpgpb.ru/"
+                                   class="partner__link">ETPGPB.RU</a>
+                            </figure>
+                            <figure class="partner">
+                                <p class="partner-logo-wrap">
+                                    <a target="_blank" href="https://new.etpgpb.ru/products/strateg/"><img class="partner__logo"
+                                                                                             src="/epz/static/img/partners/etpgpbspec.svg"
+                                                                                             alt=""></a>
+                                </p>
+                                <figcaption class="partner__desc"> Специализированная электронная<br/>торговая площадка ГПБ
+                                </figcaption>
+                                <a target="_blank" href="https://new.etpgpb.ru/products/strateg/"
+                                   class="partner__link">etpgpb.ru</a>
+                            </figure>
+                            <figure class="partner">
+                                <p class="partner-logo-wrap">
+                                    <a target="_blank" href="http://www.astgoz.ru/"><img class="partner__logo"
+                                                                                         src="/epz/static/img/partners/astgoz.svg"
+                                                                                         alt=""></a>
+                                </p>
+                                <figcaption class="partner__desc"> Автоматизированная система торгов государственного
+                                    оборонного
+                                    заказа <br></figcaption>
+                                <a target="_blank" href="http://www.astgoz.ru/"
+                                   class="partner__link">ASTGOZ.RU</a>
+                            </figure>
+                            <figure class="partner">
+                                <p class="partner-logo-wrap">
+                                    <a target="_blank" href="https://etprf.ru/"><img class="partner__logo"
+                                                                                            src="/epz/static/img/partners/etprf.svg"
+                                                                                            alt=""></a>
+                                </p>
+                                <figcaption class="partner__desc">Специализированная электронная площадка</figcaption>
+                                <a target="_blank" href="https://etprf.ru/"
+                                   class="partner__link">ETPRF.RU</a>
+                            </figure>
+                        </div>
+                        <span class="partners-slider__btn partners-slider__btn_prev">
+                    <img src="/epz/static/img/icons/arrow_blue.svg" alt="">
+                </span> 
+                        <span class="partners-slider__btn partners-slider__btn_next">
+                    <img src="/epz/static/img/icons/arrow_blue.svg" alt="">
+                </span> 
+                    </div>
+                </div>
+                <section class="footer-nav">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-md-12 col-lg-12">
+                                <ul class="footer-nav-list">
+                                    <li class="footer-nav__item">
+                                        <a href="/epz/main/public/news/news-search.html" class="footer-nav__link">Новости</a>
+                                    </li>
+                                    <li class="footer-nav__item">
+                                        <a href="/epz/main/public/siteMap.html?section=suppliers" class="footer-nav__link">Поставщикам</a>
+                                    </li>
+                                    <li class="footer-nav__item">
+                                        <a href="/epz/main/public/siteMap.html?section=customers" class="footer-nav__link">Заказчикам</a>
+                                    </li>
+                                    <li class="footer-nav__item">
+                                        <a href="/epz/main/public/siteMap.html?section=control-bodies" class="footer-nav__link">Органам контроля</a>
+                                    </li>
+                                    <li class="footer-nav__item">
+                                        <a href="/epz/main/public/quiz/list.html" class="footer-nav__link">Опросы</a>
+                                    </li>
+                                    <li class="footer-nav__item">
+                                        <a href="/epz/main/public/home.html#statAnchor" class="footer-nav__link">Статистика</a>
+                                    </li>
+                                    <li class="footer-nav__item">
+                                        <a href="/epz/main/public/siteMap.html" class="footer-nav__link">Карта сайта</a>
+                                    </li>
+                                    <li class="footer-nav__item">
+                                        <a href="https://zakupki.gov.ru/rpt/cat02/zakupki-traffic.xlsx" class="footer-nav__link">Отчет о посещаемости</a>
+                                    </li>
+                                    <li class="footer-nav__item">
+                                        <a href="/epz/main/public/qa/view.html" class="footer-nav__link">Часто задаваемые вопросы</a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="footer-links">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-4 col-sm-4 col-md-4 col-lg-4">
+                                <figure class="logo">
+                                    <img src="/epz/static/img/header/emblem.svg" alt="">
+                                    <figcaption class="logo__name filterParametrs"> Единая информационная система<br> в сфере закупок</figcaption>
+                                </figure>
+                                <div class="copyright">
+                                    <small class="copyright__text">© Федеральное казначейство, 2026</small>
+                                    <small class="copyright__text"> Версия hotfix/16.3.5.89 rev8fbe6e7f от 25.11.2026</small>
+                                </div>
+                            </div>
+                            <div class="col-4 col-sm-4 col-md-4 col-lg-4">
+                                <nav class="usefull-links">
+                                    <span class="list-title">Официальные ресурсы</span>
+                                    <ul class="list">
+                                        <li class="list-item">
+                                            <a target="_blank" href="http://www.kremlin.ru" class="list-item__link">Президент Российской Федерации</a>
+                                        </li>
+                                        <li class="list-item">
+                                            <a target="_blank" href="http://www.government.ru" class="list-item__link">Правительство Российской Федерации</a>
+                                        </li>
+                                        <li class="list-item">
+                                            <a target="_blank" href="http://www.economy.gov.ru" class="list-item__link">Министерство экономического развития Российской Федерации</a>
+                                        </li>
+                                        <li class="list-item">
+                                            <a target="_blank" href="https://minfin.gov.ru" class="list-item__link">Министерство финансов Российской Федерации</a>
+                                        </li>
+                                        <li class="list-item">
+                                            <a target="_blank" href="http://www.fas.gov.ru" class="list-item__link">Федеральная антимонопольная служба</a>
+                                        </li>
+                                        <li class="list-item">
+                                            <a target="_blank" href="http://roskazna.gov.ru" class="list-item__link">Федеральное казначейство</a>
+                                        </li>
+                                    </ul>
+                                </nav>
+                            </div>
+                            <div class="col-4 col-sm-4 col-md-4 col-lg-4">
+                                <nav class="usefull-links">
+                                    <span class="list-title">Техническая информация</span>
+                                    <ul class="list">
+                                        <li class="list-item">
+                                            <a href="/epz/main/public/user-feedback.html" class="list-item__link">Техническая поддержка</a>
+                                        </li>
+                                        <li class="list-item">
+                                            <a data-modalup href="/epz/main/public/userFeedback/openFeedbackForm.html" class="list-item__link">Ваши идеи по улучшению сайта</a>
+                                        </li>
+                                    </ul>
+                                </nav>
+                                <figure class="btn-on-top">
+                                    <a class="btn-on-top__link">
+                                        <img class="btn-on-top__image" src="/epz/static/img/icons/arrow-on-top.svg" alt="">
+                                    </a>
+                                </figure>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+        <div class="clear"></div>
+    </div>
+</footer>
+<!-- Yandex.Metrika counter -->
+<noscript><div><img src="https://mc.yandex.ru/watch/36706425" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+<div id="custom-tooltip"></div>
+</body>
+</html>

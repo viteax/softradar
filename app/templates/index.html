@@ -18,7 +18,7 @@
 <div class="actions">
   <form method="post" action="/run"><button class="btn primary" {% if running %}disabled{% endif %}>▶ Запустить мониторинг</button></form>
   <form class="inline" method="post" action="/add">
-    <input type="url" name="url" required placeholder="Ссылка на закупку roseltorg.ru / fabrikant.ru – разобрать сразу">
+    <input type="url" name="url" required placeholder="Ссылка на закупку roseltorg.ru / fabrikant.ru / zakupki.gov.ru – разобрать сразу">
     <button class="btn" {% if running %}disabled{% endif %}>Разобрать</button>
   </form>
   <a class="btn" href="/report.xlsx">⬇ Отчет xlsx</a>

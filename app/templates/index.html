@@ -58,11 +58,11 @@
     <td>
       {% if not (h.new or h.analyzed or h.expired) %}<span class="small">без изменений – новых закупок нет</span>{% endif %}
       {% if h.new %}<div><b>+{{ h.new|length }} новых</b>{% if h.new|length != h.new_passed %} <span class="small">(прошли фильтр {{ h.new_passed }})</span>{% endif %}:
-        {% for r in h.new[:8] %}<a class="chip link" href="/t/{{ r.key|q }}">{{ r.data.title[:50] }}</a>{% endfor %}{% if h.new|length > 8 %}<span class="small">и еще {{ h.new|length - 8 }}</span>{% endif %}</div>{% endif %}
+        {% for r in h.new[:8] %}<a class="chip link" href="/t/{{ r.key|q }}">{{ r.data.title|cut(55) }}</a>{% endfor %}{% if h.new|length > 8 %}<span class="small">и еще {{ h.new|length - 8 }}</span>{% endif %}</div>{% endif %}
       {% if h.analyzed %}<div><b>разобрано агентом {{ h.analyzed|length }}</b>:
-        {% for r in h.analyzed[:8] %}<a class="chip link" href="/t/{{ r.key|q }}">{% if r.verdict %}<span class="badge {{ r.verdict }}">{{ VERDICT[r.verdict] }}{% if r.score is not none %} {{ r.score|round|int }}{% endif %}</span> {% endif %}{{ r.data.title[:45] }}</a>{% endfor %}{% if h.analyzed|length > 8 %}<span class="small">и еще {{ h.analyzed|length - 8 }}</span>{% endif %}</div>{% endif %}
+        {% for r in h.analyzed[:8] %}<a class="chip link" href="/t/{{ r.key|q }}">{% if r.verdict %}<span class="badge {{ r.verdict }}">{{ VERDICT[r.verdict] }}{% if r.score is not none %} {{ r.score|round|int }}{% endif %}</span> {% endif %}{{ r.data.title|cut(50) }}</a>{% endfor %}{% if h.analyzed|length > 8 %}<span class="small">и еще {{ h.analyzed|length - 8 }}</span>{% endif %}</div>{% endif %}
       {% if h.expired %}<div><b>истек прием КП: {{ h.expired|length }}</b>:
-        {% for r in h.expired[:8] %}<a class="chip link" href="/t/{{ r.key|q }}">{{ r.data.title[:50] }}</a>{% endfor %}</div>{% endif %}
+        {% for r in h.expired[:8] %}<a class="chip link" href="/t/{{ r.key|q }}">{{ r.data.title|cut(55) }}</a>{% endfor %}</div>{% endif %}
     </td>
   </tr>
   {% endfor %}
@@ -80,8 +80,8 @@
     <td>{% if r.score is not none %}<span class="score {{ 'hi' if r.score >= 70 else 'mid' if r.score >= 45 }}">{{ r.score|round|int }}</span>{% else %}<span class="small">–</span>{% endif %}</td>
     <td>{% if r.n_cond is not none %}<span class="score {{ 'hi' if r.n_cond >= 4 else 'mid' if r.n_cond >= 3 }}">{{ r.n_cond }}/5</span>{% else %}<span class="small">–</span>{% endif %}</td>
     <td>
-      <a class="title" href="/t/{{ r.key|q }}">{{ d.title[:140] }}</a>
-      <div class="small">{{ d.source }} · {{ d.number }} · {{ d.procedure_type }}{% if d.customer %} · {{ d.customer[:70] }}{% endif %}</div>
+      <a class="title" href="/t/{{ r.key|q }}">{{ d.title|cut(150) }}</a>
+      <div class="small">{{ d.source }} · {{ d.number }} · {{ d.procedure_type }}{% if d.customer %} · {{ d.customer|cut(80) }}{% endif %}</div>
       {% if r.verdict %}<span class="badge {{ r.verdict }}">{{ VERDICT[r.verdict] }}</span>{% endif %}
       {% if r.status %}<span class="badge status">{{ STATUSES[r.status] }}</span>{% endif %}
     </td>
@@ -90,8 +90,8 @@
     <td class="num">{% if not eco.offer_total %}–{% elif eco.margin_pct < 0 %}<span class="badge partial" title="{{ eco.note }}">проверить</span>{% else %}{{ eco.margin_pct|pct }}{% endif %}</td>
     <td>{{ d.deadline|dt }}<div class="small">{{ d.deadline|left }}</div></td>
     <td style="max-width:300px">
-      {% if a.payment_terms %}<div class="small">💳 {{ a.payment_terms[:90] }}</div>{% endif %}
-      {% for x in (a.risks or [])[:3] %}<span class="chip">{{ x[:60] }}</span>{% endfor %}
+      {% if a.payment_terms %}<div class="small" title="{{ a.payment_terms }}">💳 {{ a.payment_terms|cut(100) }}</div>{% endif %}
+      {% for x in (a.risks or [])[:3] %}<span class="chip" title="{{ x }}">{{ x|cut(70) }}</span>{% endfor %}
       {% if not r.verdict %}{% for x in (r.filter_reasons or [])[:3] %}<span class="chip">{{ x }}</span>{% endfor %}{% endif %}
     </td>
   </tr>

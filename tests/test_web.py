@@ -203,3 +203,12 @@ def test_trace_for_manager():
         {"type": "submit", "args": {"decision": "подавать КП", "items": [{"name": "KES", "qty": 25}]}}
     )
     assert d["lines"][0]["text"] == "Решение: подавать КП" and "KES × 25" in d["lines"][1]["text"]
+
+
+def test_cut_by_word():
+    from app.web import _cut
+
+    assert _cut("короткий", 80) == "короткий"
+    t = "ГОСУДАРСТВЕННОЕ БЮДЖЕТНОЕ УЧРЕЖДЕНИЕ ЗДРАВООХРАНЕНИЯ ГОРОДА"
+    assert _cut(t, 40) == "ГОСУДАРСТВЕННОЕ БЮДЖЕТНОЕ УЧРЕЖДЕНИЕ…"
+    assert _cut("x" * 100, 20) == "x" * 20 + "…"

@@ -58,6 +58,21 @@ env.filters.update(
 env.globals["VERDICT"] = VERDICT
 env.globals["STATUSES"] = STATUSES
 env.filters["step"] = describe
+
+
+def _cut(text, n: int = 80) -> str:
+    """Обрезка по границе слова с «…» – не «УЧРЕЖДЕН» и не «Каспе»."""
+    text = str(text or "")
+    if len(text) <= n:
+        return text
+    head = text[:n]
+    cut_at = head.rfind(" ")
+    if cut_at >= n * 0.6:  # длинное слово без пробелов не съедает весь текст
+        head = head[:cut_at]
+    return head.rstrip(" ,.;:–-(") + "…"
+
+
+env.filters["cut"] = _cut
 # версия CSS по содержимому: после деплоя браузер не держит старые стили из кэша
 env.globals["CSS_V"] = hashlib.md5((HERE / "static" / "style.css").read_bytes()).hexdigest()[:8]
 env.globals["VENDOR_NAMES"] = VENDOR_NAMES
